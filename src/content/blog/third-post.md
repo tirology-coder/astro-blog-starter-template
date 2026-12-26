@@ -1,16 +1,53 @@
 ---
-title: "Third post"
-description: "Lorem ipsum dolor sit amet"
-pubDate: "Jul 22 2022"
+title: "Коррозия: где искать скрытые очаги"
+description: "Пороги, арки, днище и подрамники: последовательность осмотра кузова и признаки ремонта, который может скрывать ржавчину."
+pubDate: "Dec 24 2026"
 heroImage: "/blog-placeholder-2.jpg"
 ---
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Vitae ultricies leo integer malesuada nunc vel risus commodo viverra. Adipiscing enim eu turpis egestas pretium. Euismod elementum nisi quis eleifend quam adipiscing. In hac habitasse platea dictumst vestibulum. Sagittis purus sit amet volutpat. Netus et malesuada fames ac turpis egestas. Eget magna fermentum iaculis eu non diam phasellus vestibulum lorem. Varius sit amet mattis vulputate enim. Habitasse platea dictumst quisque sagittis. Integer quis auctor elit sed vulputate mi. Dictumst quisque sagittis purus sit amet.
+Коррозия редко ограничивается тем местом, которое первым бросается в глаза. Вздутие краски на арке может быть только видимой частью проблемы, а внешне аккуратный порог иногда скрывает повреждение изнутри. При покупке важно понять не только площадь ржавчины, но и глубину поражения металла и расположение очага.
 
-Morbi tristique senectus et netus. Id semper risus in hendrerit gravida rutrum quisque non tellus. Habitasse platea dictumst quisque sagittis purus sit amet. Tellus molestie nunc non blandit massa. Cursus vitae congue mauris rhoncus. Accumsan tortor posuere ac ut. Fringilla urna porttitor rhoncus dolor. Elit ullamcorper dignissim cras tincidunt lobortis. In cursus turpis massa tincidunt dui ut ornare lectus. Integer feugiat scelerisque varius morbi enim nunc. Bibendum neque egestas congue quisque egestas diam. Cras ornare arcu dui vivamus arcu felis bibendum. Dignissim suspendisse in est ante in nibh mauris. Sed tempus urna et pharetra pharetra massa massa ultricies mi.
+## Начните с нижней части кузова
 
-Mollis nunc sed id semper risus in. Convallis a cras semper auctor neque. Diam sit amet nisl suscipit. Lacus viverra vitae congue eu consequat ac felis donec. Egestas integer eget aliquet nibh praesent tristique magna sit amet. Eget magna fermentum iaculis eu non diam. In vitae turpis massa sed elementum. Tristique et egestas quis ipsum suspendisse ultrices. Eget lorem dolor sed viverra ipsum. Vel turpis nunc eget lorem dolor sed viverra. Posuere ac ut consequat semper viverra nam. Laoreet suspendisse interdum consectetur libero id faucibus. Diam phasellus vestibulum lorem sed risus ultricies tristique. Rhoncus dolor purus non enim praesent elementum facilisis. Ultrices tincidunt arcu non sodales neque. Tempus egestas sed sed risus pretium quam vulputate. Viverra suspendisse potenti nullam ac tortor vitae purus faucibus ornare. Fringilla urna porttitor rhoncus dolor purus non. Amet dictum sit amet justo donec enim.
+Осмотр днища лучше проводить на подъёмнике или смотровой яме при хорошем освещении. Не залезайте под автомобиль, который удерживается только домкратом. Ищите:
 
-Mattis ullamcorper velit sed ullamcorper morbi tincidunt. Tortor posuere ac ut consequat semper viverra. Tellus mauris a diam maecenas sed enim ut sem viverra. Venenatis urna cursus eget nunc scelerisque viverra mauris in. Arcu ac tortor dignissim convallis aenean et tortor at. Curabitur gravida arcu ac tortor dignissim convallis aenean et tortor. Egestas tellus rutrum tellus pellentesque eu. Fusce ut placerat orci nulla pellentesque dignissim enim sit amet. Ut enim blandit volutpat maecenas volutpat blandit aliquam etiam. Id donec ultrices tincidunt arcu. Id cursus metus aliquam eleifend mi.
+- коррозию порогов и точек подъёма;
+- повреждения пола и заводских швов;
+- ржавчину на подрамниках и элементах крепления подвески;
+- состояние тормозных и топливных трубок;
+- коррозию вокруг креплений задней балки и переднего подрамника;
+- следы нештатной сварки и свежего антикоррозионного покрытия.
 
-Tempus quam pellentesque nec nam aliquam sem. Risus at ultrices mi tempus imperdiet. Id porta nibh venenatis cras sed felis eget velit. Ipsum a arcu cursus vitae. Facilisis magna etiam tempor orci eu lobortis elementum. Tincidunt dui ut ornare lectus sit. Quisque non tellus orci ac. Blandit libero volutpat sed cras. Nec tincidunt praesent semper feugiat nibh sed pulvinar proin gravida. Egestas integer eget aliquet nibh praesent tristique magna.
+Поверхностный налёт на отдельной детали и потеря металла — разные по значимости состояния. Если коррозия затрагивает силовые элементы или крепления, нужна оценка специалиста.
+
+## Пороги и точки подъёма
+
+Осмотрите пороги по всей длине, особенно швы, заглушки и зоны рядом с колёсными арками. Проверьте точки подъёма: деформация и разрыв металла могут указывать на неправильное использование домкрата или уже ослабленную структуру.
+
+Не ограничивайтесь внешней накладкой. На некоторых автомобилях пластиковые элементы закрывают участки, где скапливаются грязь и влага. Если есть возможность, осмотрите внутренние полости эндоскопом через штатные технологические отверстия, не повреждая защиту и проводку.
+
+## Колёсные арки и стыки панелей
+
+В арках грязь и влага задерживаются за подкрылками и на стыках панелей. Осмотрите кромки, места крепления подкрылков и соединение арки с порогом. Вздутия покрытия, трещины герметика и следы локальной окраски — повод проверить участок глубже.
+
+Не срывайте заводское покрытие при обычном осмотре. Если состояние металла невозможно определить без разборки, зафиксируйте ограничение и включите дополнительную проверку в условия сделки.
+
+## Следы маскировки и ремонта
+
+Свежий чёрный состав на днище не обязательно плох: это может быть профессиональная антикоррозионная обработка. Но продавец должен объяснить, когда и кем она выполнена, какие работы проводились до нанесения и есть ли фотографии подготовки металла.
+
+Настораживают рыхлая ржавчина под толстым слоем мастики, закрытые дренажные отверстия, наплывы состава на крепеже, следы сварки без понятной технологии и различия в покрытии симметричных зон.
+
+## Как оценить серьёзность
+
+- **Косметическая:** поверхностные очаги на ненагруженных наружных участках, которые можно локально обработать после проверки основания.
+- **Ремонтная:** сквозная коррозия наружной панели или порога, требующая вырезки и восстановления металла.
+- **Структурная:** поражение лонжеронов, усилителей, опор подвески, подрамников или других несущих зон. Здесь важны безопасность, технология ремонта и заключение кузовного специалиста.
+
+Это рабочая классификация для предварительного осмотра, а не юридическая или техническая экспертиза.
+
+## Перед покупкой
+
+Сфотографируйте каждую проблемную зону, укажите её расположение и доступность для осмотра. Получите отдельную оценку кузовных работ и антикоррозионной защиты. Не принимайте решение по принципу «потом обработаем»: сначала нужно установить, сколько здорового металла осталось и возможно ли качественное восстановление.
+
+**Правило:** чистый внешний вид не равен здоровому кузову. Состояние днища, швов и силовых точек часто важнее блеска капота.
