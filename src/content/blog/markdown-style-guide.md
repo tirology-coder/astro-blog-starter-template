@@ -1,214 +1,57 @@
 ---
-title: "Markdown Style Guide"
-description: "Here is a sample of some basic Markdown syntax that can be used when writing Markdown content in Astro."
-pubDate: "Jun 19 2024"
+title: "Диагностика перед покупкой: сканер — только начало"
+description: "Как читать ошибки электронных блоков, оценивать готовность мониторов и не путать отсутствие кодов с исправностью автомобиля."
+pubDate: "Dec 22 2026"
 heroImage: "/blog-placeholder-1.jpg"
 ---
 
-Here is a sample of some basic Markdown syntax that can be used when writing Markdown content in Astro.
+Диагностический сканер полезен при покупке автомобиля, но его возможности часто переоценивают. Он показывает данные электронных блоков управления, а не полную техническую картину машины. Отсутствие ошибок не означает, что двигатель, коробка, тормоза и кузов исправны.
 
-## Headings
+## Определите возможности оборудования
 
-The following HTML `<h1>`—`<h6>` elements represent six levels of section headings. `<h1>` is the highest section level while `<h6>` is the lowest.
+Простой OBD-адаптер обычно читает ограниченный набор данных двигателя и связанных систем. Более продвинутый мультимарочный прибор может обращаться к ABS, подушкам безопасности, коробке передач, кузовной электронике и другим блокам. Реальное покрытие зависит от марки, модели, года выпуска, комплектации и версии программного обеспечения.
 
-# H1
+Перед осмотром проверьте, поддерживает ли прибор конкретный автомобиль. Не обещайте чтение всех блоков, если это не подтверждено.
 
-## H2
+## Считайте ошибки до их удаления
 
-### H3
+Сохраните полный отчёт: код, описание, блок, статус и доступные стоп-кадры. Важно различать активные, сохранённые, ожидающие и исторические ошибки. Один и тот же код может иметь разные причины, поэтому описание сканера — отправная точка, а не готовый диагноз.
 
-#### H4
+Не стирайте ошибки до фиксации результатов. После очистки часть информации теряется, а для повторного появления некоторых кодов требуется определённый цикл эксплуатации.
 
-##### H5
+## Проверьте готовность мониторов
 
-###### H6
+Системы самодиагностики выполняют проверки при определённых условиях движения. Если аккумулятор недавно отключали или ошибки сбрасывали, некоторые мониторы могут быть не готовы. Это не доказывает попытку скрыть неисправность, но означает, что отсутствие кодов пока нельзя считать полноценным подтверждением исправности.
 
-## Paragraph
+Зафиксируйте статус готовности и сопоставьте его с историей обслуживания и поведением автомобиля.
 
-Xerum, quo qui aut unt expliquam qui dolut labo. Aque venitatiusda cum, voluptionse latur sitiae dolessi aut parist aut dollo enim qui voluptate ma dolestendit peritin re plis aut quas inctum laceat est volestemque commosa as cus endigna tectur, offic to cor sequas etum rerum idem sintibus eiur? Quianimin porecus evelectur, cum que nis nust voloribus ratem aut omnimi, sitatur? Quiatem. Nam, omnis sum am facea corem alique molestrunt et eos evelece arcillit ut aut eos eos nus, sin conecerem erum fuga. Ri oditatquam, ad quibus unda veliamenimin cusam et facea ipsamus es exerum sitate dolores editium rerore eost, temped molorro ratiae volorro te reribus dolorer sperchicium faceata tiustia prat.
+## Посмотрите текущие параметры
 
-Itatur? Quiatae cullecum rem ent aut odis in re eossequodi nonsequ idebis ne sapicia is sinveli squiatum, core et que aut hariosam ex eat.
+В зависимости от двигателя и возможностей прибора полезно проверить:
 
-## Images
+- температуру охлаждающей жидкости на холодном моторе и после прогрева;
+- краткосрочные и долгосрочные топливные коррекции на бензиновом двигателе;
+- пропуски воспламенения и их распределение по цилиндрам;
+- заданное и фактическое давление наддува, если параметр доступен;
+- параметры сажевого фильтра и системы EGR на соответствующих дизельных версиях;
+- напряжение бортовой сети и данные датчиков, если они доступны.
 
-### Syntax
+Оценивайте параметры в подходящих режимах. Например, температура холодного двигателя должна быть сопоставима с температурой окружающей среды после длительной стоянки, но небольшая разница возможна из-за условий измерения.
 
-```markdown
-![Alt text](./full/or/relative/path/of/image)
-```
+## Сопоставьте электронику с механикой
 
-### Output
+Сканер не обнаружит каждую механическую проблему. Износ сцепления, люфт подвески, коррозия, повреждение силовой структуры, утечки и некачественный кузовной ремонт требуют других методов проверки.
 
-![blog placeholder](/blog-placeholder-about.jpg)
+Если обнаружены ошибки по коробке, двигателю или системам безопасности, нужна дополнительная диагностика профильным специалистом. Не покупайте автомобиль только потому, что продавец показал экран без ошибок.
 
-## Blockquotes
+## Минимальный протокол осмотра
 
-The blockquote element represents content that is quoted from another source, optionally with a citation which must be within a `footer` or `cite` element, and optionally with in-line changes such as annotations and abbreviations.
+1. Подключить прибор до тест-драйва.
+2. Сохранить идентификацию автомобиля и список доступных блоков.
+3. Считать и сохранить ошибки, не удаляя их.
+4. Проверить статусы мониторов готовности.
+5. Записать важные текущие параметры.
+6. Провести тест-драйв и повторно считать ошибки.
+7. Сопоставить результаты с механическим осмотром.
 
-### Blockquote without attribution
-
-#### Syntax
-
-```markdown
-> Tiam, ad mint andaepu dandae nostion secatur sequo quae.  
-> **Note** that you can use _Markdown syntax_ within a blockquote.
-```
-
-#### Output
-
-> Tiam, ad mint andaepu dandae nostion secatur sequo quae.  
-> **Note** that you can use _Markdown syntax_ within a blockquote.
-
-### Blockquote with attribution
-
-#### Syntax
-
-```markdown
-> Don't communicate by sharing memory, share memory by communicating.<br>
-> — <cite>Rob Pike[^1]</cite>
-```
-
-#### Output
-
-> Don't communicate by sharing memory, share memory by communicating.<br>
-> — <cite>Rob Pike[^1]</cite>
-
-[^1]: The above quote is excerpted from Rob Pike's [talk](https://www.youtube.com/watch?v=PAAkCSZUG1c) during Gopherfest, November 18, 2015.
-
-## Tables
-
-### Syntax
-
-```markdown
-| Italics   | Bold     | Code   |
-| --------- | -------- | ------ |
-| _italics_ | **bold** | `code` |
-```
-
-### Output
-
-| Italics   | Bold     | Code   |
-| --------- | -------- | ------ |
-| _italics_ | **bold** | `code` |
-
-## Code Blocks
-
-### Syntax
-
-we can use 3 backticks ``` in new line and write snippet and close with 3 backticks on new line and to highlight language specific syntax, write one word of language name after first 3 backticks, for eg. html, javascript, css, markdown, typescript, txt, bash
-
-````markdown
-```html
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<title>Example HTML5 Document</title>
-	</head>
-	<body>
-		<p>Test</p>
-	</body>
-</html>
-```
-````
-
-### Output
-
-```html
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<title>Example HTML5 Document</title>
-	</head>
-	<body>
-		<p>Test</p>
-	</body>
-</html>
-```
-
-## List Types
-
-### Ordered List
-
-#### Syntax
-
-```markdown
-1. First item
-2. Second item
-3. Third item
-```
-
-#### Output
-
-1. First item
-2. Second item
-3. Third item
-
-### Unordered List
-
-#### Syntax
-
-```markdown
-- List item
-- Another item
-- And another item
-```
-
-#### Output
-
-- List item
-- Another item
-- And another item
-
-### Nested list
-
-#### Syntax
-
-```markdown
-- Fruit
-  - Apple
-  - Orange
-  - Banana
-- Dairy
-  - Milk
-  - Cheese
-```
-
-#### Output
-
-- Fruit
-  - Apple
-  - Orange
-  - Banana
-- Dairy
-  - Milk
-  - Cheese
-
-## Other Elements — abbr, sub, sup, kbd, mark
-
-### Syntax
-
-```markdown
-<abbr title="Graphics Interchange Format">GIF</abbr> is a bitmap image format.
-
-H<sub>2</sub>O
-
-X<sup>n</sup> + Y<sup>n</sup> = Z<sup>n</sup>
-
-Press <kbd>CTRL</kbd> + <kbd>ALT</kbd> + <kbd>Delete</kbd> to end the session.
-
-Most <mark>salamanders</mark> are nocturnal, and hunt for insects, worms, and other small creatures.
-```
-
-### Output
-
-<abbr title="Graphics Interchange Format">GIF</abbr> is a bitmap image format.
-
-H<sub>2</sub>O
-
-X<sup>n</sup> + Y<sup>n</sup> = Z<sup>n</sup>
-
-Press <kbd>CTRL</kbd> + <kbd>ALT</kbd> + <kbd>Delete</kbd> to end the session.
-
-Most <mark>salamanders</mark> are nocturnal, and hunt for insects, worms, and other small creatures.
+**Вывод:** диагностический отчёт — часть доказательной базы при покупке. Его ценность определяется тем, насколько правильно прочитаны данные и сопоставлены с осмотром автомобиля. Сканер помогает задать точные вопросы; окончательное решение требует проверки машины в целом.
