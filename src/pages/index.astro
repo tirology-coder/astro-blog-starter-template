@@ -1,52 +1,32 @@
 ---
-const title = "АВТОПОДБОР HU — проверка автомобиля перед покупкой";
-const description = "Независимая проверка конкретного подержанного автомобиля в Венгрии. Состав осмотра, ограничения и структура результата до принятия решения о покупке.";
+const title = "АВТОПОДБОР HU — независимая проверка автомобиля в Венгрии";
+const description = "Проверка выбранного подержанного автомобиля перед покупкой в Венгрии. Кузов, коррозия, диагностика, техника, тест-драйв при доступности и письменный отчёт.";
 
-const inspectionItems = [
-  ["Кузов", "Толщина лакокрасочного покрытия, следы ремонта и повреждения — при доступе к элементам."],
-  ["Коррозия", "Видимые участки кузова, пороги, арки и доступные элементы днища."],
-  ["Двигатель", "Запуск, видимые утечки и посторонние шумы в условиях осмотра."],
-  ["Трансмиссия и ходовая", "Доступные проверки и поведение автомобиля в движении, если возможен тест-драйв."],
-  ["Электроника", "Считывание ошибок поддерживаемых блоков подходящим диагностическим оборудованием."],
-  ["Салон и оборудование", "Работа основных органов управления и доступных электрических функций."],
-  ["Документы", "Сверка предоставленных документов и доступных сведений. Не юридическая экспертиза."]
+const checks = [
+  { name: "Кузов и ЛКП", method: "Осмотр панелей и измерение толщины покрытия", result: "Замеры по доступным элементам, следы окраски и ремонта", limit: "Не заменяет разборку и экспертную оценку скрытых повреждений" },
+  { name: "Коррозия и силовые элементы", method: "Визуальный осмотр доступных зон", result: "Места коррозии, состояние доступных порогов, арок и днища", limit: "Осмотр снизу зависит от подъёмника и доступа" },
+  { name: "Двигатель", method: "Запуск, прослушивание и визуальный осмотр", result: "Утечки, посторонние шумы и видимые отклонения", limit: "Холодный запуск возможен, только если автомобиль не прогрет и запуск разрешён" },
+  { name: "Трансмиссия и ходовая", method: "Доступный осмотр и проверка в движении", result: "Замечания по работе агрегатов, подвеске и рулевому управлению", limit: "Тест-драйв зависит от разрешения продавца и условий" },
+  { name: "Электронная диагностика", method: "Сканирование поддерживаемых блоков", result: "Доступные ошибки и диагностические данные на момент проверки", limit: "Сканер не выявляет все механические дефекты" },
+  { name: "Тормоза, шины и оборудование", method: "Визуальная проверка и доступные функциональные тесты", result: "Видимый износ, повреждения и замечания по работе оборудования", limit: "Без стенда нельзя измерить все параметры тормозной системы" },
+  { name: "Салон и документы", method: "Осмотр, проверка функций и сверка предоставленных данных", result: "Износ, неисправности оборудования, совпадение доступных идентификаторов", limit: "Не является юридической проверкой истории или прав собственности" }
 ];
 
-const reportFields = [
-  ["Объект", "Марка / модель / год"],
-  ["Идентификаторы", "VIN — если предоставлен"],
-  ["Пробег", "Показание одометра на момент осмотра"],
-  ["Кузов", "Измерения и визуальные замечания"],
-  ["Техника", "Наблюдения и доступные диагностические данные"],
-  ["Ограничения", "Что не удалось проверить и почему"],
-  ["Вывод", "Обнаруженные риски и вопросы до сделки"]
+const reportSections = [
+  ["Идентификация", "Марка, модель, год, VIN и показание одометра — если доступны"],
+  ["Проверенные зоны", "Метод проверки и фактические наблюдения"],
+  ["Замечания", "Место, описание, подтверждение и значимость обнаруженного"],
+  ["Непроверенные пункты", "Что осталось недоступным и по какой причине"],
+  ["Итог", "Сводка рисков и вопросы, которые следует закрыть до сделки"]
 ];
 
 const faqs = [
-  {
-    q: "Вы ищете автомобиль вместо клиента?",
-    a: "Нет. Основной формат — проверка конкретного автомобиля, который клиент уже нашёл."
-  },
-  {
-    q: "Каждый пункт проверяется на любом автомобиле?",
-    a: "Нет. Доступ зависит от конструкции автомобиля, места осмотра, согласия продавца и условий на площадке. Недоступные узлы отмечаются как непроверенные."
-  },
-  {
-    q: "Можно осмотреть автомобиль снизу?",
-    a: "Только если заранее согласована площадка с подъёмником или другим безопасным доступом. Это не гарантируется для каждого осмотра."
-  },
-  {
-    q: "Диагностика гарантирует отсутствие неисправностей?",
-    a: "Нет. Сканер показывает доступные электронные данные. Он не выявляет все механические дефекты и не прогнозирует будущие поломки."
-  },
-  {
-    q: "Это юридическая проверка автомобиля?",
-    a: "Нет. Сверка документов и доступных сведений не заменяет юридическую проверку, проверку прав собственности или официальную проверку истории."
-  },
-  {
-    q: "Сколько стоит осмотр?",
-    a: "Цена и возможность выезда должны быть согласованы до подтверждения заказа. Публичный тариф пока не указан."
-  }
+  { q: "Вы подбираете автомобиль с нуля?", a: "Нет. Основной продукт — независимая проверка конкретного автомобиля, который вы уже нашли." },
+  { q: "Будет ли проверен каждый пункт?", a: "Только если это возможно на месте. Недоступные пункты отдельно отмечаются в результате как непроверенные." },
+  { q: "Можно проверить днище?", a: "Да, если заранее согласован безопасный доступ к подъёмнику или смотровой площадке. Это условие нужно подтвердить до выезда." },
+  { q: "Что покажет компьютерная диагностика?", a: "Ошибки и параметры тех электронных блоков, которые поддерживаются оборудованием и доступны на автомобиле. Это не полная диагностика всех механических систем." },
+  { q: "Вы подтверждаете юридическую чистоту?", a: "Нет. Сверка VIN и предоставленных документов не заменяет проверку истории, обременений, права собственности или юридическую экспертизу." },
+  { q: "Сколько стоит проверка?", a: "Стоимость зависит от автомобиля, города, доступа и согласованного объёма. Цена подтверждается до заказа; публичный тариф пока не опубликован." }
 ];
 ---
 <!doctype html>
@@ -74,73 +54,69 @@ const faqs = [
     <a class="skip-link" href="#main-content">К содержанию</a>
     <header class="site-header">
       <a class="brand" href="#top" aria-label="АВТОПОДБОР HU — главная">
-        <span class="brand-mark">А</span>
-        <span>АВТОПОДБОР <span class="accent">HU</span></span>
+        <span class="brand-mark">А</span><span>АВТОПОДБОР <span class="accent">HU</span></span>
       </a>
       <nav aria-label="Основная навигация">
-        <a href="#scope">Состав проверки</a>
-        <a href="#report">Структура отчёта</a>
-        <a href="#limits">Ограничения</a>
+        <a href="#scope">Что проверяем</a>
+        <a href="#report">Отчёт</a>
+        <a href="#process">Порядок работы</a>
         <a href="#faq">Вопросы</a>
       </nav>
-      <a class="header-link" href="#request">Запросить осмотр <span aria-hidden="true">↗</span></a>
+      <a class="header-link" href="#request">Запросить проверку <span aria-hidden="true">↗</span></a>
     </header>
 
     <main id="main-content" tabindex="-1">
       <section class="hero" id="top" aria-labelledby="page-title">
         <div class="hero-copy">
           <div class="eyebrow"><span class="status-dot"></span> НЕЗАВИСИМАЯ ПРОВЕРКА / ВЕНГРИЯ</div>
-          <h1 id="page-title">Проверка автомобиля <span>до покупки.</span></h1>
-          <p class="lead">Осмотр конкретного подержанного автомобиля, который вы уже нашли. Результат — зафиксированные наблюдения, обнаруженные риски и список того, что проверить дополнительно.</p>
-          <div class="facts" aria-label="Условия услуги">
-            <div><strong>HU</strong><span>География — Венгрия</span></div>
-            <div><strong>1 авто</strong><span>Проверяется выбранный вами автомобиль</span></div>
-            <div><strong>Без гарантий</strong><span>Осмотр не исключает скрытые и будущие неисправности</span></div>
+          <h1 id="page-title">Проверьте автомобиль <span>до покупки.</span></h1>
+          <p class="lead">Вы нашли подержанный автомобиль в Венгрии. Мы проверяем его доступные узлы, фиксируем обнаруженные замечания и указываем, что осталось проверить дополнительно.</p>
+          <div class="facts" aria-label="Формат услуги">
+            <div><strong>1 автомобиль</strong><span>Вы выбираете объявление</span></div>
+            <div><strong>По факту</strong><span>Фиксируем только проверенное</span></div>
+            <div><strong>HU</strong><span>Работа в Венгрии</span></div>
           </div>
-          <a class="primary-link" href="#request">Подготовить запрос <span aria-hidden="true">↓</span></a>
+          <a class="primary-link" href="#request">Уточнить возможность осмотра <span aria-hidden="true">↓</span></a>
+          <p class="hero-note">Это технический осмотр перед покупкой, а не гарантия отсутствия скрытых или будущих неисправностей.</p>
         </div>
 
-        <aside class="report-preview" aria-label="Структура результата проверки">
-          <div class="panel-head">
-            <span>REPORT / STRUCTURE</span>
-            <span class="panel-state">МАКЕТ</span>
-          </div>
+        <aside class="report-preview" aria-label="Пример структуры отчёта">
+          <div class="panel-head"><span>INSPECTION REPORT</span><span class="panel-state">СТРУКТУРА</span></div>
           <div class="report-title">
-            <div>
-              <span class="field-label">ОБЪЕКТ ПРОВЕРКИ</span>
-              <strong>Данные автомобиля</strong>
-            </div>
-            <span class="report-id">HU—CHECK</span>
+            <div><span class="field-label">РЕЗУЛЬТАТ ПРОВЕРКИ</span><strong>Карточка автомобиля</strong></div>
+            <span class="report-id">HU / CHECK</span>
+          </div>
+          <div class="status-legend">
+            <span><i class="dot checked"></i> Проверено</span>
+            <span><i class="dot issue"></i> Есть замечание</span>
+            <span><i class="dot unavailable"></i> Не проверено</span>
           </div>
           <div class="report-rows">
-            {reportFields.map((field, index) => (
+            {reportSections.map((item, index) => (
               <div class="report-row">
                 <span class="row-index">{String(index + 1).padStart(2, "0")}</span>
-                <span class="row-name">{field[0]}</span>
-                <span class="row-value">{field[1]}</span>
-                <span class="row-status">—</span>
+                <span class="row-name">{item[0]}</span>
+                <span class="row-value">{item[1]}</span>
               </div>
             ))}
           </div>
-          <div class="panel-foot"><span>ПОЛЯ ОТЧЁТА</span><span>ЗНАЧЕНИЯ ВНОСЯТСЯ ПОСЛЕ ОСМОТРА</span></div>
+          <div class="panel-foot"><span>ОТЧЁТ / ПОЛЯ</span><span>БЕЗ ВЫДУМАННЫХ РЕЗУЛЬТАТОВ</span></div>
         </aside>
       </section>
 
       <section class="section scope-section" id="scope">
         <div class="section-head">
-          <div class="section-label">СОСТАВ ПРОВЕРКИ</div>
-          <div>
-            <h2>Что входит в осмотр</h2>
-            <p class="section-intro">Перечень направлений. Фактический объём зависит от доступа к автомобилю и условий на месте.</p>
-          </div>
+          <div class="section-label">ПРОТОКОЛ ОСМОТРА</div>
+          <div><h2>Что проверяем</h2><p class="section-intro">Состав проверки, метод и ограничения. Фактический объём зависит от автомобиля, места осмотра и согласия продавца.</p></div>
         </div>
-        <div class="scope-table">
-          {inspectionItems.map((item, index) => (
-            <article class="scope-row">
-              <span class="mono index">{String(index + 1).padStart(2, "0")}</span>
-              <h3>{item[0]}</h3>
-              <p>{item[1]}</p>
-              <span class="scope-status">ПО УСЛОВИЯМ ДОСТУПА</span>
+        <div class="check-table">
+          <div class="check-header"><span>УЗЕЛ</span><span>МЕТОД</span><span>ЧТО ФИКСИРУЕМ</span><span>ОГРАНИЧЕНИЕ</span></div>
+          {checks.map((item, index) => (
+            <article class="check-row">
+              <div class="check-name"><span class="mono">{String(index + 1).padStart(2, "0")}</span><h3>{item.name}</h3></div>
+              <p><b class="mobile-label">Метод</b>{item.method}</p>
+              <p><b class="mobile-label">Результат</b>{item.result}</p>
+              <p class="check-limit"><b class="mobile-label">Ограничение</b>{item.limit}</p>
             </article>
           ))}
         </div>
@@ -148,68 +124,61 @@ const faqs = [
 
       <section class="section report-section" id="report">
         <div class="section-head">
-          <div class="section-label">АРТЕФАКТ</div>
-          <div>
-            <h2>Что фиксируется</h2>
-            <p class="section-intro">Это структура отчёта, а не пример завершённой проверки. Фактические значения появляются только после осмотра.</p>
-          </div>
+          <div class="section-label">РЕЗУЛЬТАТ</div>
+          <div><h2>Не просто «всё нормально»</h2><p class="section-intro">В отчёте важно не только перечислить замечания, но и показать, где и каким способом проводилась проверка.</p></div>
         </div>
-        <div class="report-detail">
-          <div class="report-detail-head">
-            <span>INSPECTION RECORD</span>
-            <span>ПОЛЯ / 07</span>
+        <div class="report-layout">
+          <div class="report-detail">
+            <div class="report-detail-head"><span>REPORT FIELDS</span><span>5 РАЗДЕЛОВ</span></div>
+            {reportSections.map((item, index) => (
+              <div class="detail-line">
+                <span class="mono">{String(index + 1).padStart(2, "0")}</span><strong>{item[0]}</strong><span>{item[1]}</span>
+              </div>
+            ))}
+            <p class="report-disclaimer">Это схема будущего отчёта, а не заполненный результат реального осмотра.</p>
           </div>
-          {reportFields.map((field, index) => (
-            <div class="detail-line">
-              <span class="mono">{String(index + 1).padStart(2, "0")}</span>
-              <strong>{field[0]}</strong>
-              <span>{field[1]}</span>
-              <span class="empty-value">Не заполнено</span>
-            </div>
-          ))}
-          <p class="report-disclaimer">Отчёт отражает состояние и доступные данные на момент осмотра. Он не является гарантией исправности автомобиля.</p>
+          <aside class="finding-card">
+            <div class="finding-label">КАК ФИКСИРУЕТСЯ ЗАМЕЧАНИЕ</div>
+            <dl>
+              <div><dt>Место</dt><dd>Конкретный узел или участок</dd></div>
+              <div><dt>Наблюдение</dt><dd>Что обнаружено</dd></div>
+              <div><dt>Подтверждение</dt><dd>Фото, замер или диагностические данные — если доступны</dd></div>
+              <div><dt>Статус</dt><dd>Проверено / замечание / не проверено</dd></div>
+            </dl>
+          </aside>
         </div>
+      </section>
+
+      <section class="section process-section" id="process">
+        <div class="section-head">
+          <div class="section-label">ПОРЯДОК РАБОТЫ</div>
+          <div><h2>Сначала условия — потом выезд</h2><p class="section-intro">Проверка не подтверждается, пока не согласованы доступ, объём и стоимость.</p></div>
+        </div>
+        <ol class="process-list">
+          <li><span class="mono">01</span><div><h3>Вы присылаете объявление</h3><p>Ссылка, город и известные данные автомобиля.</p></div></li>
+          <li><span class="mono">02</span><div><h3>Проверяем возможность осмотра</h3><p>Уточняем продавца, доступ к автомобилю, запуск двигателя и возможность тест-драйва.</p></div></li>
+          <li><span class="mono">03</span><div><h3>Согласуем состав и цену</h3><p>Отдельно оговариваем дополнительные условия, например подъёмник.</p></div></li>
+          <li><span class="mono">04</span><div><h3>Проводим осмотр и оформляем результат</h3><p>Непроверенные пункты указываются отдельно. Они не выдаются за проверенные.</p></div></li>
+        </ol>
       </section>
 
       <section class="section limits-section" id="limits">
         <div class="section-head">
-          <div class="section-label">ОГРАНИЧЕНИЯ</div>
-          <div>
-            <h2>Что осмотр не доказывает</h2>
-            <p class="section-intro">Границы проверки важны не меньше списка работ.</p>
-          </div>
+          <div class="section-label">ГРАНИЦЫ УСЛУГИ</div>
+          <div><h2>Что проверка не гарантирует</h2><p class="section-intro">Ограничения фиксируются до заказа и в самом отчёте.</p></div>
         </div>
         <div class="limits-grid">
-          <article><span class="limit-mark">!</span><h3>Нет гарантии будущей надёжности</h3><p>Осмотр не предсказывает срок службы деталей и не исключает скрытые дефекты.</p></article>
-          <article><span class="limit-mark">!</span><h3>Не все узлы доступны</h3><p>Без подъёмника, разборки или согласия продавца часть элементов может остаться непроверенной.</p></article>
-          <article><span class="limit-mark">!</span><h3>Диагностика имеет пределы</h3><p>Электронный сканер не заменяет механическую проверку и не показывает все неисправности.</p></article>
-          <article><span class="limit-mark">!</span><h3>Не юридическое заключение</h3><p>Проверка документов и доступной истории не подтверждает юридическую чистоту сделки.</p></article>
+          <article><span class="limit-mark">!</span><h3>Не прогнозирует ресурс</h3><p>Осмотр не определяет, сколько прослужат детали, и не исключает скрытые дефекты.</p></article>
+          <article><span class="limit-mark">!</span><h3>Не заменяет подъёмник</h3><p>Без безопасного доступа снизу часть кузова и ходовой может остаться вне осмотра.</p></article>
+          <article><span class="limit-mark">!</span><h3>Не заменяет разборку</h3><p>Внутренние дефекты агрегатов нельзя исключить обычным осмотром и сканированием.</p></article>
+          <article><span class="limit-mark">!</span><h3>Не является юрэкспертизой</h3><p>Сверка документов и VIN не подтверждает юридическую чистоту сделки.</p></article>
         </div>
-      </section>
-
-      <section class="section process-section">
-        <div class="section-head">
-          <div class="section-label">ПОРЯДОК РАБОТЫ</div>
-          <div>
-            <h2>До выезда</h2>
-            <p class="section-intro">Условия согласуются до подтверждения осмотра.</p>
-          </div>
-        </div>
-        <ol class="process-list">
-          <li><span class="mono">01</span><div><h3>Вы отправляете объявление</h3><p>Ссылка, город и известные данные автомобиля.</p></div></li>
-          <li><span class="mono">02</span><div><h3>Уточняем доступ</h3><p>Возможность осмотра, согласие продавца и условия площадки.</p></div></li>
-          <li><span class="mono">03</span><div><h3>Согласуем объём и стоимость</h3><p>Выезд не подтверждается до согласования условий.</p></div></li>
-          <li><span class="mono">04</span><div><h3>Проводим осмотр и фиксируем результат</h3><p>Недоступные пункты отмечаются отдельно, а не выдаются за проверенные.</p></div></li>
-        </ol>
       </section>
 
       <section class="section faq-section" id="faq">
         <div class="section-head">
-          <div class="section-label">СПРАВКА</div>
-          <div>
-            <h2>Вопросы и ответы</h2>
-            <p class="section-intro">Коротко о составе и границах услуги.</p>
-          </div>
+          <div class="section-label">ВОПРОСЫ</div>
+          <div><h2>Перед заказом</h2><p class="section-intro">Ответы о формате и пределах проверки.</p></div>
         </div>
         <div class="faq-list">
           {faqs.map((item, index) => (
@@ -224,20 +193,20 @@ const faqs = [
       <section class="request-section" id="request">
         <div class="request-main">
           <div class="section-label">ПЕРВИЧНЫЙ ЗАПРОС</div>
-          <h2>Данные для оценки возможности осмотра</h2>
-          <p>Подготовьте информацию ниже. Отправка запроса и подтверждение выезда выполняются через согласованный канал связи.</p>
+          <h2>Пришлите данные автомобиля</h2>
+          <p>Сначала оценим возможность осмотра и согласуем условия. Кнопка справа копирует шаблон — она не отправляет сообщение.</p>
         </div>
         <div class="request-card">
-          <div class="request-card-head"><span>REQUEST / TEMPLATE</span><span>HU</span></div>
+          <div class="request-card-head"><span>REQUEST TEMPLATE</span><span>HU</span></div>
           <ul>
             <li>Ссылка на объявление</li>
             <li>Марка, модель и год — если известны</li>
-            <li>Город, где находится автомобиль</li>
+            <li>Город и адрес площадки — если известны</li>
             <li>VIN — если доступен</li>
-            <li>Контакт продавца или условия доступа — если известны</li>
+            <li>Контакт продавца и условия доступа — если известны</li>
           </ul>
           <button class="copy-button" type="button" data-copy-request>Скопировать шаблон <span aria-hidden="true">↗</span></button>
-          <p class="copy-status" aria-live="polite" data-copy-status>Кнопка копирует текст запроса. Она не отправляет сообщение.</p>
+          <p class="copy-status" aria-live="polite" data-copy-status>Шаблон запроса. Отправка выполняется отдельно через согласованный канал связи.</p>
         </div>
       </section>
     </main>
@@ -257,13 +226,13 @@ const faqs = [
           "Здравствуйте. Хочу уточнить возможность проверки автомобиля.",
           "Объявление: ",
           "Марка / модель / год: ",
-          "Город: ",
+          "Город / адрес: ",
           "VIN: ",
-          "Условия доступа / контакт продавца: "
-        ].join("\n");
+          "Контакт продавца / условия доступа: "
+        ].join("\\n");
         try {
           await navigator.clipboard.writeText(template);
-          if (copyStatus) copyStatus.textContent = "Шаблон скопирован. Кнопка не отправляет запрос.";
+          if (copyStatus) copyStatus.textContent = "Шаблон скопирован. Отправьте его через согласованный канал связи.";
         } catch {
           if (copyStatus) copyStatus.textContent = "Автоматическое копирование недоступно. Скопируйте данные вручную.";
         }
@@ -282,8 +251,8 @@ const faqs = [
     --surface: #171a1d;
     --surface-2: #1c2024;
     --text: #e8e9e7;
-    --muted: #9ba1a5;
-    --faint: #70787e;
+    --muted: #a4aaad;
+    --faint: #7d858a;
     --line: #30363b;
     --accent: #e45b4f;
   }
@@ -305,62 +274,73 @@ const faqs = [
   .header-link { padding: 9px 11px; border: 1px solid var(--line); color: var(--text); white-space: nowrap; }
   .header-link span { color: var(--accent); margin-left: 9px; }
   .hero { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(360px, .92fr); gap: clamp(32px, 5vw, 76px); align-items: center; padding: 66px 5vw 58px; border-bottom: 1px solid var(--line); }
-  .eyebrow, .section-label, .field-label, .panel-head, .panel-foot, .report-detail-head, .request-card-head { font: 650 10px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .07em; color: var(--muted); }
-  .status-dot { display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: var(--accent); }
-  h1 { max-width: 760px; margin: 24px 0 18px; font-size: clamp(42px, 6vw, 76px); line-height: .99; letter-spacing: -.065em; font-weight: 730; }
-  h1 span { color: var(--muted); }
-  .lead { max-width: 620px; margin: 0; color: #c0c5c7; font-size: 16px; line-height: 1.65; }
-  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 680px; margin: 30px 0 26px; padding: 17px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .facts div { display: grid; align-content: start; gap: 5px; }
-  .facts strong { font: 700 14px ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; color: var(--text); }
-  .facts span { max-width: 150px; color: var(--muted); font-size: 11px; line-height: 1.45; }
-  .primary-link { display: inline-flex; align-items: center; gap: 25px; padding: 11px 0; border-bottom: 1px solid var(--accent); font-size: 12px; font-weight: 650; }
-  .primary-link span { color: var(--accent); font-size: 16px; }
-  .report-preview, .report-detail, .request-card { min-width: 0; border: 1px solid var(--line); background: var(--surface); }
-  .panel-head, .report-detail-head, .request-card-head { display: flex; justify-content: space-between; gap: 12px; padding: 13px 15px; border-bottom: 1px solid var(--line); }
+  .eyebrow, .section-label, .field-label, .panel-head, .panel-foot, .report-detail-head, .request-card-head, .finding-label { color: var(--muted); font: 10px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; }
+  .eyebrow { display: flex; align-items: center; gap: 9px; }
+  .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  h1 { max-width: 650px; margin: 24px 0 18px; font-size: clamp(42px, 5.3vw, 76px); line-height: .99; letter-spacing: -.055em; font-weight: 680; }
+  h1 span { color: var(--accent); }
+  .lead { max-width: 610px; margin: 0; color: #c4c9ca; font-size: 16px; line-height: 1.65; }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 32px 0 26px; padding: 17px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .facts div { display: flex; flex-direction: column; gap: 6px; }
+  .facts strong { font-size: 13px; font-variant-numeric: tabular-nums; }
+  .facts span { color: var(--muted); font-size: 10px; line-height: 1.45; }
+  .primary-link { display: inline-flex; align-items: center; gap: 24px; padding: 13px 15px; background: var(--accent); color: #111315; font-size: 12px; font-weight: 750; }
+  .primary-link span { font-size: 17px; }
+  .hero-note { max-width: 500px; margin: 14px 0 0; color: var(--faint); font-size: 10px; line-height: 1.5; }
+  .report-preview { border: 1px solid #444b50; background: var(--surface); }
+  .panel-head, .panel-foot, .report-detail-head, .request-card-head { display: flex; justify-content: space-between; gap: 12px; padding: 13px 15px; border-bottom: 1px solid var(--line); }
   .panel-state { color: var(--accent); }
-  .report-title { display: flex; align-items: end; justify-content: space-between; gap: 12px; padding: 22px 16px 18px; }
-  .report-title div { display: grid; gap: 7px; }
-  .report-title strong { font-size: 17px; font-weight: 620; }
-  .field-label, .report-id { font-size: 9px; color: var(--faint); }
-  .report-id { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-  .report-rows { border-top: 1px solid var(--line); }
-  .report-row { display: grid; grid-template-columns: 24px minmax(85px, .7fr) minmax(0, 1.4fr) 16px; gap: 9px; align-items: start; padding: 11px 14px; border-bottom: 1px solid #272d31; }
-  .row-index, .row-status, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
-  .row-index, .row-status { font-size: 10px; color: var(--faint); }
+  .report-title { display: flex; justify-content: space-between; align-items: end; gap: 12px; padding: 20px 16px; }
+  .report-title>div { display: grid; gap: 8px; }
+  .report-title strong { font-size: 17px; }
+  .report-id { color: var(--faint); font: 10px ui-monospace, monospace; }
+  .status-legend { display: flex; flex-wrap: wrap; gap: 13px; padding: 0 16px 14px; color: var(--muted); font-size: 9px; }
+  .status-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 6px; height: 6px; display: inline-block; border-radius: 50%; }
+  .checked { background: #75a88a; }.issue { background: var(--accent); }.unavailable { background: #7d858a; }
+  .report-row { display: grid; grid-template-columns: 24px minmax(90px, .7fr) minmax(0, 1.3fr); gap: 9px; padding: 13px 14px; border-top: 1px solid var(--line); }
+  .row-index, .mono { color: var(--accent); font: 10px ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
   .row-name { font-size: 11px; font-weight: 650; }
-  .row-value { color: var(--muted); font-size: 10px; line-height: 1.45; }
-  .panel-foot { padding: 12px 14px; display: flex; justify-content: space-between; gap: 10px; font-size: 8px; }
-  .section { padding: 66px 5vw; border-bottom: 1px solid var(--line); }
-  .section-head { display: grid; grid-template-columns: minmax(140px, .5fr) minmax(0, 1.5fr); gap: 30px; margin-bottom: 34px; }
-  .section-label { padding-top: 9px; color: var(--accent); }
-  h2 { margin: 0; font-size: clamp(27px, 3.5vw, 42px); line-height: 1.1; letter-spacing: -.045em; font-weight: 680; }
-  .section-intro { max-width: 620px; margin: 11px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
-  .scope-table { border-top: 1px solid var(--line); }
-  .scope-row { display: grid; grid-template-columns: 42px minmax(150px, .65fr) minmax(240px, 1.5fr) minmax(110px, .7fr); gap: 18px; align-items: baseline; padding: 17px 12px; border-bottom: 1px solid var(--line); }
-  .index { color: var(--faint); font-size: 11px; }
-  .scope-row h3, .limits-grid h3, .process-list h3 { margin: 0; font-size: 14px; font-weight: 620; }
-  .scope-row p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
-  .scope-status { color: var(--faint); font: 9px ui-monospace, SFMono-Regular, Menlo, monospace; text-align: right; }
+  .row-value { color: var(--muted); font-size: 10px; line-height: 1.5; }
+  .panel-foot { border-top: 1px solid var(--line); border-bottom: 0; font-size: 8px; }
+  .section { padding: 68px 5vw; border-bottom: 1px solid var(--line); }
+  .section-head { display: grid; grid-template-columns: minmax(150px, .34fr) minmax(0, 1fr); gap: 32px; margin-bottom: 32px; }
+  .section-label { padding-top: 9px; }
+  h2 { margin: 0; font-size: clamp(29px, 3.2vw, 43px); line-height: 1.08; letter-spacing: -.04em; font-weight: 650; }
+  .section-intro { max-width: 690px; margin: 12px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+  .check-table { border-top: 1px solid var(--line); }
+  .check-header, .check-row { display: grid; grid-template-columns: minmax(130px, .8fr) minmax(150px, 1fr) minmax(180px, 1.2fr) minmax(160px, 1fr); gap: 18px; }
+  .check-header { padding: 11px 12px; color: var(--faint); font: 9px ui-monospace, monospace; letter-spacing: .06em; }
+  .check-row { padding: 17px 12px; border-top: 1px solid var(--line); }
+  .check-name { display: flex; gap: 10px; align-items: start; }
+  .check-name h3 { margin: 0; font-size: 12px; line-height: 1.45; }
+  .check-row p { margin: 0; color: #c1c6c8; font-size: 11px; line-height: 1.55; }
+  .check-limit { color: var(--muted) !important; }
+  .mobile-label { display: none; }
   .report-section { background: #141719; }
-  .report-detail { max-width: 980px; }
-  .detail-line { display: grid; grid-template-columns: 35px minmax(110px, .6fr) minmax(180px, 1.4fr) minmax(100px, .7fr); gap: 16px; align-items: baseline; padding: 14px 16px; border-bottom: 1px solid var(--line); }
-  .detail-line>span:first-child { color: var(--faint); font-size: 10px; }
-  .detail-line strong { font-size: 12px; }
-  .detail-line>span:nth-child(3) { color: var(--muted); font-size: 11px; line-height: 1.5; }
-  .empty-value { color: var(--faint); font: 10px ui-monospace, SFMono-Regular, Menlo, monospace; text-align: right; }
-  .report-disclaimer { margin: 0; padding: 14px 16px; color: var(--muted); font-size: 11px; line-height: 1.5; }
-  .limits-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
-  .limits-grid article { min-height: 180px; padding: 18px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .limit-mark { display: inline-grid; width: 20px; height: 20px; place-items: center; margin-bottom: 23px; border: 1px solid var(--accent); color: var(--accent); font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
-  .limits-grid h3 { line-height: 1.4; }
-  .limits-grid p { margin: 9px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+  .report-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(250px, .65fr); gap: 22px; align-items: start; }
+  .report-detail, .finding-card { border: 1px solid var(--line); background: var(--bg); }
+  .detail-line { display: grid; grid-template-columns: 28px minmax(130px, .55fr) minmax(0, 1.45fr); gap: 13px; align-items: start; padding: 16px; border-bottom: 1px solid var(--line); }
+  .detail-line strong { font-size: 11px; }
+  .detail-line>span:last-child { color: var(--muted); font-size: 11px; line-height: 1.55; }
+  .report-disclaimer { margin: 0; padding: 13px 16px; color: var(--faint); font-size: 10px; line-height: 1.5; }
+  .finding-label { padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .finding-card dl { margin: 0; padding: 4px 16px 10px; }
+  .finding-card dl div { padding: 13px 0; border-bottom: 1px solid var(--line); }
+  .finding-card dl div:last-child { border-bottom: 0; }
+  .finding-card dt { margin-bottom: 5px; color: var(--accent); font: 10px ui-monospace, monospace; }
+  .finding-card dd { margin: 0; color: #c1c6c8; font-size: 11px; line-height: 1.5; }
   .process-section { background: #141719; }
   .process-list { max-width: 900px; margin: 0 0 0 auto; padding: 0; list-style: none; border-top: 1px solid var(--line); }
   .process-list li { display: grid; grid-template-columns: 45px 1fr; gap: 15px; padding: 18px 8px; border-bottom: 1px solid var(--line); }
   .process-list li>span { padding-top: 2px; color: var(--accent); font-size: 11px; }
-  .process-list h3 { font-size: 14px; }
+  .process-list h3 { margin: 0; font-size: 14px; }
   .process-list p { margin: 5px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+  .limits-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+  .limits-grid article { min-height: 170px; padding: 18px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .limit-mark { display: inline-grid; width: 20px; height: 20px; place-items: center; margin-bottom: 20px; border: 1px solid var(--accent); color: var(--accent); font: 12px ui-monospace, monospace; }
+  .limits-grid h3 { margin: 0; font-size: 12px; line-height: 1.4; }
+  .limits-grid p { margin: 9px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
   .faq-list { max-width: 980px; margin-left: auto; border-top: 1px solid var(--line); }
   .faq-item { border-bottom: 1px solid var(--line); }
   .faq-item summary { display: grid; grid-template-columns: 35px 1fr 20px; gap: 12px; align-items: center; padding: 17px 8px; cursor: pointer; list-style: none; }
@@ -382,19 +362,16 @@ const faqs = [
   .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 70px; padding: 16px 5vw; color: var(--muted); font-size: 9px; }
   .site-footer .brand { color: var(--text); font-size: 11px; }
   .site-footer>a:nth-of-type(2) { color: var(--text); }
-  @media (max-width: 900px) {
+  @media (max-width: 1000px) {
     .site-header { padding: 0 3vw; gap: 14px; }
     nav { gap: 12px; }
     nav a, .header-link { font-size: 10px; }
     .hero { grid-template-columns: 1fr 1fr; gap: 24px; padding-right: 3vw; padding-left: 3vw; }
-    .facts { gap: 9px; }
     .section, .request-section { padding-right: 3vw; padding-left: 3vw; }
-    .scope-row { grid-template-columns: 30px minmax(120px, .65fr) minmax(180px, 1.4fr); }
-    .scope-status { grid-column: 3; text-align: left; }
+    .check-header, .check-row { grid-template-columns: minmax(110px, .8fr) minmax(130px, 1fr) minmax(150px, 1.2fr) minmax(140px, 1fr); gap: 12px; }
     .limits-grid { grid-template-columns: repeat(2, 1fr); }
   }
-  @media (max-width: 640px) {
-    html { scroll-padding-top: 16px; }
+  @media (max-width: 720px) {
     .site-header { min-height: 60px; padding: 0 16px; gap: 10px; }
     .brand { font-size: 10px; gap: 7px; }
     .brand-mark { width: 24px; height: 24px; }
@@ -403,11 +380,11 @@ const faqs = [
     .hero { grid-template-columns: 1fr; gap: 28px; padding: 39px 18px 35px; }
     h1 { max-width: 520px; margin: 19px 0 14px; font-size: clamp(40px, 11vw, 58px); }
     .lead { font-size: 14px; }
-    .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 22px 0 18px; padding: 13px 0; }
-    .facts strong { font-size: 12px; }
-    .facts span { font-size: 10px; }
+    .facts { gap: 8px; margin: 22px 0 18px; padding: 13px 0; }
+    .facts strong { font-size: 11px; }
+    .facts span { font-size: 9px; }
     .report-preview { width: 100%; }
-    .report-row { grid-template-columns: 20px minmax(75px, .7fr) minmax(0, 1.3fr) 12px; gap: 6px; padding: 10px 9px; }
+    .report-row { grid-template-columns: 20px minmax(78px, .7fr) minmax(0, 1.3fr); gap: 6px; padding: 10px 9px; }
     .row-name { font-size: 10px; }
     .row-value { font-size: 9px; }
     .panel-foot { font-size: 7px; }
@@ -415,14 +392,14 @@ const faqs = [
     .section-head { grid-template-columns: 1fr; gap: 13px; margin-bottom: 23px; }
     .section-label { padding-top: 0; }
     h2 { font-size: 30px; }
-    .scope-row { grid-template-columns: 25px minmax(0, 1fr); gap: 7px 12px; padding: 14px 7px; }
-    .scope-row h3 { font-size: 13px; }
-    .scope-row p { grid-column: 2; font-size: 11px; }
-    .scope-status { grid-column: 2; font-size: 8px; }
+    .check-header { display: none; }
+    .check-row { grid-template-columns: 1fr; gap: 9px; padding: 16px 10px; }
+    .check-name { align-items: center; }
+    .check-row p { padding-left: 30px; font-size: 11px; }
+    .mobile-label { display: block; margin-bottom: 2px; color: var(--faint); font: 9px ui-monospace, monospace; text-transform: uppercase; }
     .detail-line { grid-template-columns: 23px minmax(85px, .65fr) minmax(0, 1.35fr); gap: 8px; padding: 12px 10px; }
-    .detail-line strong { font-size: 11px; }
-    .detail-line>span:nth-child(3) { font-size: 10px; }
-    .empty-value { grid-column: 2 / 4; text-align: left; font-size: 9px; }
+    .detail-line strong, .detail-line>span:last-child { font-size: 10px; }
+    .report-layout { grid-template-columns: 1fr; }
     .limits-grid { grid-template-columns: 1fr 1fr; }
     .limits-grid article { min-height: 0; padding: 13px; }
     .limit-mark { margin-bottom: 14px; }
@@ -436,6 +413,15 @@ const faqs = [
     .site-footer { flex-wrap: wrap; padding: 20px 18px; }
     .site-footer>span:nth-of-type(1) { order: 3; width: 100%; }
     .site-footer .mono { margin-left: auto; }
+  }
+  @media (max-width: 380px) {
+    .hero { padding-right: 15px; padding-left: 15px; }
+    .facts { grid-template-columns: 1fr 1fr; }
+    .facts div:last-child { grid-column: 1 / -1; }
+    .report-row { grid-template-columns: 18px minmax(70px, .65fr) minmax(0, 1.35fr); }
+    .status-legend { gap: 8px; font-size: 8px; }
+    .section, .request-section { padding-right: 15px; padding-left: 15px; }
+    .limits-grid { grid-template-columns: 1fr; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
