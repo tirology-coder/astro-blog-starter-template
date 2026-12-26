@@ -2,6 +2,20 @@
 const title = "АВТОПОДБОР HU — независимая проверка автомобиля в Венгрии";
 const description = "Проверка выбранного подержанного автомобиля перед покупкой в Венгрии. Кузов, коррозия, диагностика, техника, тест-драйв при доступности и письменный отчёт.";
 
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Независимая проверка подержанного автомобиля",
+  "serviceType": "Техническая проверка автомобиля перед покупкой",
+  "description": description,
+  "areaServed": {
+    "@type": "Country",
+    "name": "Hungary"
+  },
+  "availableLanguage": "Russian",
+  "url": "https://astro-blog-starter-template.tirology.workers.dev/"
+};
+
 const checks = [
   { name: "Кузов и ЛКП", method: "Осмотр панелей и измерение толщины покрытия", result: "Замеры по доступным элементам, следы окраски и ремонта" },
   { name: "Коррозия и силовые элементы", method: "Визуальный осмотр доступных зон", result: "Коррозия, состояние доступных порогов, арок и днища" },
@@ -32,6 +46,7 @@ const faqs = [
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#111315" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="color-scheme" content="dark" />
     <link rel="canonical" href="https://astro-blog-starter-template.tirology.workers.dev/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -46,6 +61,7 @@ const faqs = [
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <title>{title}</title>
+    <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)}></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">К содержанию</a>
@@ -59,6 +75,16 @@ const faqs = [
         <a href="#process">Порядок работы</a>
         <a href="#faq">Вопросы</a>
       </nav>
+      <details class="mobile-menu">
+        <summary aria-label="Открыть навигацию"><span>МЕНЮ</span><span aria-hidden="true">+</span></summary>
+        <div class="mobile-menu-panel">
+          <a href="#scope">Что проверяем</a>
+          <a href="#report">Отчёт</a>
+          <a href="#process">Порядок работы</a>
+          <a href="#limits">Границы услуги</a>
+          <a href="#faq">Вопросы</a>
+        </div>
+      </details>
       <a class="header-link" href="#request">Запросить проверку <span aria-hidden="true">↗</span></a>
     </header>
 
@@ -282,6 +308,7 @@ const faqs = [
   .brand-mark { width: 34px; height: 27px; display: grid; place-items: center; background: var(--accent); color: #111315; font-size: 16px; font-weight: 850; }
   .accent { color: var(--accent); }
   nav { display: flex; align-items: center; gap: clamp(14px, 2vw, 28px); }
+  .mobile-menu { display: none; }
   nav a, .header-link { font-size: 11px; color: var(--muted); }
   nav a:hover, .header-link:hover { color: var(--text); }
   .header-link { display: inline-flex; min-height: 44px; align-items: center; padding: 9px 11px; border: var(--border-hairline); color: var(--text); white-space: nowrap; }
@@ -384,7 +411,18 @@ const faqs = [
     .site-header { min-height: 60px; padding: 0 16px; gap: 10px; }
     .brand { font-size: 10px; gap: 7px; }
     .brand-mark { width: 24px; height: 24px; }
+    .header-link { font-size: 0; }
+    .header-link span { margin-left: 0; font-size: 16px; }
+    .header-link::before { content: "ЗАПРОС"; font: 9px var(--font-mono); }
     nav { display: none; }
+    .mobile-menu { position: relative; display: block; margin-left: auto; }
+    .mobile-menu summary { display: flex; min-height: 44px; align-items: center; gap: 8px; padding: 8px; border: var(--border-hairline); color: var(--muted); cursor: pointer; list-style: none; font: 9px var(--font-mono); }
+    .mobile-menu summary::-webkit-details-marker { display: none; }
+    .mobile-menu summary span:last-child { color: var(--accent); font-size: 15px; }
+    .mobile-menu[open] summary span:last-child { transform: rotate(45deg); }
+    .mobile-menu-panel { position: absolute; z-index: 15; top: calc(100% + 8px); right: 0; display: grid; min-width: 190px; padding: 6px; border: var(--border-hairline); background: var(--surface); box-shadow: 0 12px 30px #0008; }
+    .mobile-menu-panel a { min-height: 44px; display: flex; align-items: center; padding: 10px 12px; color: var(--text); font-size: 12px; }
+    .mobile-menu-panel a:hover { background: var(--surface-2); }
     .header-link { padding: 8px; font-size: 9px; }
     .hero { grid-template-columns: 1fr; gap: 28px; padding: 39px 18px 35px; }
     h1 { max-width: 520px; margin: 19px 0 14px; font-size: clamp(40px, 11vw, 58px); }
