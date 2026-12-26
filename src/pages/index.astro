@@ -4,50 +4,82 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 import { getCollection } from 'astro:content';
-const posts = (await getCollection('blog')).sort((a,b)=>b.data.pubDate.valueOf()-a.data.pubDate.valueOf()).slice(0,4);
+const posts = (await getCollection('blog')).sort((a,b)=>b.data.pubDate.valueOf()-a.data.pubDate.valueOf()).slice(0,3);
 ---
 <!doctype html>
 <html lang="ru">
-<head><BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION}/><meta name="theme-color" content="#111111"/></head>
+<head>
+  <BaseHead title="Проверка автомобиля перед покупкой в Венгрии | АВТОПОДБОР HU" description={SITE_DESCRIPTION}/>
+  <meta name="theme-color" content="#111111"/>
+</head>
 <body>
 <Header/>
 <main>
 <section class="hero">
-  <div class="eyebrow"><span class="dot"></span> НЕЗАВИСИМО О ПОДЕРЖАННЫХ АВТОМОБИЛЯХ <span>· ЕВРОПА</span></div>
-  <h1>ПОКУПАЙТЕ АВТО —<br/><em>ОСОЗНАННО.</em></h1>
-  <div class="hero-bottom"><p>Помогаем разобраться в состоянии подержанного автомобиля до покупки. Объясняем, что проверять, где искать проблемы и каких расходов ожидать.</p><a href="/blog">ЧИТАТЬ МАТЕРИАЛЫ <b>↗</b></a></div>
-  <div class="hero-index">АВТОПОДБОР <span>ПРОВЕРКА · РЕМОНТ · РАСХОДЫ</span></div>
+  <div class="eyebrow"><span class="dot"></span> НЕЗАВИСИМАЯ ПРОВЕРКА АВТОМОБИЛЕЙ <span>· ВЕНГРИЯ HU 🇭🇺</span></div>
+  <h1>ПЕРЕД ПОКУПКОЙ —<br/><em>СНАЧАЛА ПРОВЕРКА.</em></h1>
+  <div class="hero-bottom">
+    <p>Помогаем оценить состояние подержанного автомобиля до сделки. Проверяем важные узлы, обращаем внимание на следы ремонта и коррозию, объясняем возможные риски простым языком.</p>
+    <a href="#services">ЧТО ВХОДИТ В ПРОВЕРКУ <b>↓</b></a>
+  </div>
+  <div class="hero-index"><span>АВТОПОДБОР HU 🇭🇺</span><span>ВЕНГРИЯ · ПЕРЕД ПОКУПКОЙ</span></div>
 </section>
-<section class="manifesto">
-  <div class="label">01 / НАША ЗАДАЧА</div>
-  <div><h2>ЗНАТЬ СОСТОЯНИЕ.<br/><span>ПОНИМАТЬ РАСХОДЫ.</span></h2><p>Покупка подержанного автомобиля — это не только цена в объявлении. Важно проверить кузов, двигатель, коробку передач и другие узлы, а затем оценить возможные затраты на ремонт и обслуживание.</p></div>
-</section>
-<section class="topics">
-  <div class="label">02 / ЧТО МЫ ИЗУЧАЕМ</div>
-  <div class="topic-grid">
-    <article><small>01 — ДИАГНОСТИКА</small><h3>ПРОВЕРКА АВТО</h3><p>Как проверить автомобиль перед покупкой и правильно понять результаты диагностики.</p></article>
-    <article><small>02 — КУЗОВ</small><h3>КУЗОВ И РЖАВЧИНА</h3><p>Как найти следы аварии, скрытый ремонт и коррозию.</p></article>
-    <article><small>03 — ТЕХНИКА</small><h3>ДВИГАТЕЛЬ И КПП</h3><p>На что обратить внимание при проверке мотора и коробки передач.</p></article>
-    <article><small>04 — РАСХОДЫ</small><h3>СТОИМОСТЬ ВЛАДЕНИЯ</h3><p>Сколько стоят обслуживание, ремонт, топливо и другие расходы.</p></article>
+
+<section class="intro">
+  <div class="label">01 / ЧЕМ МЫ ПОМОГАЕМ</div>
+  <div>
+    <h2>ЧТОБЫ ВЫ ЗНАЛИ,<br/><span>ЧТО ПОКУПАЕТЕ.</span></h2>
+    <p>Красивое объявление не показывает реальное состояние машины. До покупки важно проверить кузов, технические узлы и документы, а также понять, какие расходы могут появиться после сделки.</p>
+    <p>Наша задача — дать понятную картину состояния автомобиля и обратить ваше внимание на то, что может повлиять на решение о покупке.</p>
   </div>
 </section>
-<section class="latest">
-  <div class="latest-head"><div class="label">03 / НОВЫЕ МАТЕРИАЛЫ</div><a href="/blog">ВСЕ МАТЕРИАЛЫ ↗</a></div>
+
+<section class="services" id="services">
+  <div class="label">02 / ЧТО ПРОВЕРЯЕМ</div>
+  <div class="service-grid">
+    <article><small>01 — КУЗОВ</small><h3>КУЗОВ И ЛАКОКРАСОЧНОЕ ПОКРЫТИЕ</h3><p>Ищем следы аварийного ремонта, окрашенные детали, нарушения геометрии и другие заметные признаки повреждений.</p></article>
+    <article><small>02 — КОРРОЗИЯ</small><h3>РЖАВЧИНА И СКРЫТЫЕ ЗОНЫ</h3><p>Осматриваем доступные участки кузова и днища, обращаем внимание на очаги коррозии и следы предыдущего ремонта.</p></article>
+    <article><small>03 — ТЕХНИКА</small><h3>ДВИГАТЕЛЬ И КОРОБКА ПЕРЕДАЧ</h3><p>Оцениваем доступные признаки неисправностей, работу основных узлов и поведение автомобиля.</p></article>
+    <article><small>04 — ЭЛЕКТРОНИКА</small><h3>КОМПЬЮТЕРНАЯ ДИАГНОСТИКА</h3><p>Считываем доступные электронные ошибки подходящим диагностическим оборудованием. Объясняем, что они могут означать.</p></article>
+    <article><small>05 — ДОКУМЕНТЫ</small><h3>ДАННЫЕ И ИСТОРИЯ</h3><p>Помогаем проверить доступные сведения об автомобиле и сопоставить их с информацией продавца.</p></article>
+    <article><small>06 — ИТОГ</small><h3>РИСКИ И БУДУЩИЕ РАСХОДЫ</h3><p>Объясняем найденные недостатки, их возможное значение и на что стоит заложить деньги после покупки.</p></article>
+  </div>
+  <p class="note">Объём проверки зависит от автомобиля, места осмотра и доступа к отдельным узлам и системам. Осмотр не может гарантировать отсутствие всех скрытых неисправностей.</p>
+</section>
+
+<section class="process">
+  <div class="label">03 / КАК МЫ РАБОТАЕМ</div>
+  <div>
+    <h2>ПОНЯТНО.<br/><span>ПО ПОРЯДКУ.</span></h2>
+    <div class="steps">
+      <article><b>01</b><div><h3>Вы выбираете автомобиль</h3><p>Находите подходящее объявление и собираете информацию о машине.</p></div></article>
+      <article><b>02</b><div><h3>Согласуем возможность проверки</h3><p>Уточняем модель, адрес, доступность автомобиля и объём осмотра.</p></div></article>
+      <article><b>03</b><div><h3>Проводим осмотр</h3><p>Проверяем доступные элементы и фиксируем обнаруженные замечания.</p></div></article>
+      <article><b>04</b><div><h3>Объясняем результат</h3><p>Вы получаете понятное описание состояния, рисков и вопросов, которые важно решить до покупки.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="materials" id="materials">
+  <div class="materials-head"><div class="label">04 / ПОЛЕЗНО ЗНАТЬ ПЕРЕД ПОКУПКОЙ</div><a href="/blog">ВСЕ МАТЕРИАЛЫ ↗</a></div>
   <div class="post-list">{posts.map((post,i)=><a class="post" href={`/blog/${post.id}/`}><span class="num">0{i+1}</span><div><h3>{post.data.title}</h3><p>{post.data.description}</p></div><span class="arrow">↗</span></a>)}</div>
 </section>
-<section class="closing"><div class="label">04 / НАШ ПРИНЦИП</div><h2>НЕ ГАДАТЬ.<br/><span>ПРОВЕРЯТЬ.</span></h2></section>
+
+<section class="closing"><div class="label">05 / АВТОПОДБОР HU 🇭🇺</div><h2>НЕ ПОЛАГАТЬСЯ<br/><span>НА ОБЕЩАНИЯ. ПРОВЕРЯТЬ.</span></h2><p>Подержанный автомобиль стоит оценивать по его реальному состоянию, а не только по словам продавца.</p></section>
 </main>
 <Footer/>
 </body>
 </html>
 <style>
 :global(*){box-sizing:border-box}:global(html){background:#111;scroll-behavior:smooth}:global(body){margin:0;background:#111;color:#f1f0eb;font-family:Arial,Helvetica,sans-serif}
-.hero{min-height:620px;padding:38px 6vw 30px;display:flex;flex-direction:column;justify-content:space-between;border-bottom:1px solid #393936;position:relative;overflow:hidden}
-.eyebrow,.label,.hero-index,small,.latest-head>a,.post .num{font:10px monospace;letter-spacing:.12em;color:#92918b}.dot{display:inline-block;width:7px;height:7px;background:#df4038;border-radius:50%;margin-right:10px}
-h1{font-size:clamp(52px,10vw,128px);line-height:.91;letter-spacing:-.085em;margin:80px 0 42px;font-weight:800;position:relative;z-index:1}h1 em{font-style:normal;color:#777771}
-.hero-bottom{display:flex;justify-content:space-between;align-items:end;gap:30px}.hero-bottom p{max-width:480px;color:#c0bfb8;line-height:1.75;font-size:16px}.hero-bottom a,.latest-head>a{color:#f1f0eb;text-decoration:none;font:10px monospace;letter-spacing:.1em;white-space:nowrap}.hero-bottom b{color:#df4038;margin-left:12px}.hero-index{display:flex;justify-content:space-between;margin-top:55px}
-.manifesto,.topics,.latest,.closing{padding:90px 6vw;border-bottom:1px solid #393936;display:grid;grid-template-columns:1fr 2fr;gap:5vw}.label{color:#df4038}h2{font-size:clamp(32px,5vw,62px);letter-spacing:-.07em;line-height:1.02;margin:0 0 25px}h2 span{color:#92918b}.manifesto p{max-width:560px;color:#c0bfb8;line-height:1.8;font-size:16px}
-.topic-grid{display:grid;grid-template-columns:1fr 1fr}.topic-grid article{padding:24px 28px 28px 0;border-top:1px solid #444}.topic-grid article:nth-child(even){padding-left:28px;border-left:1px solid #444}.topic-grid h3{font-size:22px;letter-spacing:-.04em;margin:25px 0 8px}.topic-grid p,.post p{font-size:15px;color:#b0afa9;line-height:1.7;max-width:380px}.topic-grid small{color:#df4038}
-.latest{display:block}.latest-head{display:flex;justify-content:space-between;margin-bottom:30px}.post{display:grid;grid-template-columns:60px 1fr 30px;gap:20px;padding:24px 0;border-top:1px solid #393936;text-decoration:none;color:#f1f0eb;align-items:start}.post h3{margin:0;font-size:clamp(18px,2.4vw,27px);letter-spacing:-.04em}.post p{margin:8px 0 0}.post .num,.post .arrow{color:#df4038}.closing{display:block}.closing h2{margin-top:35px}
-@media(max-width:700px){.hero{min-height:590px;padding:28px 20px}.hero-bottom{display:block}.hero-bottom p{font-size:15px}.hero-bottom a{display:inline-block;margin-top:20px}.manifesto,.topics{padding:65px 20px;grid-template-columns:1fr;gap:30px}.latest,.closing{padding:65px 20px}.topic-grid{grid-template-columns:1fr}.topic-grid article:nth-child(even){padding-left:0;border-left:0}.post{grid-template-columns:32px 1fr 20px;gap:10px}.latest-head{gap:15px}.latest-head>a{font-size:9px}}
+.hero{min-height:610px;padding:38px 6vw 30px;display:flex;flex-direction:column;justify-content:space-between;border-bottom:1px solid #393936;position:relative;overflow:hidden}
+.eyebrow,.label,.hero-index,small,.materials-head>a,.post .num{font:10px monospace;letter-spacing:.12em;color:#92918b}.dot{display:inline-block;width:7px;height:7px;background:#df4038;border-radius:50%;margin-right:10px}
+h1{font-size:clamp(48px,9vw,116px);line-height:.94;letter-spacing:-.08em;margin:75px 0 42px;font-weight:800;position:relative;z-index:1}h1 em{font-style:normal;color:#85847e}
+.hero-bottom{display:flex;justify-content:space-between;align-items:end;gap:30px}.hero-bottom p{max-width:570px;color:#c0bfb8;line-height:1.75;font-size:16px}.hero-bottom a,.materials-head>a{color:#f1f0eb;text-decoration:none;font:10px monospace;letter-spacing:.1em;white-space:nowrap}.hero-bottom b{color:#df4038;margin-left:12px}.hero-index{display:flex;justify-content:space-between;margin-top:48px}
+.intro,.services,.process{padding:86px 6vw;border-bottom:1px solid #393936;display:grid;grid-template-columns:1fr 2fr;gap:5vw}.label{color:#df4038}h2{font-size:clamp(32px,5vw,62px);letter-spacing:-.07em;line-height:1.04;margin:0 0 25px}h2 span{color:#92918b}.intro p,.closing p{max-width:620px;color:#c0bfb8;line-height:1.8;font-size:16px}
+.service-grid{display:grid;grid-template-columns:1fr 1fr}.service-grid article{padding:24px 28px 25px 0;border-top:1px solid #444}.service-grid article:nth-child(even){padding-left:28px;border-left:1px solid #444}.service-grid h3{font-size:19px;line-height:1.25;letter-spacing:-.035em;margin:22px 0 8px}.service-grid p,.steps p,.post p{font-size:14px;color:#b0afa9;line-height:1.7;max-width:420px}.service-grid small{color:#df4038}.note{grid-column:2;color:#85847e;font-size:12px;line-height:1.7;max-width:700px;margin:12px 0 0}
+.steps article{display:grid;grid-template-columns:42px 1fr;gap:16px;padding:19px 0;border-top:1px solid #444}.steps article>b{font:12px monospace;color:#df4038}.steps h3{font-size:18px;margin:0 0 5px}.steps p{margin:0}
+.materials{padding:78px 6vw;border-bottom:1px solid #393936}.materials-head{display:flex;justify-content:space-between;margin-bottom:26px}.post{display:grid;grid-template-columns:45px 1fr 24px;gap:16px;padding:22px 0;border-top:1px solid #393936;text-decoration:none;color:#f1f0eb;align-items:start}.post h3{margin:0;font-size:clamp(18px,2.4vw,25px);letter-spacing:-.04em}.post p{margin:7px 0 0}.post .num,.post .arrow{color:#df4038}
+.closing{padding:78px 6vw 88px}.closing h2{margin:30px 0 18px}
+@media(max-width:700px){.hero{min-height:590px;padding:28px 20px}.hero-bottom{display:block}.hero-bottom p{font-size:15px}.hero-bottom a{display:inline-block;margin-top:18px}.intro,.services,.process{padding:62px 20px;grid-template-columns:1fr;gap:28px}.service-grid{grid-template-columns:1fr}.service-grid article:nth-child(even){padding-left:0;border-left:0}.note{grid-column:1}.materials{padding:62px 20px}.closing{padding:62px 20px}.post{grid-template-columns:28px 1fr 18px;gap:10px}.materials-head{gap:12px}.materials-head>a{font-size:9px}.hero-index{font-size:9px;gap:10px}}
 </style>
