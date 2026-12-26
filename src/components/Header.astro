@@ -4,23 +4,23 @@ import { SITE_TITLE } from '../consts';
 ---
 <header>
   <nav>
-    <a class="brand" href="/"><span>AUTO</span><i>/</i>CONTROL</a>
+    <a class="brand" href="/" aria-label="АВТОПОДБОР — главная">АВТО<span>ПОДБОР</span></a>
     <div class="links">
       <HeaderLink href="/">Главная</HeaderLink>
       <HeaderLink href="/blog">Материалы</HeaderLink>
       <a href="/about">О проекте</a>
     </div>
-    <span class="edition">INDEPENDENT AUTO JOURNAL</span>
+    <span class="edition">НЕЗАВИСИМО О ПОДЕРЖАННЫХ АВТО</span>
   </nav>
 </header>
 <style>
   header{background:#111;color:#f2f0e9;border-bottom:1px solid #393936;padding:0 6vw}
   nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-  .brand{font-weight:800;letter-spacing:-.07em;font-size:17px;color:#f2f0e9;text-decoration:none;white-space:nowrap}
-  .brand i{font-style:normal;color:#df4038;padding:0 3px}
+  .brand{font-weight:800;letter-spacing:-.065em;font-size:19px;color:#f2f0e9;text-decoration:none;white-space:nowrap}
+  .brand span{color:#df4038}
   .links{display:flex;gap:28px;align-items:center}
   .links a{color:#aaa;text-decoration:none;font-size:12px;letter-spacing:.04em}
   .links a:hover,.links a.active{color:#fff}
-  .edition{font:9px monospace;letter-spacing:.12em;color:#777}
+  .edition{font:9px monospace;letter-spacing:.1em;color:#777}
   @media(max-width:700px){header{padding:0 20px}nav{min-height:64px;flex-wrap:wrap;padding:14px 0}.edition{display:none}.links{gap:18px}.links a{font-size:11px}}
 </style>
