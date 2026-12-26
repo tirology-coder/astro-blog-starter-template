@@ -17,8 +17,9 @@ const structuredData = {
   name: "АВТОПОДБОР HU",
   description,
   url: "https://astro-blog-starter-template.tirology.workers.dev/",
-  areaServed: { "@type": "Country", name: "Hungary" },
-  serviceType: "Независимая проверка подержанных автомобилей перед покупкой"
+  serviceType: "Независимая проверка подержанных автомобилей перед покупкой",
+  availableLanguage: ["Russian"],
+  areaServed: { "@type": "Country", name: "Hungary" }
 };
 const faqs = [
   { q: "Вы подбираете автомобиль с нуля?", a: "Основная услуга — независимая проверка конкретного автомобиля, который вы уже нашли. Полный поиск и подбор автомобиля пока не заявляется." },
@@ -35,6 +36,14 @@ const faqs = [
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#111111" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="canonical" href="https://astro-blog-starter-template.tirology.workers.dev/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="keywords" content="проверка авто Венгрия, проверка автомобиля перед покупкой, автоподбор Венгрия, autóvizsgálat, állapotfelmérés" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:url" content="https://astro-blog-starter-template.tirology.workers.dev/" />
+    <meta name="twitter:card" content="summary" />
     <meta name="color-scheme" content="dark" />
     <link rel="canonical" href="https://astro-blog-starter-template.tirology.workers.dev/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -64,7 +73,7 @@ const faqs = [
           <a href="#service">УСЛУГА</a><a href="#check">ЧТО ПРОВЕРЯЕМ</a><a href="#process">КАК ЭТО РАБОТАЕТ</a><a href="#faq">ВОПРОСЫ</a>
         </div>
       </details>
-      <a class="header-cta" href="#process">КАК ЗАКАЗАТЬ <span>↗</span></a>
+      <a class="header-cta" href="#contact">ОТПРАВИТЬ АВТО <span>↗</span></a>
     </header>
 
     <main id="top" tabindex="-1">
@@ -156,12 +165,17 @@ const faqs = [
         </div>
       </section>
 
-      <section class="final-section">
+      <section class="final-section" id="contact">
         <div class="final-inner">
           <p class="overline"><span class="live-dot"></span> АВТОПОДБОР HU / ВЕНГРИЯ</p>
           <h2>СНАЧАЛА<br /><em>ПРОВЕРЬТЕ.</em><br />ПОТОМ ПОКУПАЙТЕ.</h2>
           <p>Независимый взгляд на автомобиль до принятия решения.</p>
-          <a href="#process" class="final-link">ПОСМОТРЕТЬ ПОРЯДОК РАБОТЫ <span>↗</span></a>
+          <div class="contact-request">
+            <p class="contact-label">ЧТО ПРИСЛАТЬ ДЛЯ ПЕРВИЧНОГО ЗАПРОСА</p>
+            <ul><li>Ссылку на объявление</li><li>VIN или регистрационный номер, если известен</li><li>Город, где находится автомобиль</li></ul>
+            <button class="copy-request" type="button" data-copy-request>СКОПИРОВАТЬ ШАБЛОН СООБЩЕНИЯ <span>↗</span></button>
+            <p class="contact-hint" aria-live="polite" data-copy-status>Скопируйте шаблон и отправьте его через согласованный канал связи.</p>
+          </div>
         </div>
         <div class="final-index">HU<br />2026</div>
       </section>
@@ -173,6 +187,19 @@ const faqs = [
       <a href="#top">НАВЕРХ ↑</a>
       <small>© 2026</small>
     </footer>
+    <script>
+      const requestButton = document.querySelector("[data-copy-request]");
+      const requestStatus = document.querySelector("[data-copy-status]");
+      requestButton?.addEventListener("click", async () => {
+        const message = "Здравствуйте! Хочу заказать проверку автомобиля перед покупкой.\\nСсылка на объявление: \\nVIN / номер: \\nГород автомобиля: \\nДополнительная информация: ";
+        try {
+          await navigator.clipboard.writeText(message);
+          if (requestStatus) requestStatus.textContent = "Шаблон скопирован. Заполните поля и отправьте сообщение."; 
+        } catch {
+          if (requestStatus) requestStatus.textContent = "Не удалось скопировать автоматически. Вы можете составить сообщение по списку выше."; 
+        }
+      });
+    </script>
   </body>
 </html>
 
@@ -272,6 +299,13 @@ const faqs = [
   .final-inner>p:not(.overline){font-size:14px;margin:28px 0;color:#3a1715}
   .final-link{display:inline-block;border-bottom:1px solid #111;padding:0 0 12px;margin-top:10px}
   .final-link span{font-size:17px;margin-left:20px}
+  .contact-request{margin-top:30px;max-width:520px}
+  .contact-label{font-size:10px;font-weight:800;letter-spacing:.1em;color:#3a1715}
+  .contact-request ul{padding-left:18px;margin:12px 0 22px;color:#3a1715;font-size:13px;line-height:1.9}
+  .copy-request{border:1px solid #111;background:#111;color:#f4f3ef;padding:14px 17px;font:700 10px Arial,Helvetica,sans-serif;letter-spacing:.08em;cursor:pointer}
+  .copy-request span{color:var(--red);margin-left:18px}
+  .copy-request:focus-visible{outline-color:#fff}
+  .contact-hint{font-size:11px;color:#3a1715;line-height:1.6}
   .final-index{position:absolute;right:6vw;bottom:55px;font-size:clamp(80px,17vw,220px);line-height:.8;font-weight:900;letter-spacing:-.1em;color:rgba(0,0,0,.1);text-align:right}
   .footer{min-height:84px;padding:22px 5.5vw;display:flex;align-items:center;justify-content:space-between;gap:22px;color:#a5a49f;font-size:9px}
   .footer .brand{color:var(--white);font-size:12px}
