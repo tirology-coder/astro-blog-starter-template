@@ -1,122 +1,262 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import { SITE_DESCRIPTION } from '../consts';
+const title = "АВТОПОДБОР HU — независимая проверка автомобиля перед покупкой в Венгрии";
+const description = "Проверка подержанного автомобиля в Венгрии до покупки: кузов, коррозия, двигатель, трансмиссия, диагностика, тест-драйв и оценка рисков.";
+const checks = [
+  { n: "01", title: "Кузов и окраска", text: "Измерение толщины ЛКП, поиск перекрашенных элементов, следов ремонта, повреждений и нарушений геометрии." },
+  { n: "02", title: "Коррозия и днище", text: "Осмотр доступных участков кузова, порогов, арок, нижних кромок и видимых элементов днища." },
+  { n: "03", title: "Двигатель", text: "Осмотр моторного отсека, проверка запуска, посторонних шумов, утечек и заметных признаков неисправностей." },
+  { n: "04", title: "Трансмиссия и ходовая", text: "Проверка доступных узлов и поведения автомобиля в движении, если условия позволяют провести поездку." },
+  { n: "05", title: "Электроника", text: "Компьютерное считывание доступных электронных блоков и анализ обнаруженных ошибок." },
+  { n: "06", title: "Салон и оборудование", text: "Проверка органов управления, основных электрических функций, износа и соответствия состояния пробегу по косвенным признакам." },
+  { n: "07", title: "Документы и сведения", text: "Сверка предоставленных документов и доступной информации об автомобиле. Проверка не заменяет юридическую экспертизу." },
+  { n: "08", title: "Итоговая оценка", text: "Фиксация обнаруженных замечаний, объяснение возможных последствий и факторов, которые стоит учесть до сделки." }
+];
+const faqs = [
+  { q: "Вы подбираете автомобиль с нуля?", a: "Основная услуга — независимая проверка конкретного автомобиля, который вы уже нашли. Полный поиск и подбор автомобиля пока не заявляется." },
+  { q: "Можно проверить автомобиль на подъёмнике?", a: "Осмотр на подъёмнике возможен только при наличии подходящей площадки и согласия продавца. Это условие согласуется заранее и не гарантируется для каждого автомобиля." },
+  { q: "Вы проверяете историю автомобиля?", a: "Мы сверяем документы и изучаем доступные сведения. Объём информации зависит от автомобиля, документов и доступных источников. Это не является гарантией юридической чистоты." },
+  { q: "Вы гарантируете, что автомобиль не сломается?", a: "Нет. Осмотр показывает состояние и выявляемые на момент проверки риски, но не может гарантировать отсутствие скрытых дефектов или будущих поломок." },
+  { q: "Что делать, если продавец отказывается от проверки?", a: "Отказ сам по себе не доказывает неисправность, но это важный фактор риска. Решение о дальнейших действиях остаётся за покупателем." },
+  { q: "Сколько стоит проверка?", a: "Стоимость согласуется до выезда. Она зависит от местоположения автомобиля, объёма проверки и дополнительных условий осмотра." }
+];
 ---
 <!doctype html>
 <html lang="ru">
-<head><BaseHead title="Автоподбор и проверка авто в Венгрии — АВТОПОДБОР HU" description={SITE_DESCRIPTION}/><meta name="theme-color" content="#f4f2ed"/></head>
-<body>
-<Header/>
-<main>
-<section class="hero">
-  <div class="topline"><span><i></i> НЕЗАВИСИМАЯ ПРОВЕРКА АВТОМОБИЛЕЙ</span><b>HU / ВЕНГРИЯ</b></div>
-  <div class="hero-main"><p class="kicker">ПЕРЕД ТЕМ КАК ПЛАТИТЬ</p><h1>НЕ ПОКУПАЙТЕ<br/>КОТА <em>В МЕШКЕ.</em></h1>
-  <p class="lead">Нашли автомобиль в Венгрии? Проверим его до сделки: кузов, следы ремонта, коррозию, доступные технические узлы и электронные ошибки. Объясним, что обнаружено и какие риски стоит учесть.</p>
-  <a class="cta" href="#how">КАК ЗАКАЗАТЬ ПРОВЕРКУ <span>↘</span></a></div>
-  <div class="bottomline"><span>АВТОМОБИЛИ С ПРОБЕГОМ</span><span>СНАЧАЛА ФАКТЫ. ПОТОМ ПОКУПКА.</span></div>
-</section>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111111" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="header">
+      <a class="brand" href="#top" aria-label="АВТОПОДБОР HU — главная"><span class="brand-mark">А</span><span>АВТОПОДБОР <i>HU</i></span></a>
+      <nav aria-label="Основная навигация">
+        <a href="#service">УСЛУГА</a>
+        <a href="#check">ЧТО ПРОВЕРЯЕМ</a>
+        <a href="#process">КАК ЭТО РАБОТАЕТ</a>
+        <a href="#faq">ВОПРОСЫ</a>
+      </nav>
+      <a class="header-cta" href="#process">КАК ЗАКАЗАТЬ <span>↗</span></a>
+    </header>
 
-<section class="service">
-  <div class="heading"><small>02 / ЧТО МЫ ДЕЛАЕМ</small><h2>ВЫ УЖЕ НАШЛИ АВТОМОБИЛЬ?<br/><em>ТЕПЕРЬ ПРОВЕРЬТЕ ЕГО.</em></h2></div>
-  <div class="service-box"><div><small>НЕЗАВИСИМАЯ ПРОВЕРКА ПЕРЕД ПОКУПКОЙ</small><h3>Один осмотр.<br/>Больше ясности перед сделкой.</h3></div><p>Вы находите подходящее объявление и присылаете ссылку. Мы согласуем место, время и доступный объём проверки. После осмотра объясним, что удалось обнаружить и какие вопросы остаются открытыми.</p></div>
-  <div class="checks">
-    <article><b>01</b><div><h3>Кузов и следы ДТП</h3><p>Осмотр кузовных элементов, зазоров, оттенков деталей и доступных признаков ремонта. Проверка толщины лакокрасочного покрытия.</p></div></article>
-    <article><b>02</b><div><h3>Коррозия и днище</h3><p>Поиск ржавчины, повреждений и следов ремонта в доступных для осмотра местах. Особое внимание — уязвимым зонам кузова.</p></div></article>
-    <article><b>03</b><div><h3>Двигатель и трансмиссия</h3><p>Оценка доступных признаков неисправностей: шумов, утечек и работы основных узлов в условиях осмотра.</p></div></article>
-    <article><b>04</b><div><h3>Электронная диагностика</h3><p>Считывание доступных ошибок электронных систем и объяснение результатов. Отсутствие ошибок не означает отсутствия неисправностей.</p></div></article>
-    <article><b>05</b><div><h3>Салон и оборудование</h3><p>Проверка доступных элементов интерьера, органов управления и установленного оборудования.</p></div></article>
-    <article><b>06</b><div><h3>Пробная поездка</h3><p>Если продавец разрешает и условия позволяют, оцениваем поведение автомобиля в движении.</p></div></article>
-    <article><b>07</b><div><h3>Замечания и возможные расходы</h3><p>Разбираем обнаруженные недостатки, их возможное значение и то, что стоит уточнить до покупки.</p></div></article>
-    <article><b>08</b><div><h3>Итог без приукрашивания</h3><p>Что выглядит нормально, что вызывает вопросы и где есть ограничения осмотра — простым и понятным языком.</p></div></article>
-  </div>
-  <p class="note">Состав проверки согласуется до выезда. Доступ к отдельным узлам зависит от места, условий и разрешения владельца. Осмотр не заменяет разборку автомобиля, экспертизу в сервисе или юридическую проверку документов и не выявляет абсолютно все скрытые дефекты.</p>
-</section>
-<section class="process" id="how">
-  <div class="heading"><small>03 / ПРОСТОЙ ПОРЯДОК</small><h2>ЧЕТЫРЕ ШАГА<br/><em>ДО ОБОСНОВАННОГО РЕШЕНИЯ.</em></h2></div>
-  <div class="steps">
-    <article><b>01</b><div><h3>Отправьте объявление</h3><p>Пришлите ссылку на автомобиль и напишите, в каком городе он находится.</p></div><span>↗</span></article>
-    <article><b>02</b><div><h3>Согласуем условия</h3><p>Уточним доступность автомобиля, место, время, объём работ и стоимость. Всё — до выезда.</p></div><span>↗</span></article>
-    <article><b>03</b><div><h3>Проведём осмотр</h3><p>Проверим согласованные элементы, зафиксируем замечания и обозначим ограничения проверки.</p></div><span>↗</span></article>
-    <article><b>04</b><div><h3>Объясним результат</h3><p>Вы узнаете, что обнаружено и какие вопросы стоит решить до покупки.</p></div><span>↗</span></article>
-  </div>
-</section>
-<section class="price"><div class="currency">€ / HUF</div><div><small>СТОИМОСТЬ</small><h2>СНАЧАЛА СОГЛАСУЕМ.<br/><em>ПОТОМ ВЫЕЗЖАЕМ.</em></h2><p>Цена зависит от местоположения автомобиля и согласованного объёма проверки. Стоимость сообщается заранее — до назначения осмотра.</p></div></section>
-<section class="faq">
-  <div class="heading"><small>04 / ВОПРОСЫ И ОТВЕТЫ</small><h2>ЧТО ВАЖНО<br/><em>ЗНАТЬ ДО ЗАКАЗА.</em></h2></div>
-  <div class="questions">
-    <details><summary>Я сам нашёл автомобиль. Можно заказать только проверку?</summary><p>Да. Пришлите объявление и город. Согласуем возможность выезда и объём осмотра.</p></details>
-    <details><summary>Вы ищете автомобиль вместо меня?</summary><p>Сейчас основная услуга этой страницы — проверка конкретного автомобиля, который вы уже нашли. Полный поиск и подбор под ключ здесь не заявляются.</p></details>
-    <details><summary>Что именно вы проверяете?</summary><p>Кузов и лакокрасочное покрытие, доступные зоны на наличие коррозии, основные технические признаки, электронные ошибки, салон и оборудование. Точный состав согласуется заранее.</p></details>
-    <details><summary>Можно ли проверить автомобиль на подъёмнике?</summary><p>Это зависит от места осмотра и возможности организовать доступ к подъёмнику. Такой формат согласуется отдельно до выезда.</p></details>
-    <details><summary>Вы проверяете документы и юридическую историю?</summary><p>Осмотр автомобиля не является юридической экспертизой. Проверку документов, ограничений и истории необходимо организовывать отдельно.</p></details>
-    <details><summary>Вы гарантируете, что автомобиль не сломается?</summary><p>Нет. Проверка отражает состояние автомобиля в момент осмотра и не гарантирует отсутствие скрытых или будущих неисправностей.</p></details>
-    <details><summary>Сколько стоит выезд?</summary><p>Стоимость зависит от местоположения автомобиля и объёма работ. Согласуем её до назначения осмотра.</p></details>
-    <details><summary>Что делать, если продавец не разрешает осмотр?</summary><p>Без доступа к автомобилю полноценная проверка невозможна. Если продавец ограничивает осмотр, это нужно учитывать при принятии решения.</p></details>
-  </div>
-</section>
+    <main id="top">
+      <section class="hero">
+        <div class="hero-grid"></div>
+        <div class="hero-topline"><span><b class="live-dot"></b> НЕЗАВИСИМАЯ ПРОВЕРКА АВТО</span><span>ВЕНГРИЯ / HU</span></div>
+        <div class="hero-main">
+          <div class="hero-kicker"><span>ПЕРЕД ПОКУПКОЙ</span><span class="kicker-line"></span><span>ПО ФАКТАМ, А НЕ ПО ОБЕЩАНИЯМ</span></div>
+          <h1>НЕ ПОКУПАЙТЕ<br />АВТОМОБИЛЬ<br /><em>ВСЛЕПУЮ.</em></h1>
+          <div class="hero-bottom">
+            <p>Проверим подержанный автомобиль в Венгрии, покажем слабые места и объясним, какие риски могут скрываться за привлекательным объявлением.</p>
+            <a class="hero-button" href="#service">ЧТО ВХОДИТ В ПРОВЕРКУ <span>↓</span></a>
+          </div>
+        </div>
+        <div class="hero-side"><span class="side-number">01</span><span>BUY SMART.<br />CHECK FIRST.</span></div>
+        <div class="hero-foot"><span>АВТОМОБИЛЬ С ПРОБЕГОМ</span><span>ВАШЕ РЕШЕНИЕ — НА ОСНОВЕ ФАКТОВ</span><span>HU / 2026</span></div>
+      </section>
 
-</main><Footer/>
-</body></html>
+      <section class="intro section-wrap" id="service">
+        <div class="section-tag"><span>01</span> СУТЬ УСЛУГИ</div>
+        <div class="intro-content">
+          <p class="overline">СНАЧАЛА ПРОВЕРКА. ПОТОМ РЕШЕНИЕ.</p>
+          <h2>Продавец показывает<br />автомобиль. <span>Мы ищем то,<br />что осталось за кадром.</span></h2>
+          <div class="intro-bottom">
+            <p>Фотографии и описание не расскажут всей истории. Следы ремонта, коррозия, ошибки электронных систем и технические неисправности могут изменить реальную стоимость машины.</p>
+            <p class="intro-note">Наша задача — дать независимую картину состояния конкретного автомобиля до того, как вы передадите деньги продавцу.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="check-section" id="check">
+        <div class="section-wrap">
+          <div class="section-heading">
+            <div class="section-tag"><span>02</span> СОСТАВ ПРОВЕРКИ</div>
+            <div><p class="overline">НЕ ОДИН СКАНЕР И НЕ БЫСТРЫЙ ВЗГЛЯД</p><h2>Проверяем <span>по направлениям.</span></h2></div>
+            <p class="heading-note">Осмотр охватывает основные зоны, которые влияют на состояние автомобиля и решение о покупке.</p>
+          </div>
+          <div class="check-grid">
+            {checks.map((item) => <article class="check-card"><div class="card-top"><span>{item.n} / 08</span><span class="card-cross">+</span></div><h3>{item.title}</h3><p>{item.text}</p></article>)}
+          </div>
+          <p class="scope-note"><span>ВАЖНО</span> Фактический объём проверки зависит от доступа к автомобилю, его конструкции, условий площадки и согласия продавца. Недоступные узлы не выдаются за проверенные.</p>
+        </div>
+      </section>
+
+      <section class="value-section section-wrap">
+        <div class="section-tag"><span>03</span> ЗАЧЕМ ЭТО НУЖНО</div>
+        <div class="value-content">
+          <p class="overline">ЦЕНА В ОБЪЯВЛЕНИИ — НЕ ВСЯ СТОИМОСТЬ АВТОМОБИЛЯ</p>
+          <h2>Дешёвая покупка<br />может стать <span>дорогой ошибкой.</span></h2>
+          <div class="value-grid">
+            <div><strong>01</strong><h3>Увидеть реальное состояние</h3><p>Не полагаться только на слова продавца и фотографии.</p></div>
+            <div><strong>02</strong><h3>Понять возможные расходы</h3><p>Отделить обычные следы эксплуатации от замечаний, требующих внимания.</p></div>
+            <div><strong>03</strong><h3>Сохранить право отказаться</h3><p>Получить факты до сделки, а не разбираться с последствиями после неё.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="process-section" id="process">
+        <div class="section-wrap">
+          <div class="section-heading">
+            <div class="section-tag"><span>04</span> ПОРЯДОК РАБОТЫ</div>
+            <div><p class="overline">ПОНЯТНО ДО НАЧАЛА</p><h2>Четыре шага<br /><span>до решения.</span></h2></div>
+          </div>
+          <div class="steps">
+            <article><span>01</span><div><h3>Вы отправляете объявление</h3><p>Ссылка на автомобиль, город и известная информация о машине.</p></div><b>↗</b></article>
+            <article><span>02</span><div><h3>Согласуем условия</h3><p>Уточняем доступность автомобиля, объём проверки, место и стоимость выезда.</p></div><b>↗</b></article>
+            <article><span>03</span><div><h3>Проводим осмотр</h3><p>Проверяем согласованные узлы и фиксируем обнаруженные замечания.</p></div><b>↗</b></article>
+            <article><span>04</span><div><h3>Объясняем результат</h3><p>Разбираем состояние, риски и вопросы, которые стоит решить до покупки.</p></div><b>↗</b></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="price-section section-wrap">
+        <div class="section-tag"><span>05</span> СТОИМОСТЬ</div>
+        <div class="price-content">
+          <p class="overline">БЕЗ НЕОЖИДАННЫХ УСЛОВИЙ</p>
+          <h2>Сначала согласуем.<br /><span>Потом выезжаем.</span></h2>
+          <p>Стоимость зависит от расположения автомобиля и согласованного объёма проверки. Все условия обсуждаются заранее — до выезда на осмотр.</p>
+          <div class="price-rule"><span>НИКАКИХ ВЫДУМАННЫХ ЦЕН</span><span>УСЛОВИЯ ИЗВЕСТНЫ ЗАРАНЕЕ</span></div>
+        </div>
+      </section>
+
+      <section class="faq-section" id="faq">
+        <div class="section-wrap faq-layout">
+          <div><div class="section-tag"><span>06</span> ВОПРОСЫ И ОТВЕТЫ</div><p class="overline">БЕЗ МЕЛКОГО ШРИФТА</p><h2>Что важно<br /><span>знать заранее.</span></h2></div>
+          <div class="faq-list">
+            {faqs.map((item, index) => <details class="faq-item"><summary><span>{String(index + 1).padStart(2, "0")}</span>{item.q}<b>+</b></summary><p>{item.a}</p></details>)}
+          </div>
+        </div>
+      </section>
+
+      <section class="final-section">
+        <div class="final-inner">
+          <p class="overline"><span class="live-dot"></span> АВТОПОДБОР HU / ВЕНГРИЯ</p>
+          <h2>СНАЧАЛА<br /><em>ПРОВЕРЬТЕ.</em><br />ПОТОМ ПОКУПАЙТЕ.</h2>
+          <p>Независимый взгляд на автомобиль до принятия решения.</p>
+          <a href="#process" class="final-link">ПОСМОТРЕТЬ ПОРЯДОК РАБОТЫ <span>↗</span></a>
+        </div>
+        <div class="final-index">HU<br />2026</div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="brand" href="#top"><span class="brand-mark">А</span><span>АВТОПОДБОР <i>HU</i></span></a>
+      <span>НЕЗАВИСИМАЯ ПРОВЕРКА ПОДЕРЖАННЫХ АВТОМОБИЛЕЙ</span>
+      <a href="#top">НАВЕРХ ↑</a>
+      <small>© 2026</small>
+    </footer>
+  </body>
+</html>
+
 <style>
-:global(*){box-sizing:border-box}
-:global(html){background:#f4f2ed;scroll-behavior:smooth}
-:global(body){margin:0;background:#f4f2ed;color:#171817;font-family:Arial,Helvetica,sans-serif}
-.hero{min-height:650px;padding:26px 6vw 22px;background:#171817;color:#f5f3ed;display:flex;flex-direction:column;justify-content:space-between}
-.topline,.bottomline{display:flex;justify-content:space-between;align-items:center;font:10px "Courier New",monospace;letter-spacing:.13em;color:#aaa9a1}
-.topline i{display:inline-block;width:8px;height:8px;background:#e33c32;border-radius:50%;margin-right:10px}
-.topline b{color:#e33c32}
-.hero-main{max-width:1000px;padding:58px 0 70px}
-.kicker,.heading small,.service-box small,.price small{font:11px "Courier New",monospace;letter-spacing:.16em;color:#e33c32}
-.hero h1{color:#f5f3ed;font-family:Arial,Helvetica,sans-serif;font-size:clamp(54px,10.5vw,142px);line-height:.9;letter-spacing:-.055em;margin:24px 0 34px;font-weight:800}
-.hero h1 em,.heading h2 em,.price h2 em{font-style:normal;color:#e33c32}
-.lead{max-width:640px;font-size:clamp(16px,2vw,20px);line-height:1.55;color:#d0cfc8;margin:0 0 28px}
-.cta{display:inline-flex;align-items:center;gap:40px;padding:17px 20px;background:#e33c32;color:#fff;text-decoration:none;font: bold 11px "Courier New",monospace;letter-spacing:.1em}
-.cta span{font-size:19px}
-.bottomline{border-top:1px solid #444;padding-top:17px}
-.service,.process,.faq{padding:90px 6vw;max-width:1240px;margin:0 auto}
-.heading{margin-bottom:38px}
-.heading h2,.price h2{font-family:Arial,Helvetica,sans-serif;font-size:clamp(34px,5.5vw,68px);line-height:1;letter-spacing:-.045em;margin:16px 0 0;color:#171817;font-weight:800}
-.service-box{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:34px;background:#e9e6de;margin-bottom:44px}
-.service-box h3{font-size:clamp(24px,3vw,36px);line-height:1.1;margin:16px 0 0}
-.service-box>p{font-size:17px;line-height:1.65;margin:0;align-self:center}
-.checks{display:grid;grid-template-columns:1fr 1fr;gap:0 34px}
-.checks article{display:grid;grid-template-columns:42px 1fr;gap:14px;padding:24px 0;border-top:1px solid #c9c6be}
-.checks article>b,.steps article>b{font:14px "Courier New",monospace;color:#e33c32}
-.checks h3,.steps h3{font-size:21px;margin:0 0 8px}
-.checks p,.steps p{font-size:15px;line-height:1.6;color:#555;margin:0}
-.note{font-size:13px;line-height:1.6;color:#777;margin-top:30px}
-.process{background:#e9e6de;max-width:none;padding-left:max(6vw,calc((100vw - 1120px)/2));padding-right:max(6vw,calc((100vw - 1120px)/2))}
-.steps{border-top:1px solid #c9c6be}
-.steps article{display:grid;grid-template-columns:50px 1fr 24px;gap:18px;padding:23px 0;border-bottom:1px solid #c9c6be;align-items:start}
-.steps article>span{color:#e33c32;font-size:20px}
-.price{display:grid;grid-template-columns:180px 1fr;gap:30px;padding:76px 6vw;background:#171817;color:#f5f3ed}
-.price h2{color:#f5f3ed}
-.price p{max-width:650px;color:#d0cfc8;line-height:1.65}
-.currency{font:34px "Courier New",monospace;color:#e33c32}
-.faq{padding-top:90px;padding-bottom:100px}
-.questions{border-top:1px solid #c9c6be}
-.questions details{border-bottom:1px solid #c9c6be;padding:21px 0}
-.questions summary{font-size:18px;font-weight:700;cursor:pointer}
-.questions details p{max-width:800px;font-size:15px;line-height:1.65;color:#555}
-@media(max-width:700px){
- .hero{min-height:620px;padding:22px 20px 18px}
- .topline,.bottomline{font-size:9px}
- .bottomline span:last-child{text-align:right}
- .hero-main{padding:50px 0}
- .hero h1{font-size:clamp(48px,12vw,76px);letter-spacing:-.05em}
- .lead{font-size:16px}
- .cta{width:100%;justify-content:space-between}
- .service,.process,.faq{padding:60px 20px}
- .heading h2,.price h2{font-size:clamp(32px,9vw,48px)}
- .service-box{grid-template-columns:1fr;gap:18px;padding:22px}
- .service-box>p{font-size:15px}
- .checks{grid-template-columns:1fr}
- .checks article{grid-template-columns:30px 1fr;gap:10px}
- .steps article{grid-template-columns:38px 1fr 18px;gap:10px}
- .price{grid-template-columns:1fr;padding:48px 20px;gap:10px}
- .currency{font-size:28px}
- .questions summary{font-size:15px}
-}
+  :root{font-family:Arial,Helvetica,sans-serif;color:#f4f3ef;background:#111;--bg:#111;--panel:#191919;--white:#f4f3ef;--muted:#a5a49f;--line:#393936;--red:#ed443b}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:82px}
+  body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+  a{color:inherit;text-decoration:none}
+  .header{height:76px;padding:0 5.5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:28px;background:#111}
+  .brand{display:flex;align-items:center;gap:11px;font-size:13px;font-weight:800;letter-spacing:.045em;white-space:nowrap}
+  .brand i{font-style:normal;color:var(--red)}
+  .brand-mark{width:29px;height:29px;display:grid;place-items:center;background:var(--red);color:#111;font-size:17px;font-weight:900}
+  nav{display:flex;gap:clamp(14px,2.4vw,36px)}
+  nav a,.header-cta,.hero-topline,.hero-kicker,.hero-foot,.hero-side,.section-tag,.overline,.card-top,.scope-note,.price-rule,.final-link,.footer{font-size:10px;font-weight:700;letter-spacing:.1em}
+  nav a{color:#c3c2bd;transition:color .2s}
+  nav a:hover,.header-cta:hover{color:var(--red)}
+  .header-cta{border:1px solid #555;padding:12px 15px;white-space:nowrap}
+  .header-cta span{color:var(--red);margin-left:10px}
+  .hero{min-height:690px;padding:27px 5.5vw 25px;position:relative;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:radial-gradient(ellipse at 75% 48%,#252321 0,transparent 48%),#111}
+  .hero-grid{position:absolute;inset:0 0 0 52%;opacity:.16;background-image:linear-gradient(#777 1px,transparent 1px),linear-gradient(90deg,#777 1px,transparent 1px);background-size:58px 58px;mask-image:linear-gradient(90deg,transparent,#000)}
+  .hero-topline,.hero-foot{position:relative;z-index:1;display:flex;justify-content:space-between;color:#aaa9a2}
+  .live-dot{display:inline-block;width:7px;height:7px;background:var(--red);border-radius:50%;margin-right:9px}
+  .hero-main{position:relative;z-index:1;margin:auto 0;padding:72px 0 66px}
+  .hero-kicker{display:flex;align-items:center;gap:13px;color:#b1b0aa}
+  .kicker-line{width:30px;height:2px;background:var(--red)}
+  h1{font-size:clamp(54px,9vw,126px);line-height:.91;letter-spacing:-.075em;font-weight:900;margin:30px 0 35px;max-width:1000px}
+  h1 em,.final-section h2 em{font-style:normal;color:var(--red)}
+  .hero-bottom{display:flex;align-items:end;justify-content:space-between;gap:30px;max-width:830px}
+  .hero-bottom p{max-width:460px;color:#c3c2bd;font-size:16px;line-height:1.7;margin:0}
+  .hero-button{border-bottom:1px solid var(--red);padding:0 0 12px;font-size:10px;font-weight:800;letter-spacing:.08em;white-space:nowrap}
+  .hero-button span{color:var(--red);font-size:18px;margin-left:20px}
+  .hero-side{position:absolute;right:5.5vw;top:44%;z-index:1;color:#777;text-align:right;line-height:1.8}
+  .side-number{display:block;color:var(--red);font-size:42px;letter-spacing:-.06em;margin-bottom:8px}
+  .hero-foot{border-top:1px solid #3b3a36;padding-top:15px;font-size:9px}
+  .section-wrap{padding-left:5.5vw;padding-right:5.5vw}
+  .intro,.value-section,.price-section{padding-top:112px;padding-bottom:112px;display:grid;grid-template-columns:1fr 2fr;gap:5vw;border-top:1px solid var(--line)}
+  .section-tag{color:#a5a49f;display:flex;gap:16px;align-items:flex-start}
+  .section-tag span{color:var(--red)}
+  .overline{color:var(--red);margin:0 0 23px}
+  h2{font-size:clamp(38px,5.4vw,72px);line-height:1.02;letter-spacing:-.07em;margin:0;font-weight:800}
+  h2 span{color:#85847e}
+  .intro-bottom{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:35px;max-width:820px}
+  .intro-bottom p,.price-content>p:not(.overline){font-size:14px;line-height:1.85;color:#c1c0ba;margin:0}
+  .intro-bottom .intro-note{color:#85847e}
+  .check-section{padding:105px 0 85px;background:#1a1a19;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .section-heading{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:35px;align-items:end;margin-bottom:55px}
+  .section-heading h2{font-size:clamp(38px,4.7vw,62px)}
+  .heading-note{color:#a5a49f;font-size:13px;line-height:1.7;margin:0 0 4px;max-width:270px}
+  .check-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #454541;border-left:1px solid #454541}
+  .check-card{min-height:225px;padding:23px 22px 26px;border-right:1px solid #454541;border-bottom:1px solid #454541;display:flex;flex-direction:column}
+  .card-top{display:flex;justify-content:space-between;color:var(--red);font-size:9px}
+  .card-cross{font-size:20px;color:#777}
+  .check-card h3{font-size:20px;letter-spacing:-.045em;margin:42px 0 12px}
+  .check-card p{font-size:12px;line-height:1.7;color:#aaa9a2;margin:0;max-width:260px}
+  .scope-note{color:#999891;font-weight:400;letter-spacing:.02em;line-height:1.7;margin:25px 0 0}
+  .scope-note span{color:var(--red);font-weight:800;margin-right:12px}
+  .value-content h2{margin-bottom:48px}
+  .value-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;border-top:1px solid var(--line);padding-top:25px}
+  .value-grid strong{font-size:11px;color:var(--red)}
+  .value-grid h3{font-size:17px;line-height:1.3;margin:23px 0 10px}
+  .value-grid p{font-size:12px;line-height:1.7;color:#a5a49f;margin:0;max-width:230px}
+  .process-section{padding:105px 0;background:#1a1a19;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .process-section .section-heading{grid-template-columns:1fr 2fr}
+  .steps{border-top:1px solid #454541}
+  .steps article{display:grid;grid-template-columns:90px 1fr 30px;align-items:center;gap:25px;padding:25px 0;border-bottom:1px solid #454541}
+  .steps article>span{font-size:12px;color:var(--red);font-weight:800}
+  .steps h3{font-size:21px;margin:0 0 7px;letter-spacing:-.04em}
+  .steps p{font-size:12px;color:#aaa9a2;line-height:1.6;margin:0}
+  .steps article>b{color:var(--red);font-size:18px;font-weight:400}
+  .price-content{max-width:780px}
+  .price-content h2{margin-bottom:25px}
+  .price-content>p:not(.overline){max-width:540px}
+  .price-rule{display:flex;gap:25px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:17px;margin-top:35px;color:#aaa9a2;font-size:9px}
+  .price-rule span:first-child{color:var(--red)}
+  .faq-section{padding:105px 0;background:#1a1a19;border-top:1px solid var(--line)}
+  .faq-layout{display:grid;grid-template-columns:1fr 1.6fr;gap:7vw}
+  .faq-layout h2{font-size:clamp(38px,4.5vw,58px)}
+  .faq-layout>div:first-child .overline{margin-top:55px}
+  .faq-list{border-top:1px solid #454541}
+  .faq-item{border-bottom:1px solid #454541}
+  .faq-item summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:35px 1fr 25px;gap:14px;align-items:center;padding:22px 0;font-size:14px;font-weight:700}
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item summary>span{font-size:10px;color:var(--red)}
+  .faq-item summary>b{font-size:20px;color:var(--red);font-weight:400;text-align:right;transition:transform .2s}
+  .faq-item[open] summary>b{transform:rotate(45deg)}
+  .faq-item>p{margin:0 40px 22px 49px;max-width:580px;font-size:13px;line-height:1.8;color:#aaa9a2}
+  .final-section{min-height:480px;padding:90px 5.5vw;position:relative;overflow:hidden;background:var(--red);color:#111;display:flex;align-items:center}
+  .final-inner{position:relative;z-index:1}
+  .final-section .overline{color:#3a1715}
+  .final-section h2{font-size:clamp(52px,8.5vw,112px);line-height:.92;letter-spacing:-.08em}
+  .final-section h2 em{color:#f4f3ef}
+  .final-inner>p:not(.overline){font-size:14px;margin:28px 0;color:#3a1715}
+  .final-link{display:inline-block;border-bottom:1px solid #111;padding:0 0 12px;margin-top:10px}
+  .final-link span{font-size:17px;margin-left:20px}
+  .final-index{position:absolute;right:6vw;bottom:55px;font-size:clamp(80px,17vw,220px);line-height:.8;font-weight:900;letter-spacing:-.1em;color:rgba(0,0,0,.1);text-align:right}
+  .footer{min-height:84px;padding:22px 5.5vw;display:flex;align-items:center;justify-content:space-between;gap:22px;color:#a5a49f;font-size:9px}
+  .footer .brand{color:var(--white);font-size:12px}
+  .footer>a:nth-of-type(2){color:var(--white)}
+  .footer small{font-size:9px}
+  @media(max-width:900px){nav{gap:13px}nav a{font-size:8px}.header{padding:0 4vw}.section-heading{grid-template-columns:1fr 1.5fr}.check-grid{grid-template-columns:repeat(2,1fr)}.hero-side{display:none}.intro,.value-section,.price-section{grid-template-columns:1fr;gap:40px}.faq-layout{grid-template-columns:1fr;gap:45px}}
+  @media(max-width:620px){
+    .header{height:65px;padding:0 18px}.brand{font-size:11px;gap:8px}.brand-mark{width:26px;height:26px}nav{display:none}.header-cta{font-size:8px;padding:10px}
+    .hero{min-height:640px;padding:22px 20px 20px}.hero-topline,.hero-foot{font-size:8px}.hero-main{padding:80px 0}.hero-kicker{font-size:8px;gap:8px}.kicker-line{width:18px}h1{font-size:clamp(52px,14vw,82px);margin:26px 0 30px}.hero-bottom{display:block}.hero-bottom p{font-size:14px;max-width:340px}.hero-button{display:inline-block;margin-top:28px}.hero-foot span:nth-child(2){display:none}
+    .section-wrap{padding-left:20px;padding-right:20px}.intro,.value-section,.price-section{padding-top:75px;padding-bottom:75px}.section-tag{font-size:9px}.intro-bottom{grid-template-columns:1fr;gap:18px}.intro-bottom p{font-size:13px}
+    .check-section,.process-section,.faq-section{padding:75px 0}.section-heading,.process-section .section-heading{grid-template-columns:1fr;gap:30px;margin-bottom:38px}.heading-note{max-width:360px}.check-grid{grid-template-columns:1fr 1fr}.check-card{min-height:225px;padding:18px 14px}.check-card h3{font-size:17px;margin-top:34px}.check-card p{font-size:11px}
+    .value-grid{grid-template-columns:1fr;gap:25px}.value-grid h3{margin:10px 0 7px}.value-grid p{max-width:340px}.steps article{grid-template-columns:35px 1fr 18px;gap:12px;padding:21px 0}.steps h3{font-size:16px}.steps p{font-size:11px}
+    .faq-layout>div:first-child .overline{margin-top:35px}.faq-item summary{font-size:12px;grid-template-columns:25px 1fr 20px;gap:9px}.faq-item>p{margin-left:34px;font-size:12px}
+    .final-section{min-height:430px;padding:70px 20px}.final-section h2{font-size:clamp(48px,13vw,76px)}.final-index{right:18px;bottom:30px;font-size:100px}.footer{padding:25px 20px;flex-wrap:wrap}.footer>span{order:3;width:100%;line-height:1.6}.footer small{margin-left:auto}
+  }
 </style>
