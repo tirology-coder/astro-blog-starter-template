@@ -1,16 +1,54 @@
 ---
-title: "First post"
-description: "Lorem ipsum dolor sit amet"
-pubDate: "Jul 08 2022"
+title: "Как осматривать подержанный автомобиль: порядок проверки"
+description: "Последовательность осмотра от документов и холодного запуска до тест-драйва. Практический алгоритм, который помогает не пропустить дорогие риски."
+pubDate: "Dec 26 2026"
 heroImage: "/blog-placeholder-3.jpg"
 ---
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Vitae ultricies leo integer malesuada nunc vel risus commodo viverra. Adipiscing enim eu turpis egestas pretium. Euismod elementum nisi quis eleifend quam adipiscing. In hac habitasse platea dictumst vestibulum. Sagittis purus sit amet volutpat. Netus et malesuada fames ac turpis egestas. Eget magna fermentum iaculis eu non diam phasellus vestibulum lorem. Varius sit amet mattis vulputate enim. Habitasse platea dictumst quisque sagittis. Integer quis auctor elit sed vulputate mi. Dictumst quisque sagittis purus sit amet.
+Покупка подержанного автомобиля — это проверка того, насколько фактическое состояние машины соответствует словам продавца, документам и цене. Задача осмотра — выявить причины отказаться от покупки или перейти к более глубокой проверке.
 
-Morbi tristique senectus et netus. Id semper risus in hendrerit gravida rutrum quisque non tellus. Habitasse platea dictumst quisque sagittis purus sit amet. Tellus molestie nunc non blandit massa. Cursus vitae congue mauris rhoncus. Accumsan tortor posuere ac ut. Fringilla urna porttitor rhoncus dolor. Elit ullamcorper dignissim cras tincidunt lobortis. In cursus turpis massa tincidunt dui ut ornare lectus. Integer feugiat scelerisque varius morbi enim nunc. Bibendum neque egestas congue quisque egestas diam. Cras ornare arcu dui vivamus arcu felis bibendum. Dignissim suspendisse in est ante in nibh mauris. Sed tempus urna et pharetra pharetra massa massa ultricies mi.
+## 1. Документы и идентификация
 
-Mollis nunc sed id semper risus in. Convallis a cras semper auctor neque. Diam sit amet nisl suscipit. Lacus viverra vitae congue eu consequat ac felis donec. Egestas integer eget aliquet nibh praesent tristique magna sit amet. Eget magna fermentum iaculis eu non diam. In vitae turpis massa sed elementum. Tristique et egestas quis ipsum suspendisse ultrices. Eget lorem dolor sed viverra ipsum. Vel turpis nunc eget lorem dolor sed viverra. Posuere ac ut consequat semper viverra nam. Laoreet suspendisse interdum consectetur libero id faucibus. Diam phasellus vestibulum lorem sed risus ultricies tristique. Rhoncus dolor purus non enim praesent elementum facilisis. Ultrices tincidunt arcu non sodales neque. Tempus egestas sed sed risus pretium quam vulputate. Viverra suspendisse potenti nullam ac tortor vitae purus faucibus ornare. Fringilla urna porttitor rhoncus dolor purus non. Amet dictum sit amet justo donec enim.
+Сверьте VIN в документах с маркировками на автомобиле. Проверьте регистрационные сведения, право продавца распоряжаться машиной, действительность техосмотра и доступную историю обслуживания. Несовпадение VIN, следы вмешательства в маркировку или неясная цепочка владения — основания остановить осмотр до выяснения обстоятельств.
 
-Mattis ullamcorper velit sed ullamcorper morbi tincidunt. Tortor posuere ac ut consequat semper viverra. Tellus mauris a diam maecenas sed enim ut sem viverra. Venenatis urna cursus eget nunc scelerisque viverra mauris in. Arcu ac tortor dignissim convallis aenean et tortor at. Curabitur gravida arcu ac tortor dignissim convallis aenean et tortor. Egestas tellus rutrum tellus pellentesque eu. Fusce ut placerat orci nulla pellentesque dignissim enim sit amet. Ut enim blandit volutpat maecenas volutpat blandit aliquam etiam. Id donec ultrices tincidunt arcu. Id cursus metus aliquam eleifend mi.
+Попросите объяснить историю автомобиля: сколько владельцев было, где обслуживали, какие элементы кузова ремонтировали и почему продают. Рассказ сам по себе ничего не доказывает. Важны документы и соответствие слов состоянию машины.
 
-Tempus quam pellentesque nec nam aliquam sem. Risus at ultrices mi tempus imperdiet. Id porta nibh venenatis cras sed felis eget velit. Ipsum a arcu cursus vitae. Facilisis magna etiam tempor orci eu lobortis elementum. Tincidunt dui ut ornare lectus sit. Quisque non tellus orci ac. Blandit libero volutpat sed cras. Nec tincidunt praesent semper feugiat nibh sed pulvinar proin gravida. Egestas integer eget aliquet nibh praesent tristique magna.
+## 2. Холодный запуск
+
+Заранее попросите не прогревать двигатель. Холодный запуск позволяет оценить запуск, работу стартера, посторонние шумы и поведение двигателя до выхода на рабочую температуру.
+
+До запуска проверьте уровни технических жидкостей, видимые утечки, состояние ремней и патрубков. Эмульсия под крышкой масла не всегда означает неисправность: возможен конденсат при коротких поездках. Но вместе с потерей охлаждающей жидкости, перегревом или нестабильной работой это серьёзный повод для диагностики.
+
+После запуска наблюдайте за контрольными лампами, выхлопом, оборотами и звуком. Не делайте вывод по одному признаку: дымность и шум оценивают с учётом температуры, двигателя и условий эксплуатации.
+
+## 3. Кузов и геометрия
+
+Осматривайте машину при хорошем освещении. Сравните зазоры, оттенки соседних деталей, состояние крепежа, герметика и сварных швов. Следы окраски не обязательно означают серьёзное ДТП: причиной могли быть царапина или косметический ремонт. Важнее понять, какие детали ремонтировали и затрагивались ли силовые элементы.
+
+Толщиномер помогает сравнить показания на симметричных деталях и найти зоны ремонта. Он не определяет качество ремонта автоматически и не заменяет осмотр днища, стоек, лонжеронов и мест крепления подвески.
+
+Отдельно проверьте коррозию на порогах, арках, днище, подрамниках, тормозных и топливных магистралях. Свежий толстый слой покрытия снизу может затруднять оценку состояния металла.
+
+## 4. Салон и оборудование
+
+Износ руля, педалей, сиденья и кнопок сопоставьте с заявленным пробегом. Ни один элемент не подтверждает пробег отдельно, но противоречия требуют объяснения.
+
+Проверьте кондиционер, отопитель, стеклоподъёмники, центральный замок, свет, мультимедиа, обогревы и все предупреждающие индикаторы. Убедитесь, что лампы ABS, подушек безопасности и двигателя загораются при включении зажигания и гаснут штатным образом.
+
+## 5. Диагностика и тест-драйв
+
+Считайте ошибки всех доступных блоков, а не только двигателя. Сохраните коды до их удаления. Посмотрите готовность мониторов самодиагностики: недавно сброшенные ошибки могут быть не видны, пока автомобиль не завершит соответствующие циклы движения.
+
+Во время поездки оцените разгон, переключения коробки, торможение, прямолинейность движения, вибрации, шумы подвески и работу рулевого управления. Не проводите опасных экспериментов на дороге общего пользования.
+
+## 6. Решение по совокупности рисков
+
+Разделите найденное на три группы:
+
+- **Критично:** сомнения в документах, повреждения силовой структуры, проблемы с безопасностью, признаки серьёзной неисправности двигателя или коробки.
+- **Требует расчёта:** коррозия отдельных элементов, неисправности подвески, утечки, ошибки электронных блоков, необходимость кузовного ремонта.
+- **Обычные расходы:** шины, тормозные колодки, фильтры, плановое обслуживание и косметические дефекты.
+
+До сделки получите независимую оценку стоимости необходимых работ. Сравнивайте не только цену объявления, но и цену автомобиля после устранения выявленных недостатков.
+
+**Главный принцип:** сначала документы и безопасность, затем кузов и техника, после этого — цена. Если продавец препятствует проверке или торопит с задатком, лучше отказаться от сделки.
