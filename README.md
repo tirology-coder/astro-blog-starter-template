@@ -28,7 +28,7 @@ npm run dev
 npm run check
 ```
 
-Команда выполняет Astro build, проверку TypeScript и `wrangler deploy --dry-run`. Она не публикует Worker.
+Команда выполняет Astro build, проверку целостности сгенерированного HTML, TypeScript и `wrangler deploy --dry-run`. Проверка HTML контролирует метаданные, landmarks, уникальность ID, внутренние якоря, alt у изображений и JSON-LD. Команда не публикует Worker.
 
 ## Сборка и предпросмотр
 
@@ -49,6 +49,7 @@ npm run preview
 
 - `src/pages/index.astro` — главная страница и её стили.
 - `public/favicon.svg` — фирменный знак HU.
+- `scripts/validate-site.mjs` — проверки сгенерированной страницы без дополнительных зависимостей.
 - `astro.config.mjs` — конфигурация Astro и Cloudflare adapter.
 - `wrangler.json` — конфигурация существующего Worker.
 - `AGENTS.md` — обязательные правила разработки и проверки.
