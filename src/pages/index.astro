@@ -170,6 +170,7 @@ const faqs = [
           <p class="overline"><span class="live-dot"></span> АВТОПОДБОР HU / ВЕНГРИЯ</p>
           <h2>СНАЧАЛА<br /><em>ПРОВЕРЬТЕ.</em><br />ПОТОМ ПОКУПАЙТЕ.</h2>
           <p>Независимый взгляд на автомобиль до принятия решения.</p>
+          <p class="coverage-note">География: Венгрия. Место осмотра и возможность выезда согласуются до подтверждения заказа.</p>
           <div class="contact-request">
             <p class="contact-label">ЧТО ПРИСЛАТЬ ДЛЯ ПЕРВИЧНОГО ЗАПРОСА</p>
             <ul><li>Ссылку на объявление</li><li>VIN или регистрационный номер, если известен</li><li>Город, где находится автомобиль</li></ul>
@@ -191,7 +192,7 @@ const faqs = [
       const requestButton = document.querySelector("[data-copy-request]");
       const requestStatus = document.querySelector("[data-copy-status]");
       requestButton?.addEventListener("click", async () => {
-        const message = "Здравствуйте! Хочу заказать проверку автомобиля перед покупкой.\\nСсылка на объявление: \\nVIN / номер: \\nГород автомобиля: \\nДополнительная информация: ";
+        const message = "Здравствуйте! Хочу заказать проверку автомобиля перед покупкой.\nСсылка на объявление: \nVIN / номер: \nГород автомобиля: \nДополнительная информация: ";
         try {
           await navigator.clipboard.writeText(message);
           if (requestStatus) requestStatus.textContent = "Шаблон скопирован. Заполните поля и отправьте сообщение."; 
@@ -300,6 +301,7 @@ const faqs = [
   .final-link{display:inline-block;border-bottom:1px solid #111;padding:0 0 12px;margin-top:10px}
   .final-link span{font-size:17px;margin-left:20px}
   .contact-request{margin-top:30px;max-width:520px}
+  .coverage-note{font-size:12px!important;color:#3a1715!important;line-height:1.6;margin:12px 0!important}
   .contact-label{font-size:10px;font-weight:800;letter-spacing:.1em;color:#3a1715}
   .contact-request ul{padding-left:18px;margin:12px 0 22px;color:#3a1715;font-size:13px;line-height:1.9}
   .copy-request{border:1px solid #111;background:#111;color:#f4f3ef;padding:14px 17px;font:700 10px Arial,Helvetica,sans-serif;letter-spacing:.08em;cursor:pointer}
