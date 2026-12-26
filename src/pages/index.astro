@@ -113,14 +113,14 @@ const faqs = [
             <span class="report-id">HU—CHECK</span>
           </div>
           <div class="report-rows">
-            {#each reportFields as field, index}
+            {reportFields.map((field, index) => (
               <div class="report-row">
                 <span class="row-index">{String(index + 1).padStart(2, "0")}</span>
                 <span class="row-name">{field[0]}</span>
                 <span class="row-value">{field[1]}</span>
                 <span class="row-status">—</span>
               </div>
-            {/each}
+            ))}
           </div>
           <div class="panel-foot"><span>ПОЛЯ ОТЧЁТА</span><span>ЗНАЧЕНИЯ ВНОСЯТСЯ ПОСЛЕ ОСМОТРА</span></div>
         </aside>
@@ -135,14 +135,14 @@ const faqs = [
           </div>
         </div>
         <div class="scope-table">
-          {#each inspectionItems as item, index}
+          {inspectionItems.map((item, index) => (
             <article class="scope-row">
               <span class="mono index">{String(index + 1).padStart(2, "0")}</span>
               <h3>{item[0]}</h3>
               <p>{item[1]}</p>
               <span class="scope-status">ПО УСЛОВИЯМ ДОСТУПА</span>
             </article>
-          {/each}
+          ))}
         </div>
       </section>
 
@@ -159,14 +159,14 @@ const faqs = [
             <span>INSPECTION RECORD</span>
             <span>ПОЛЯ / 07</span>
           </div>
-          {#each reportFields as field, index}
+          {reportFields.map((field, index) => (
             <div class="detail-line">
               <span class="mono">{String(index + 1).padStart(2, "0")}</span>
               <strong>{field[0]}</strong>
               <span>{field[1]}</span>
               <span class="empty-value">Не заполнено</span>
             </div>
-          {/each}
+          ))}
           <p class="report-disclaimer">Отчёт отражает состояние и доступные данные на момент осмотра. Он не является гарантией исправности автомобиля.</p>
         </div>
       </section>
