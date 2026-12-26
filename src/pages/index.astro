@@ -235,6 +235,8 @@ const faqs = [
           let copied = false;
           try {
             copied = document.execCommand("copy");
+          } catch {
+            copied = false;
           } finally {
             fallback.remove();
           }
