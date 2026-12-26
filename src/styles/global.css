@@ -17,7 +17,7 @@
 		0 16px 32px rgba(var(--gray), 33%);
 }
 body {
-	font-family: "Inter", sans-serif;
+	font-family: Arial, Helvetica, sans-serif;
 	margin: 0;
 	padding: 0;
 	text-align: left;
@@ -140,10 +140,6 @@ hr {
 	white-space: nowrap;
 }
 
-/* АВТОПОДБОР HU typography system */
-h1, h2 { font-family: "Advent Pro", "IBM Plex Sans", sans-serif; font-weight: 700; }
-h3, h4, h5, h6 { font-family: "IBM Plex Sans", sans-serif; }
-code, pre, .date, .kicker, .topline, .bottomline, .heading small,
-.service-box small, .price small, .currency, .cta, .steps article > b {
-  font-family: "Anonymous Pro", monospace;
-}
+/* АВТОПОДБОР HU: стандартная системная типографика */
+h1, h2, h3, h4, h5, h6 { font-family: Arial, Helvetica, sans-serif; }
+code, pre { font-family: "Courier New", monospace; }
