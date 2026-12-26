@@ -12,7 +12,6 @@ const serviceSchema = {
     "@type": "Country",
     "name": "Hungary"
   },
-  "availableLanguage": "Russian",
   "url": "https://astro-blog-starter-template.tirology.workers.dev/"
 };
 
@@ -238,6 +237,20 @@ const faqs = [
     <script>
       const copyButton = document.querySelector("[data-copy-request]");
       const copyStatus = document.querySelector("[data-copy-status]");
+      const mobileMenu = document.querySelector(".mobile-menu");
+
+      mobileMenu?.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileMenu.open = false;
+        });
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && mobileMenu?.open) {
+          mobileMenu.open = false;
+          mobileMenu.querySelector("summary")?.focus();
+        }
+      });
       copyButton?.addEventListener("click", async () => {
         const template = [
           "Здравствуйте. Хочу уточнить возможность проверки автомобиля.",
