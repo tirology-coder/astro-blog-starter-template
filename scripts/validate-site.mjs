@@ -2,6 +2,8 @@ import { readFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
 
 const output = resolve("dist/index.html");
+const robotsPath = resolve("dist/robots.txt");
+const sitemapPath = resolve("dist/sitemap-index.xml");
 
 function fail(message) {
   console.error(`[site-check] FAIL: ${message}`);
@@ -30,9 +32,17 @@ if (count(/<main\b/gi) !== 1) fail("expected exactly one main landmark");
 if (!/id=["']main-content["']/.test(html)) fail("main-content target is missing");
 if (count(/rel=["']canonical["']/gi) !== 1) fail("expected exactly one canonical URL");
 if (count(/property=["']og:url["']/gi) !== 1) fail("expected exactly one Open Graph URL");
-if (!/name=["']description["']/i.test(html)) fail("meta description is missing");
+if (!/name=["']description["'][^>]*content=["'][^"']{50,}["']/i.test(html)) fail("meta description is missing or too short");
 if (!/name=["']viewport["']/i.test(html)) fail("viewport meta is missing");
 if (!/href=["']\/favicon\.svg["']/i.test(html)) fail("SVG favicon link is missing");
+if (!/rel=["']sitemap["'][^>]*href=["']\/sitemap-index\.xml["']/i.test(html)) fail("sitemap discovery link is missing");
+if (!/property=["']og:title["']/i.test(html) || !/property=["']og:description["']/i.test(html)) fail("Open Graph title or description is missing");
+if (!/name=["']twitter:card["']/i.test(html)) fail("Twitter card metadata is missing");
+
+const canonical = html.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i)?.[1];
+const ogUrl = html.match(/<meta\b[^>]*property=["']og:url["'][^>]*content=["']([^"']+)["']/i)?.[1];
+if (!canonical || !/^https:\/\//.test(canonical)) fail("canonical URL must be an absolute HTTPS URL");
+if (canonical && ogUrl && canonical !== ogUrl) fail("canonical URL and Open Graph URL must match");
 
 const localTargets = [...html.matchAll(/href=["']#([^"']+)["']/g)].map((match) => match[1]);
 for (const target of localTargets) {
@@ -42,21 +52,40 @@ for (const target of localTargets) {
 const imagesWithoutAlt = [...html.matchAll(/<img\b(?![^>]*\balt=)[^>]*>/gi)].map((match) => match[0]);
 if (imagesWithoutAlt.length) fail(`${imagesWithoutAlt.length} image(s) missing alt text`);
 
-const jsonLdMatch = html.match(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/i);
-if (!jsonLdMatch) {
-  fail("JSON-LD structured data is missing");
+const jsonLdMatches = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+if (jsonLdMatches.length !== 1) {
+  fail("expected exactly one JSON-LD structured data block");
 } else {
   try {
-    const schema = JSON.parse(jsonLdMatch[1]);
+    const schema = JSON.parse(jsonLdMatches[0][1]);
     if (schema["@type"] !== "Service") fail("JSON-LD type must be Service");
-    if (!schema.name || !schema.description || !schema.areaServed) fail("JSON-LD Service is missing required descriptive fields");
+    if (!schema.name || !schema.description || !schema.areaServed || !schema.url) {
+      fail("JSON-LD Service is missing required descriptive fields");
+    }
+    if (canonical && schema.url !== canonical) fail("JSON-LD URL must match canonical URL");
   } catch (error) {
     fail(`JSON-LD is invalid: ${error.message}`);
   }
 }
 
+if (!existsSync(robotsPath)) {
+  fail("dist/robots.txt is missing");
+} else {
+  const robots = readFileSync(robotsPath, "utf8");
+  if (!/^User-agent:\s*\*/im.test(robots) || !/^Allow:\s*\//im.test(robots)) {
+    fail("robots.txt must explicitly allow public crawling");
+  }
+  if (!/^Sitemap:\s*https:\/\/[^\s]+\/sitemap-index\.xml\s*$/im.test(robots)) {
+    fail("robots.txt must declare an absolute HTTPS sitemap-index URL");
+  }
+}
+
+if (!existsSync(sitemapPath)) {
+  fail("generated sitemap-index.xml is missing");
+}
+
 if (process.exitCode) {
   console.error("[site-check] Site integrity checks failed.");
 } else {
-  console.log("[site-check] Passed: document metadata, landmarks, IDs, internal anchors, image alt text and JSON-LD.");
+  console.log("[site-check] Passed: metadata, canonical consistency, landmarks, IDs, anchors, image alt text, JSON-LD, robots.txt and sitemap output.");
 }
