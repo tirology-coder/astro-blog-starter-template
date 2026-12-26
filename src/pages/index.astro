@@ -13,29 +13,29 @@ const posts = (await getCollection('blog')).sort((a,b)=>b.data.pubDate.valueOf()
 <Header/>
 <main>
 <section class="hero">
-  <div class="eyebrow"><span class="dot"></span> НЕЗАВИСИМОЕ АВТОМОБИЛЬНОЕ ИЗДАНИЕ <span>· ЕВРОПА</span></div>
-  <h1>АВТОМОБИЛЬ —<br/><em>БЕЗ ИЛЛЮЗИЙ.</em></h1>
-  <div class="hero-bottom"><p>Техническая аналитика для тех, кто выбирает, покупает и эксплуатирует подержанные автомобили. Факты вместо обещаний. Практика вместо шума.</p><a href="/blog">ЧИТАТЬ МАТЕРИАЛЫ <b>↗</b></a></div>
-  <div class="hero-index">AC / 001 <span>USED CAR KNOWLEDGE</span></div>
+  <div class="eyebrow"><span class="dot"></span> НЕЗАВИСИМО О ПОДЕРЖАННЫХ АВТОМОБИЛЯХ <span>· ЕВРОПА</span></div>
+  <h1>ПОКУПАЙТЕ АВТО —<br/><em>ОСОЗНАННО.</em></h1>
+  <div class="hero-bottom"><p>Помогаем разобраться в состоянии подержанного автомобиля до покупки. Объясняем, что проверять, где искать проблемы и каких расходов ожидать.</p><a href="/blog">ЧИТАТЬ МАТЕРИАЛЫ <b>↗</b></a></div>
+  <div class="hero-index">АВТОПОДБОР <span>ПРОВЕРКА · РЕМОНТ · РАСХОДЫ</span></div>
 </section>
 <section class="manifesto">
-  <div class="label">01 / РЕДАКЦИОННЫЙ ФОКУС</div>
-  <div><h2>ПОНИМАТЬ МАШИНУ.<br/><span>СЧИТАТЬ ЕЁ ЦЕНУ.</span></h2><p>Разбираем подержанные автомобили с инженерной и экономической точки зрения: слабые места моделей, диагностику, коррозию, ремонт и реальную стоимость владения.</p></div>
+  <div class="label">01 / НАША ЗАДАЧА</div>
+  <div><h2>ЗНАТЬ СОСТОЯНИЕ.<br/><span>ПОНИМАТЬ РАСХОДЫ.</span></h2><p>Покупка подержанного автомобиля — это не только цена в объявлении. Важно проверить кузов, двигатель, коробку передач и другие узлы, а затем оценить возможные затраты на ремонт и обслуживание.</p></div>
 </section>
 <section class="topics">
-  <div class="label">02 / ТЕМЫ</div>
+  <div class="label">02 / ЧТО МЫ ИЗУЧАЕМ</div>
   <div class="topic-grid">
-    <article><small>01 — DIAGNOSTICS</small><h3>ДИАГНОСТИКА</h3><p>Как читать ошибки, проверять узлы и отличать симптом от причины.</p></article>
-    <article><small>02 — BODY & RUST</small><h3>КУЗОВ И КОРРОЗИЯ</h3><p>ЛКП, геометрия, скрытая ржавчина и качество кузовного ремонта.</p></article>
-    <article><small>03 — ENGINES</small><h3>ДВИГАТЕЛИ И КПП</h3><p>Ресурс, конструктивные особенности и типовые дорогие неисправности.</p></article>
-    <article><small>04 — OWNERSHIP</small><h3>ЭКОНОМИКА ВЛАДЕНИЯ</h3><p>Расходы на обслуживание, ремонт, топливо и остаточную стоимость.</p></article>
+    <article><small>01 — ДИАГНОСТИКА</small><h3>ПРОВЕРКА АВТО</h3><p>Как проверить автомобиль перед покупкой и правильно понять результаты диагностики.</p></article>
+    <article><small>02 — КУЗОВ</small><h3>КУЗОВ И РЖАВЧИНА</h3><p>Как найти следы аварии, скрытый ремонт и коррозию.</p></article>
+    <article><small>03 — ТЕХНИКА</small><h3>ДВИГАТЕЛЬ И КПП</h3><p>На что обратить внимание при проверке мотора и коробки передач.</p></article>
+    <article><small>04 — РАСХОДЫ</small><h3>СТОИМОСТЬ ВЛАДЕНИЯ</h3><p>Сколько стоят обслуживание, ремонт, топливо и другие расходы.</p></article>
   </div>
 </section>
 <section class="latest">
-  <div class="latest-head"><div class="label">03 / ПОСЛЕДНИЕ ПУБЛИКАЦИИ</div><a href="/blog">ВСЕ МАТЕРИАЛЫ ↗</a></div>
+  <div class="latest-head"><div class="label">03 / НОВЫЕ МАТЕРИАЛЫ</div><a href="/blog">ВСЕ МАТЕРИАЛЫ ↗</a></div>
   <div class="post-list">{posts.map((post,i)=><a class="post" href={`/blog/${post.id}/`}><span class="num">0{i+1}</span><div><h3>{post.data.title}</h3><p>{post.data.description}</p></div><span class="arrow">↗</span></a>)}</div>
 </section>
-<section class="closing"><div class="label">04 / ПРИНЦИП</div><h2>НЕ ВЕРИТЬ НА СЛОВО.<br/><span>ПРОВЕРЯТЬ ПО ФАКТАМ.</span></h2></section>
+<section class="closing"><div class="label">04 / НАШ ПРИНЦИП</div><h2>НЕ ГАДАТЬ.<br/><span>ПРОВЕРЯТЬ.</span></h2></section>
 </main>
 <Footer/>
 </body>
@@ -45,9 +45,9 @@ const posts = (await getCollection('blog')).sort((a,b)=>b.data.pubDate.valueOf()
 .hero{min-height:620px;padding:38px 6vw 30px;display:flex;flex-direction:column;justify-content:space-between;border-bottom:1px solid #393936;position:relative;overflow:hidden}
 .eyebrow,.label,.hero-index,small,.latest-head>a,.post .num{font:10px monospace;letter-spacing:.12em;color:#92918b}.dot{display:inline-block;width:7px;height:7px;background:#df4038;border-radius:50%;margin-right:10px}
 h1{font-size:clamp(52px,10vw,128px);line-height:.91;letter-spacing:-.085em;margin:80px 0 42px;font-weight:800;position:relative;z-index:1}h1 em{font-style:normal;color:#777771}
-.hero-bottom{display:flex;justify-content:space-between;align-items:end;gap:30px}.hero-bottom p{max-width:440px;color:#aaa9a2;line-height:1.8;font-size:15px}.hero-bottom a,.latest-head>a{color:#f1f0eb;text-decoration:none;font:10px monospace;letter-spacing:.1em;white-space:nowrap}.hero-bottom b{color:#df4038;margin-left:12px}.hero-index{display:flex;justify-content:space-between;margin-top:55px}
-.manifesto,.topics,.latest,.closing{padding:90px 6vw;border-bottom:1px solid #393936;display:grid;grid-template-columns:1fr 2fr;gap:5vw}.label{color:#df4038}h2{font-size:clamp(32px,5vw,62px);letter-spacing:-.07em;line-height:1.02;margin:0 0 25px}h2 span{color:#777771}.manifesto p{max-width:540px;color:#aaa9a2;line-height:1.85;font-size:14px}
-.topic-grid{display:grid;grid-template-columns:1fr 1fr}.topic-grid article{padding:24px 28px 28px 0;border-top:1px solid #444}.topic-grid article:nth-child(even){padding-left:28px;border-left:1px solid #444}.topic-grid h3{font-size:22px;letter-spacing:-.04em;margin:25px 0 8px}.topic-grid p,.post p{font-size:13px;color:#92918b;line-height:1.7;max-width:340px}.topic-grid small{color:#df4038}
+.hero-bottom{display:flex;justify-content:space-between;align-items:end;gap:30px}.hero-bottom p{max-width:480px;color:#c0bfb8;line-height:1.75;font-size:16px}.hero-bottom a,.latest-head>a{color:#f1f0eb;text-decoration:none;font:10px monospace;letter-spacing:.1em;white-space:nowrap}.hero-bottom b{color:#df4038;margin-left:12px}.hero-index{display:flex;justify-content:space-between;margin-top:55px}
+.manifesto,.topics,.latest,.closing{padding:90px 6vw;border-bottom:1px solid #393936;display:grid;grid-template-columns:1fr 2fr;gap:5vw}.label{color:#df4038}h2{font-size:clamp(32px,5vw,62px);letter-spacing:-.07em;line-height:1.02;margin:0 0 25px}h2 span{color:#92918b}.manifesto p{max-width:560px;color:#c0bfb8;line-height:1.8;font-size:16px}
+.topic-grid{display:grid;grid-template-columns:1fr 1fr}.topic-grid article{padding:24px 28px 28px 0;border-top:1px solid #444}.topic-grid article:nth-child(even){padding-left:28px;border-left:1px solid #444}.topic-grid h3{font-size:22px;letter-spacing:-.04em;margin:25px 0 8px}.topic-grid p,.post p{font-size:15px;color:#b0afa9;line-height:1.7;max-width:380px}.topic-grid small{color:#df4038}
 .latest{display:block}.latest-head{display:flex;justify-content:space-between;margin-bottom:30px}.post{display:grid;grid-template-columns:60px 1fr 30px;gap:20px;padding:24px 0;border-top:1px solid #393936;text-decoration:none;color:#f1f0eb;align-items:start}.post h3{margin:0;font-size:clamp(18px,2.4vw,27px);letter-spacing:-.04em}.post p{margin:8px 0 0}.post .num,.post .arrow{color:#df4038}.closing{display:block}.closing h2{margin-top:35px}
-@media(max-width:700px){.hero{min-height:590px;padding:28px 20px}.hero-bottom{display:block}.hero-bottom p{font-size:14px}.hero-bottom a{display:inline-block;margin-top:20px}.manifesto,.topics{padding:65px 20px;grid-template-columns:1fr;gap:30px}.latest,.closing{padding:65px 20px}.topic-grid{grid-template-columns:1fr}.topic-grid article:nth-child(even){padding-left:0;border-left:0}.post{grid-template-columns:32px 1fr 20px;gap:10px}.latest-head{gap:15px}.latest-head>a{font-size:9px}}
+@media(max-width:700px){.hero{min-height:590px;padding:28px 20px}.hero-bottom{display:block}.hero-bottom p{font-size:15px}.hero-bottom a{display:inline-block;margin-top:20px}.manifesto,.topics{padding:65px 20px;grid-template-columns:1fr;gap:30px}.latest,.closing{padding:65px 20px}.topic-grid{grid-template-columns:1fr}.topic-grid article:nth-child(even){padding-left:0;border-left:0}.post{grid-template-columns:32px 1fr 20px;gap:10px}.latest-head{gap:15px}.latest-head>a{font-size:9px}}
 </style>
