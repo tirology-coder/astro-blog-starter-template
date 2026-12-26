@@ -229,7 +229,7 @@ const faqs = [
           "Город / адрес: ",
           "VIN: ",
           "Контакт продавца / условия доступа: "
-        ].join("\\n");
+        ].join("\n");
         try {
           await navigator.clipboard.writeText(template);
           if (copyStatus) copyStatus.textContent = "Шаблон скопирован. Отправьте его через согласованный канал связи.";
