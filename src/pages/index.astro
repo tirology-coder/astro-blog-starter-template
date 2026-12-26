@@ -11,6 +11,15 @@ const checks = [
   { n: "07", title: "Документы и сведения", text: "Сверка предоставленных документов и доступной информации об автомобиле. Проверка не заменяет юридическую экспертизу." },
   { n: "08", title: "Итоговая оценка", text: "Фиксация обнаруженных замечаний, объяснение возможных последствий и факторов, которые стоит учесть до сделки." }
 ];
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "АВТОПОДБОР HU",
+  description,
+  url: "https://astro-blog-starter-template.tirology.workers.dev/",
+  areaServed: { "@type": "Country", name: "Hungary" },
+  serviceType: "Независимая проверка подержанных автомобилей перед покупкой"
+};
 const faqs = [
   { q: "Вы подбираете автомобиль с нуля?", a: "Основная услуга — независимая проверка конкретного автомобиля, который вы уже нашли. Полный поиск и подбор автомобиля пока не заявляется." },
   { q: "Можно проверить автомобиль на подъёмнике?", a: "Осмотр на подъёмнике возможен только при наличии подходящей площадки и согласия продавца. Это условие согласуется заранее и не гарантируется для каждого автомобиля." },
@@ -26,12 +35,21 @@ const faqs = [
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#111111" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="canonical" href="https://astro-blog-starter-template.tirology.workers.dev/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:url" content="https://astro-blog-starter-template.tirology.workers.dev/" />
+    <meta name="twitter:card" content="summary" />
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <title>{title}</title>
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Перейти к содержанию</a>
     <header class="header">
       <a class="brand" href="#top" aria-label="АВТОПОДБОР HU — главная"><span class="brand-mark">А</span><span>АВТОПОДБОР <i>HU</i></span></a>
       <nav aria-label="Основная навигация">
@@ -40,10 +58,16 @@ const faqs = [
         <a href="#process">КАК ЭТО РАБОТАЕТ</a>
         <a href="#faq">ВОПРОСЫ</a>
       </nav>
+      <details class="mobile-menu">
+        <summary aria-label="Открыть навигацию">МЕНЮ <span>＋</span></summary>
+        <div class="mobile-menu-panel">
+          <a href="#service">УСЛУГА</a><a href="#check">ЧТО ПРОВЕРЯЕМ</a><a href="#process">КАК ЭТО РАБОТАЕТ</a><a href="#faq">ВОПРОСЫ</a>
+        </div>
+      </details>
       <a class="header-cta" href="#process">КАК ЗАКАЗАТЬ <span>↗</span></a>
     </header>
 
-    <main id="top">
+    <main id="top" tabindex="-1">
       <section class="hero">
         <div class="hero-grid"></div>
         <div class="hero-topline"><span><b class="live-dot"></b> НЕЗАВИСИМАЯ ПРОВЕРКА АВТО</span><span>ВЕНГРИЯ / HU</span></div>
@@ -155,6 +179,10 @@ const faqs = [
 <style>
   :root{font-family:Arial,Helvetica,sans-serif;color:#f4f3ef;background:#111;--bg:#111;--panel:#191919;--white:#f4f3ef;--muted:#a5a49f;--line:#393936;--red:#ed443b}
   *{box-sizing:border-box}
+  :focus-visible{outline:2px solid var(--red);outline-offset:4px}
+  .skip-link{position:absolute;left:16px;top:-60px;z-index:20;background:var(--red);color:#111;padding:12px 16px;font-weight:800}
+  .skip-link:focus{top:12px}
+  .mobile-menu{display:none}
   html{scroll-behavior:smooth;scroll-padding-top:82px}
   body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
   a{color:inherit;text-decoration:none}
@@ -251,7 +279,7 @@ const faqs = [
   .footer small{font-size:9px}
   @media(max-width:900px){nav{gap:13px}nav a{font-size:8px}.header{padding:0 4vw}.section-heading{grid-template-columns:1fr 1.5fr}.check-grid{grid-template-columns:repeat(2,1fr)}.hero-side{display:none}.intro,.value-section,.price-section{grid-template-columns:1fr;gap:40px}.faq-layout{grid-template-columns:1fr;gap:45px}}
   @media(max-width:620px){
-    .header{height:65px;padding:0 18px}.brand{font-size:11px;gap:8px}.brand-mark{width:26px;height:26px}nav{display:none}.header-cta{font-size:8px;padding:10px}
+    .header{height:65px;padding:0 18px;position:relative;z-index:5}.brand{font-size:11px;gap:8px}.brand-mark{width:26px;height:26px}nav{display:none}.mobile-menu{display:block;margin-left:auto;font-size:9px;font-weight:800;letter-spacing:.08em}.mobile-menu summary{list-style:none;cursor:pointer;padding:11px 9px;border:1px solid #555}.mobile-menu summary::-webkit-details-marker{display:none}.mobile-menu summary span{color:var(--red);margin-left:5px}.mobile-menu-panel{position:absolute;right:0;top:43px;min-width:210px;padding:9px 14px;background:#1a1a19;border:1px solid #454541;display:grid;gap:0;box-shadow:0 12px 30px #0008}.mobile-menu-panel a{padding:14px 4px;border-bottom:1px solid #393936;font-size:10px}.mobile-menu-panel a:last-child{border:0}.header-cta{font-size:8px;padding:10px}
     .hero{min-height:640px;padding:22px 20px 20px}.hero-topline,.hero-foot{font-size:8px}.hero-main{padding:80px 0}.hero-kicker{font-size:8px;gap:8px}.kicker-line{width:18px}h1{font-size:clamp(52px,14vw,82px);margin:26px 0 30px}.hero-bottom{display:block}.hero-bottom p{font-size:14px;max-width:340px}.hero-button{display:inline-block;margin-top:28px}.hero-foot span:nth-child(2){display:none}
     .section-wrap{padding-left:20px;padding-right:20px}.intro,.value-section,.price-section{padding-top:75px;padding-bottom:75px}.section-tag{font-size:9px}.intro-bottom{grid-template-columns:1fr;gap:18px}.intro-bottom p{font-size:13px}
     .check-section,.process-section,.faq-section{padding:75px 0}.section-heading,.process-section .section-heading{grid-template-columns:1fr;gap:30px;margin-bottom:38px}.heading-note{max-width:360px}.check-grid{grid-template-columns:1fr 1fr}.check-card{min-height:225px;padding:18px 14px}.check-card h3{font-size:17px;margin-top:34px}.check-card p{font-size:11px}
@@ -259,4 +287,5 @@ const faqs = [
     .faq-layout>div:first-child .overline{margin-top:35px}.faq-item summary{font-size:12px;grid-template-columns:25px 1fr 20px;gap:9px}.faq-item>p{margin-left:34px;font-size:12px}
     .final-section{min-height:430px;padding:70px 20px}.final-section h2{font-size:clamp(48px,13vw,76px)}.final-index{right:18px;bottom:30px;font-size:100px}.footer{padding:25px 20px;flex-wrap:wrap}.footer>span{order:3;width:100%;line-height:1.6}.footer small{margin-left:auto}
   }
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
