@@ -2,7 +2,7 @@ name: Validate Astro and Cloudflare Worker
 
 on:
   push:
-    branches: [main]
+    branches: [main, fix/stage-1-recovery]
   pull_request:
     branches: [main]
 
