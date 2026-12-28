@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 
 const port = 8787;
 const origin = `http://127.0.0.1:${port}`;
-const child = spawn("npx", ["wrangler", "dev", "--port", String(port), "--local"], {
+const child = spawn("npx", ["wrangler", "dev", "--port", String(port), "--ip", "127.0.0.1", "--local"], {
   stdio: ["ignore", "pipe", "pipe"],
 });
 
@@ -20,7 +20,7 @@ async function waitForServer() {
       throw new Error(`wrangler dev exited early (code ${child.exitCode}):\n${output}`);
     }
     try {
-      const response = await fetch(origin);
+      const response = await fetch(origin, { signal: AbortSignal.timeout(3000) });
       if (response.status === 200) return;
     } catch {
       // The local Worker is still starting.
@@ -33,7 +33,7 @@ async function waitForServer() {
 try {
   await waitForServer();
 
-  const home = await fetch(origin);
+  const home = await fetch(origin, { signal: AbortSignal.timeout(5000) });
   assert.equal(home.status, 200, "home page must return HTTP 200");
 
   const requiredHeaders = [
@@ -51,11 +51,11 @@ try {
   assert.ok(csp.includes("script-src 'self'"), "CSP must restrict scripts to same-origin");
   assert.ok(!/unsafe-inline|unsafe-eval/.test(csp), "CSP must not allow unsafe-inline or unsafe-eval");
 
-  const app = await fetch(`${origin}/app.js`);
+  const app = await fetch(`${origin}/app.js`, { signal: AbortSignal.timeout(5000) });
   assert.equal(app.status, 200, "external app.js must be served");
   assert.match(await app.text(), /data-copy-request/, "app.js must contain the request-copy handler");
 
-  const missing = await fetch(`${origin}/route-that-does-not-exist`);
+  const missing = await fetch(`${origin}/route-that-does-not-exist`, { signal: AbortSignal.timeout(5000) });
   assert.equal(missing.status, 404, "unknown routes must return HTTP 404");
   assert.match(await missing.text(), /Такой страницы нет/, "404 response must use the Russian page");
 
