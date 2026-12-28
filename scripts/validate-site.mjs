@@ -84,8 +84,46 @@ if (!existsSync(sitemapPath)) {
   fail("generated sitemap-index.xml is missing");
 }
 
+const notFoundPath = resolve("dist/404.html");
+const headersPath = resolve("dist/_headers");
+const appScriptPath = resolve("dist/app.js");
+
+if (!existsSync(notFoundPath)) {
+  fail("dist/404.html is missing");
+} else {
+  const notFound = readFileSync(notFoundPath, "utf8");
+  if (!/<html\b[^>]*\blang=["']ru["']/i.test(notFound)) fail("404 page must declare lang=ru");
+  if (!/<h1(?:\s|>)/i.test(notFound)) fail("404 page must contain a main heading");
+  if (!/name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(notFound)) fail("404 page must be noindex");
+  if (!/href=["']\//.test(notFound)) fail("404 page must link back to the home page");
+}
+
+if (!existsSync(headersPath)) {
+  fail("dist/_headers is missing");
+} else {
+  const headers = readFileSync(headersPath, "utf8");
+  for (const header of ["X-Content-Type-Options", "Referrer-Policy", "X-Frame-Options", "Permissions-Policy", "Content-Security-Policy"]) {
+    if (!headers.includes(header + ":")) fail("security header is missing: " + header);
+  }
+  const csp = headers.match(/Content-Security-Policy:\s*([^\n]+)/i)?.[1] ?? "";
+  if (!csp.includes("default-src 'self'") || !csp.includes("object-src 'none'") || !csp.includes("frame-ancestors 'none'")) {
+    fail("CSP is missing required restrictive directives");
+  }
+  if (/unsafe-inline|unsafe-eval/.test(csp)) fail("CSP must not allow unsafe-inline or unsafe-eval");
+}
+
+if (!existsSync(appScriptPath)) {
+  fail("dist/app.js is missing");
+} else if (!/src=["']\/app\.js["']/i.test(html)) {
+  fail("the main page must load the external same-origin app.js");
+}
+
+if (/<script\b(?![^>]*\bsrc=)(?![^>]*type=["']application\/ld\+json["'])[^>]*>/i.test(html)) {
+  fail("the main page contains an executable inline script incompatible with strict CSP");
+}
+
 if (process.exitCode) {
   console.error("[site-check] Site integrity checks failed.");
 } else {
-  console.log("[site-check] Passed: metadata, canonical consistency, landmarks, IDs, anchors, image alt text, JSON-LD, robots.txt and sitemap output.");
+  console.log("[site-check] Passed: metadata, canonical consistency, landmarks, IDs, anchors, image alt text, JSON-LD, robots.txt, sitemap, 404, security headers and external application script.");
 }

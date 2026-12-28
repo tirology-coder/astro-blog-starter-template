@@ -7,6 +7,15 @@ updates:
       day: monday
       time: "07:00"
     open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: "astro"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@astrojs/*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "wrangler"
+        update-types: ["version-update:semver-major"]
     groups:
       astro-and-runtime:
         patterns:

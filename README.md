@@ -28,7 +28,7 @@ npm run dev
 npm run check
 ```
 
-Команда выполняет Astro build, проверку целостности сгенерированного HTML, TypeScript и `wrangler deploy --dry-run`. Проверка HTML контролирует метаданные, landmarks, уникальность ID, внутренние якоря, alt у изображений и JSON-LD. Команда не публикует Worker.
+Команда выполняет Astro build, проверку целостности HTML, TypeScript и `wrangler deploy --dry-run`. Проверяются метаданные, canonical, landmarks, ID, якоря, alt, JSON-LD, robots.txt, sitemap, страница 404, security headers и внешний скрипт. Команда не публикует Worker.
 
 ## Сборка и предпросмотр
 
