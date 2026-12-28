@@ -25,7 +25,7 @@ jobs:
         run: |
           npm uninstall @astrojs/rss --no-audit --no-fund
           npm install --save-exact astro@5.18.2 @astrojs/cloudflare@12.6.13 @astrojs/sitemap@3.7.8 wrangler@4.177.0 --no-audit --no-fund
-          npm audit fix --no-fund
+          npm audit fix --no-fund || echo "Non-force audit fix left advisories; continue without major upgrades."
       - name: Validate build and Worker bundle
         run: npm run check
       - name: Report remaining audit findings
