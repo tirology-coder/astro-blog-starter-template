@@ -32,3 +32,6 @@ jobs:
 
       - name: Validate Astro build, TypeScript and Worker bundle
         run: npm run check
+
+      - name: Smoke-test Worker HTTP responses
+        run: node scripts/smoke-worker.mjs

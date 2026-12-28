@@ -6,9 +6,10 @@
 
 ## Технологии
 
-- Astro 5.16.9
-- Cloudflare Workers через `@astrojs/cloudflare`
-- TypeScript 5.9
+- Astro 5.18.2
+- Cloudflare Workers через `@astrojs/cloudflare` 12.6.13
+- Wrangler 4.177.0
+- TypeScript 5.9.3
 - Node.js 22+
 - Адаптивная вёрстка без внешних изображений и веб-шрифтов
 - Русский язык
@@ -28,7 +29,7 @@ npm run dev
 npm run check
 ```
 
-Команда выполняет Astro build, проверку целостности HTML, TypeScript и `wrangler deploy --dry-run`. Проверяются метаданные, canonical, landmarks, ID, якоря, alt, JSON-LD, robots.txt, sitemap, страница 404, security headers и внешний скрипт. Команда не публикует Worker.
+Команда выполняет Astro build, проверку целостности HTML, TypeScript и `wrangler deploy --dry-run`. Затем локально запускает Worker и проверяет HTTP 200 главной страницы, security headers, загрузку app.js и HTTP 404 для неизвестного маршрута. Команда не публикует Worker.
 
 ## Сборка и предпросмотр
 

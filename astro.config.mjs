@@ -10,6 +10,7 @@ export default defineConfig({
   site: "https://astro-blog-starter-template.tirology.workers.dev",
   integrations: [mdx(), sitemap()],
   adapter: cloudflare({
+    imageService: "compile",
     platformProxy: {
       enabled: true,
     },
