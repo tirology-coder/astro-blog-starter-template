@@ -5,6 +5,7 @@ const port = 8787;
 const origin = `http://127.0.0.1:${port}`;
 const child = spawn("npx", ["wrangler", "dev", "--port", String(port), "--ip", "127.0.0.1", "--local"], {
   stdio: ["ignore", "pipe", "pipe"],
+  detached: process.platform !== "win32",
 });
 
 let output = "";
@@ -68,5 +69,16 @@ try {
   console.error("[worker-smoke] Failed:", error);
   process.exitCode = 1;
 } finally {
-  child.kill("SIGTERM");
+  if (child.pid && process.platform !== "win32") {
+    try { process.kill(-child.pid, "SIGTERM"); } catch { /* process group may already be gone */ }
+  } else {
+    child.kill("SIGTERM");
+  }
+  await Promise.race([
+    new Promise((resolve) => child.once("exit", resolve)),
+    delay(5000),
+  ]);
+  if (child.pid && process.platform !== "win32") {
+    try { process.kill(-child.pid, "SIGKILL"); } catch { /* process group already exited */ }
+  }
 }
