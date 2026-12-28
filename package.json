@@ -2,15 +2,14 @@
   "name": "autopodbor-hu",
   "description": "Независимая проверка подержанных автомобилей перед покупкой в Венгрии.",
   "dependencies": {
-    "@astrojs/cloudflare": "12.6.12",
+    "@astrojs/cloudflare": "12.6.13",
     "@astrojs/mdx": "4.3.13",
-    "@astrojs/rss": "4.0.14",
-    "@astrojs/sitemap": "3.6.1",
-    "astro": "5.16.9",
+    "@astrojs/sitemap": "3.7.8",
+    "astro": "5.18.2",
     "typescript": "5.9.3"
   },
   "devDependencies": {
-    "wrangler": "4.136.1"
+    "wrangler": "4.177.0"
   },
   "engines": {
     "node": ">=22"
