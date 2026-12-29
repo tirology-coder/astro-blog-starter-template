@@ -95,7 +95,8 @@ PR не готов, пока не выполнены применимые про
 - [ ] Ссылки и элементы управления работают.
 - [ ] `npm ci` проходит на lockfile.
 - [ ] `npm run check` проходит: Astro build, site validation, TypeScript и `cf deploy --dry-run`.
-- [ ] `node scripts/smoke-worker.mjs` проверяет home, security headers, app.js и 404.
+- [ ] `node scripts/smoke-worker.mjs` проверяет локальные HTTP-ответы home, app.js и 404.
+- [ ] `scripts/validate-site.mjs` проверяет production build: отсутствие inline CSS/JS, CSP и security headers в Cloudflare assets.
 - [ ] `npm audit` не сообщает об известных уязвимостях.
 - [ ] Production deployment и DNS не считаются выполненными без отдельной проверки.
 
