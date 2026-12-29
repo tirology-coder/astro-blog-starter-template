@@ -34,6 +34,16 @@ try {
   await waitForServer();
   const home = await fetch(origin, { signal: AbortSignal.timeout(5000) });
   assert.equal(home.status, 200, "home page must return HTTP 200");
+  const requiredHeaders = {
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-frame-options": "DENY",
+    "permissions-policy": "camera=(), microphone=(), geolocation=()",
+  };
+  for (const [name, value] of Object.entries(requiredHeaders)) {
+    assert.equal(home.headers.get(name), value, `home response must set ${name}`);
+  }
+  assert.match(home.headers.get("content-security-policy") ?? "", /default-src 'self'/, "home response must enforce same-origin CSP");
 
   const app = await fetch(`${origin}/app.js`, { signal: AbortSignal.timeout(5000) });
   assert.equal(app.status, 200, "external app.js must be served");
@@ -42,8 +52,12 @@ try {
   const missing = await fetch(`${origin}/route-that-does-not-exist`, { signal: AbortSignal.timeout(5000) });
   assert.equal(missing.status, 404, "unknown routes must return HTTP 404");
   assert.match(await missing.text(), /Такой страницы нет/, "404 response must use the Russian page");
+  for (const [name, value] of Object.entries(requiredHeaders)) {
+    assert.equal(missing.headers.get(name), value, `404 response must set ${name}`);
+  }
+  assert.match(missing.headers.get("content-security-policy") ?? "", /default-src 'self'/, "404 response must enforce same-origin CSP");
 
-  console.log("[worker-smoke] Passed: home 200, app.js, custom 404.");
+  console.log("[worker-smoke] Passed: home 200, security headers, app.js, custom 404 and 404 security headers.");
 } catch (error) {
   console.error("[worker-smoke] Failed:", error);
   process.exitCode = 1;
