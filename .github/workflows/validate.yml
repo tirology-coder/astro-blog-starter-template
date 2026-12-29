@@ -3,9 +3,15 @@ name: Validate Astro and Cloudflare Worker
 on:
   push:
     branches: [main, security/astro7-cloudflare15]
+  pull_request:
+    branches: [main]
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -14,8 +20,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-        with:
-          ref: ${{ github.head_ref || github.ref_name }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v7
@@ -23,38 +27,7 @@ jobs:
           node-version: 22.24.0
           cache: npm
 
-      - name: Install dependencies and refresh lockfile
-        run: npm install --no-fund
-
-      - name: Apply non-breaking dependency security fixes
-        run: npm audit fix --no-fund || true
-
-      - name: Migrate Wrangler configuration to Cloudflare CLI
-        if: ${{ github.ref_name == 'security/astro7-cloudflare15' && !hashFiles('cloudflare.config.ts') }}
-        run: |
-          npx --yes cf migrate --wrangler-config wrangler.json
-          test -s cloudflare.config.ts
-          npm uninstall @astrojs/rss wrangler --no-audit --no-fund
-          cat cloudflare.config.ts
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add cloudflare.config.ts package.json package-lock.json
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: migrate Cloudflare Worker config to cf"
-            git push origin HEAD:${{ github.head_ref || github.ref_name }}
-          fi
-
-      - name: Commit generated dependency lockfile
-        run: |
-          git add package.json package-lock.json cloudflare.config.ts .gitignore
-          if ! git diff --cached --quiet; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "chore(security): lock patched transitive dependencies"
-            git push origin HEAD:${{ github.head_ref || github.ref_name }}
-          fi
-
-      - name: Verify clean reproducible install
+      - name: Install locked dependencies
         run: npm ci
 
       - name: Validate Astro build, TypeScript and Worker bundle
@@ -63,8 +36,5 @@ jobs:
       - name: Smoke-test Worker HTTP responses
         run: node scripts/smoke-worker.mjs
 
-      - name: Report dependency audit
-        if: always()
-        run: |
-          npm audit --json > npm-audit.json || true
-          node -e 'const a = JSON.parse(require("node:fs").readFileSync("npm-audit.json", "utf8")); console.log("NPM audit summary:", JSON.stringify(a.metadata?.vulnerabilities ?? {})); for (const [name, item] of Object.entries(a.vulnerabilities ?? {})) console.log(name, item.severity, "direct=" + item.isDirect, "fixAvailable=" + JSON.stringify(item.fixAvailable));
+      - name: Audit all dependencies
+        run: npm audit
