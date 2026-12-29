@@ -1,9 +1,10 @@
 import { readFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
 
-const output = resolve("dist/index.html");
-const robotsPath = resolve("dist/robots.txt");
-const sitemapPath = resolve("dist/sitemap-index.xml");
+const assetsDir = resolve(".cloudflare/output/v1/workers/default/assets");
+const output = resolve(assetsDir, "index.html");
+const robotsPath = resolve(assetsDir, "robots.txt");
+const sitemapPath = resolve(assetsDir, "sitemap-index.xml");
 
 function fail(message) {
   console.error(`[site-check] FAIL: ${message}`);
@@ -11,7 +12,7 @@ function fail(message) {
 }
 
 if (!existsSync(output)) {
-  fail("dist/index.html is missing; run astro build first");
+  fail(".cloudflare/output/v1/workers/default/assets/index.html is missing; run astro build first");
   process.exit();
 }
 
@@ -84,9 +85,9 @@ if (!existsSync(sitemapPath)) {
   fail("generated sitemap-index.xml is missing");
 }
 
-const notFoundPath = resolve("dist/404.html");
-const headersPath = resolve("dist/_headers");
-const appScriptPath = resolve("dist/app.js");
+const notFoundPath = resolve(assetsDir, "404.html");
+const headersPath = resolve(assetsDir, "_headers");
+const appScriptPath = resolve(assetsDir, "app.js");
 
 if (!existsSync(notFoundPath)) {
   fail("dist/404.html is missing");
