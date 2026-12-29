@@ -97,6 +97,11 @@ if (!existsSync(notFoundPath)) {
   if (!/<h1(?:\s|>)/i.test(notFound)) fail("404 page must contain a main heading");
   if (!/name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(notFound)) fail("404 page must be noindex");
   if (!/href=["']\//.test(notFound)) fail("404 page must link back to the home page");
+  if (/<style\b/i.test(notFound)) fail("404 page contains inline CSS blocked by the strict Content-Security-Policy");
+}
+
+if (/<style\b/i.test(html)) {
+  fail("main page contains inline CSS blocked by the strict Content-Security-Policy");
 }
 
 if (!existsSync(headersPath)) {
@@ -126,5 +131,5 @@ if (/<script\b(?![^>]*\bsrc=)(?![^>]*type=["']application\/ld\+json["'])[^>]*>/i
 if (process.exitCode) {
   console.error("[site-check] Site integrity checks failed.");
 } else {
-  console.log("[site-check] Passed: metadata, canonical consistency, landmarks, IDs, anchors, image alt text, JSON-LD, robots.txt, sitemap, 404, security headers and external application script.");
+  console.log("[site-check] Passed: metadata, canonical consistency, landmarks, IDs, anchors, image alt text, JSON-LD, robots.txt, sitemap, 404, external stylesheets, security headers and external application script.");
 }
