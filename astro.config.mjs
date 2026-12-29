@@ -7,6 +7,10 @@ import cloudflare from "@astrojs/cloudflare";
 // Temporary production URL. Replace with the custom domain when it is connected.
 export default defineConfig({
   site: "https://astro-blog-starter-template.tirology.workers.dev",
+  output: "static",
+  session: false,
   integrations: [mdx(), sitemap()],
-  adapter: cloudflare(),
+  adapter: cloudflare({
+    imageService: "compile",
+  }),
 });
