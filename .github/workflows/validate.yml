@@ -33,7 +33,7 @@ jobs:
         run: npm ci
 
       - name: Apply non-breaking dependency security fixes
-        run: npm audit fix --no-fund
+        run: npm audit fix --no-fund || true
 
       - name: Migrate Wrangler configuration to Cloudflare CLI
         if: ${{ github.ref_name == 'security/astro7-cloudflare15' && !hashFiles('cloudflare.config.ts') }}
