@@ -90,7 +90,7 @@ const headersPath = resolve(assetsDir, "_headers");
 const appScriptPath = resolve(assetsDir, "app.js");
 
 if (!existsSync(notFoundPath)) {
-  fail("dist/404.html is missing");
+  fail("Cloudflare assets/404.html is missing");
 } else {
   const notFound = readFileSync(notFoundPath, "utf8");
   if (!/<html\b[^>]*\blang=["']ru["']/i.test(notFound)) fail("404 page must declare lang=ru");
@@ -100,7 +100,7 @@ if (!existsSync(notFoundPath)) {
 }
 
 if (!existsSync(headersPath)) {
-  fail("dist/_headers is missing");
+  fail("Cloudflare assets/_headers is missing");
 } else {
   const headers = readFileSync(headersPath, "utf8");
   for (const header of ["X-Content-Type-Options", "Referrer-Policy", "X-Frame-Options", "Permissions-Policy", "Content-Security-Policy"]) {
@@ -114,7 +114,7 @@ if (!existsSync(headersPath)) {
 }
 
 if (!existsSync(appScriptPath)) {
-  fail("dist/app.js is missing");
+  fail("Cloudflare assets/app.js is missing");
 } else if (!/src=["']\/app\.js["']/i.test(html)) {
   fail("the main page must load the external same-origin app.js");
 }
