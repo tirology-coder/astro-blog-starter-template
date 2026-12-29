@@ -22,7 +22,7 @@
     "check": "astro build && node scripts/validate-site.mjs && tsc && cf deploy --dry-run",
     "deploy": "cf deploy",
     "dev": "astro dev",
-    "preview": "astro build && cf dev",
+    "preview": "astro build && astro preview",
     "generate-types": "cf workers types"
   },
   "type": "module",
