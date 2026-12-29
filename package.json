@@ -2,27 +2,27 @@
   "name": "autopodbor-hu",
   "description": "Независимая проверка подержанных автомобилей перед покупкой в Венгрии.",
   "dependencies": {
-    "@astrojs/cloudflare": "12.6.13",
-    "@astrojs/mdx": "4.3.13",
+    "@astrojs/cloudflare": "15.0.0",
+    "@astrojs/mdx": "8.2.1",
+    "@astrojs/rss": "4.0.20",
     "@astrojs/sitemap": "3.7.8",
-    "astro": "5.18.2",
-    "typescript": "5.9.3"
+    "astro": "7.5.3",
+    "typescript": "7.1.2"
   },
   "devDependencies": {
     "wrangler": "4.177.0"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22.19.0"
   },
   "private": true,
   "scripts": {
     "astro": "astro",
     "build": "astro build",
-    "cf-typegen": "wrangler types",
-    "check": "astro build && node scripts/validate-site.mjs && tsc && wrangler deploy --dry-run",
-    "deploy": "wrangler deploy",
+    "check": "astro build && node scripts/validate-site.mjs && tsc && cf deploy --dry-run",
+    "deploy": "cf deploy",
     "dev": "astro dev",
-    "preview": "astro build && wrangler dev"
+    "preview": "astro build && cf dev"
   },
   "type": "module"
 }
