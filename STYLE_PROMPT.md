@@ -47,11 +47,12 @@
 
 ## Astro и проверка
 
-- Проект: Astro 5.18.2, Cloudflare adapter 12.6.13, Wrangler 4.177.0, Worker; сверяй изменения с текущими зависимостями.
+- Проект: Astro 7.5.3, Cloudflare adapter 15.0.1, Cloudflare CLI `cf` 1.4.x, `@cloudflare/vite-plugin` 2.x; конфигурация Worker находится в `cloudflare.config.ts`.
 - Не менять платформу, Worker, маршруты и процесс публикации без обоснованной необходимости.
 - Проверять desktop и viewport 375px; горизонтальный скролл недопустим.
 - Проверять кириллицу, переносы, контраст, focus, skip-link, canonical и Open Graph без дублей.
 - Не объявлять мобильный рендер визуально проверенным только на основании CSS или успешной сборки.
+- Перед завершением выполнять `npm run check`, `node scripts/smoke-worker.mjs` и `npm audit`.
 - После каждого этапа сообщать Changed / Evidence / Validation / Not verified.
 
 ## Порядок реализации
