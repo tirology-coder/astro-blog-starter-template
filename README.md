@@ -31,7 +31,7 @@ node scripts/smoke-worker.mjs
 npm audit
 ```
 
-`npm run check` выполняет Astro build, проверку целостности HTML, TypeScript и `cf deploy --dry-run`. Smoke-тест запускает локальный Worker и проверяет главную страницу, security headers, внешний `app.js` и пользовательскую 404-страницу. Команды не публикуют Worker и не меняют production-трафик.
+`npm run check` выполняет Astro build, проверку целостности HTML, TypeScript и `cf deploy --dry-run`. Smoke-тест запускает локальный Cloudflare runtime и проверяет HTTP-ответ главной, внешний `app.js` и пользовательскую 404-страницу. Совместимость собранного HTML с CSP и содержимое `_headers` отдельно проверяет `scripts/validate-site.mjs`; dev-сервер может внедрять Vite `<style>` для HMR. Команды не публикуют Worker и не меняют production-трафик.
 
 ## Сборка и предпросмотр
 
