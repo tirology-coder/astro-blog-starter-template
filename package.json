@@ -1,39 +1,33 @@
 {
   "name": "autopodbor-hu",
   "description": "Независимая проверка подержанных автомобилей перед покупкой в Венгрии.",
-  "cloudflare": {
-    "label": "Astro Framework Starter",
-    "products": [
-      "Workers"
-    ],
-    "categories": [],
-    "preview_icon_url": "https://imagedelivery.net/wSMYJvS3Xw-n339CbDyDIA/394ca3c9-d351-4036-035a-9f6dfa26dd00/public",
-    "preview_image_url": "https://imagedelivery.net/wSMYJvS3Xw-n339CbDyDIA/f40a6577-eed5-4f3e-cef4-b5ef0a1be100/preview",
-    "publish": true
-  },
   "dependencies": {
-    "@astrojs/cloudflare": "12.6.12",
-    "@astrojs/mdx": "4.3.13",
-    "@astrojs/rss": "4.0.14",
-    "@astrojs/sitemap": "3.6.1",
-    "astro": "5.16.9",
-    "typescript": "5.9.3"
+    "@astrojs/cloudflare": "^15.0.1",
+    "@astrojs/mdx": "8.2.1",
+    "@astrojs/sitemap": "3.7.8",
+    "astro": "7.5.3",
+    "typescript": "7.1.2"
   },
   "devDependencies": {
-    "wrangler": "4.136.1"
+    "@cloudflare/vite-plugin": "^2.0.0",
+    "cf": "^1.4.0"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22.19.0"
   },
   "private": true,
   "scripts": {
     "astro": "astro",
     "build": "astro build",
-    "cf-typegen": "wrangler types",
-    "check": "astro build && node scripts/validate-site.mjs && tsc && wrangler deploy --dry-run",
-    "deploy": "wrangler deploy",
+    "check": "astro build && node scripts/validate-site.mjs && tsc && cf deploy --dry-run",
+    "deploy": "cf deploy",
     "dev": "astro dev",
-    "preview": "astro build && wrangler dev"
+    "preview": "astro build && astro preview",
+    "generate-types": "cf workers types"
   },
-  "type": "module"
+  "type": "module",
+  "overrides": {
+    "css-what": "8.1.0",
+    "domutils": "4.1.2"
+  }
 }

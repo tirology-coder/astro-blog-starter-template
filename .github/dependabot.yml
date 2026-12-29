@@ -7,13 +7,25 @@ updates:
       day: monday
       time: "07:00"
     open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: "astro"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@astrojs/*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "cf"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@cloudflare/vite-plugin"
+        update-types: ["version-update:semver-major"]
     groups:
       astro-and-runtime:
         patterns:
           - "astro"
           - "@astrojs/*"
           - "typescript"
-          - "wrangler"
+          - "cf"
+          - "@cloudflare/vite-plugin"
       other-npm:
         patterns:
           - "*"

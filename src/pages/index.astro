@@ -1,6 +1,7 @@
 ---
 const title = "АВТОПОДБОР HU — независимая проверка автомобиля в Венгрии";
 const description = "Проверка выбранного подержанного автомобиля перед покупкой в Венгрии. Кузов, коррозия, диагностика, техника, тест-драйв при доступности и письменный отчёт.";
+const canonicalUrl = Astro.site?.toString() ?? new URL("/", Astro.url).toString();
 
 const serviceSchema = {
   "@context": "https://schema.org",
@@ -12,7 +13,7 @@ const serviceSchema = {
     "@type": "Country",
     "name": "Hungary"
   },
-  "url": "https://astro-blog-starter-template.tirology.workers.dev/"
+  "url": canonicalUrl
 };
 
 const checks = [
@@ -47,13 +48,13 @@ const faqs = [
     <meta name="theme-color" content="#111315" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="color-scheme" content="dark" />
-    <link rel="canonical" href="https://astro-blog-starter-template.tirology.workers.dev/" />
+    <link rel="canonical" href={canonicalUrl} />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ru_RU" />
-    <meta property="og:url" content="https://astro-blog-starter-template.tirology.workers.dev/" />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content="АВТОПОДБОР HU" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -85,7 +86,7 @@ const faqs = [
           <a href="#faq">Вопросы</a>
         </div>
       </details>
-      <a class="header-link" href="#request">Запросить проверку <span aria-hidden="true">↗</span></a>
+      <a class="header-link" href="#request" aria-label="Запросить проверку"><span class="header-link-label"><span class="desktop-label">Запросить проверку</span><span class="mobile-label-text">Запрос</span></span><span class="header-link-arrow" aria-hidden="true">↗</span></a>
     </header>
 
     <main id="main-content" tabindex="-1">
@@ -235,59 +236,7 @@ const faqs = [
       <span class="mono">© 2026</span>
     </footer>
 
-    <script>
-      const copyButton = document.querySelector("[data-copy-request]");
-      const copyStatus = document.querySelector("[data-copy-status]");
-      const mobileMenu = document.querySelector(".mobile-menu");
-
-      mobileMenu?.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => {
-          mobileMenu.open = false;
-        });
-      });
-
-      document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && mobileMenu?.open) {
-          mobileMenu.open = false;
-          mobileMenu.querySelector("summary")?.focus();
-        }
-      });
-      copyButton?.addEventListener("click", async () => {
-        const template = [
-          "Здравствуйте. Хочу уточнить возможность проверки автомобиля.",
-          "Объявление: ",
-          "Марка / модель / год: ",
-          "Город / адрес: ",
-          "VIN: ",
-          "Контакт продавца / условия доступа: "
-        ].join("\n");
-        try {
-          await navigator.clipboard.writeText(template);
-          if (copyStatus) copyStatus.textContent = "Шаблон скопирован. Сохраните его до публикации рабочего канала связи.";
-        } catch {
-          const fallback = document.createElement("textarea");
-          fallback.value = template;
-          fallback.setAttribute("readonly", "");
-          fallback.style.position = "fixed";
-          fallback.style.opacity = "0";
-          document.body.append(fallback);
-          fallback.select();
-          let copied = false;
-          try {
-            copied = document.execCommand("copy");
-          } catch {
-            copied = false;
-          } finally {
-            fallback.remove();
-          }
-          if (copyStatus) {
-            copyStatus.textContent = copied
-              ? "Шаблон скопирован. Сохраните его до публикации рабочего канала связи."
-              : "Копирование недоступно в этом браузере. Перепишите данные вручную.";
-          }
-        }
-      });
-    </script>
+    <script src="/app.js" defer></script>
   </body>
 </html>
 
@@ -305,7 +254,7 @@ const faqs = [
     --surface-2: #1c2024;
     --text: #e8e9e7;
     --muted: #a4aaad;
-    --faint: #7d858a;
+    --faint: #92999d;
     --line: #30363b;
     --accent: #e45b4f;
   }
@@ -326,7 +275,8 @@ const faqs = [
   nav a, .header-link { font-size: 11px; color: var(--muted); }
   nav a:hover, .header-link:hover { color: var(--text); }
   .header-link { display: inline-flex; min-height: 44px; align-items: center; padding: 9px 11px; border: var(--border-hairline); color: var(--text); white-space: nowrap; }
-  .header-link span { color: var(--accent); margin-left: 9px; }
+  .header-link-arrow { color: var(--accent); margin-left: 9px; }
+  .header-link-label .mobile-label-text { display: none; }
   .hero { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(360px, .92fr); gap: clamp(32px, 5vw, 76px); align-items: center; padding: 66px 5vw 58px; border-bottom: var(--border-hairline); }
   .eyebrow, .section-label, .field-label, .panel-head, .panel-foot, .report-detail-head, .request-card-head, .finding-label { color: var(--muted); font: 10px var(--font-mono); letter-spacing: .08em; }
   .eyebrow { display: flex; align-items: center; gap: 9px; }
@@ -340,7 +290,7 @@ const faqs = [
   .facts span { color: var(--muted); font-size: 10px; line-height: 1.45; }
   .primary-link { display: inline-flex; align-items: center; gap: 24px; padding: 13px 15px; background: var(--accent); color: #111315; font-size: 12px; font-weight: 750; }
   .primary-link span { font-size: 17px; }
-  .hero-note { max-width: 500px; margin: 14px 0 0; color: var(--faint); font-size: 10px; line-height: 1.5; }
+  .hero-note { max-width: 500px; margin: 14px 0 0; color: var(--faint); font-size: 11px; line-height: 1.5; }
   .report-preview { border: 1px solid #444b50; background: var(--surface); }
   .panel-head, .panel-foot, .report-detail-head, .request-card-head { display: flex; justify-content: space-between; gap: 12px; padding: 13px 15px; border-bottom: var(--border-hairline); }
   .panel-state { color: var(--accent); }
@@ -353,7 +303,7 @@ const faqs = [
   .control-mark { color: var(--faint); font: 11px var(--font-mono); text-align: center; }
   .row-index, .mono { color: var(--accent); font: 10px var(--font-mono); font-variant-numeric: tabular-nums; }
   .row-name { font-size: 11px; font-weight: 650; }
-  .panel-foot { border-top: var(--border-hairline); border-bottom: 0; font-size: 8px; }
+  .panel-foot { border-top: var(--border-hairline); border-bottom: 0; font-size: 10px; }
   .section { padding: 68px 5vw; border-bottom: var(--border-hairline); }
   .section-head { display: grid; grid-template-columns: minmax(150px, .34fr) minmax(0, 1fr); gap: 32px; margin-bottom: 32px; }
   .section-label { padding-top: 9px; }
@@ -361,18 +311,18 @@ const faqs = [
   .section-intro { max-width: 68ch; margin: 12px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
   .check-table { border-top: var(--border-hairline); }
   .check-header, .check-row { display: grid; grid-template-columns: minmax(150px, .8fr) minmax(180px, 1fr) minmax(220px, 1.2fr); gap: 18px; }
-  .check-header { padding: 11px 12px; color: var(--faint); font: 9px var(--font-mono); letter-spacing: .06em; }
+  .check-header { padding: 11px 12px; color: var(--faint); font: 10px var(--font-mono); letter-spacing: .06em; }
   .check-row { padding: 17px 12px; border-top: var(--border-hairline); }
   .check-name { display: flex; gap: 10px; align-items: start; }
   .check-name h3 { margin: 0; font-size: 12px; line-height: 1.45; }
-  .check-row p { margin: 0; color: #c1c6c8; font-size: 11px; line-height: 1.55; }
+  .check-row p { margin: 0; color: #c1c6c8; font-size: 12px; line-height: 1.55; }
   .mobile-label { display: none; }
   .report-section { background: #141719; }
   .report-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(250px, .65fr); gap: 22px; align-items: start; }
   .report-detail, .finding-card { border: var(--border-hairline); background: var(--bg); }
   .detail-line { display: grid; grid-template-columns: 28px minmax(130px, .55fr) minmax(0, 1.45fr); gap: 13px; align-items: start; padding: 16px; border-bottom: var(--border-hairline); }
-  .detail-line strong { font-size: 11px; }
-  .detail-line>span:last-child { color: var(--muted); font-size: 11px; line-height: 1.55; }
+  .detail-line strong { font-size: 12px; }
+  .detail-line>span:last-child { color: var(--muted); font-size: 12px; line-height: 1.55; }
   .report-disclaimer { margin: 0; padding: 13px 16px; color: var(--faint); font-size: 10px; line-height: 1.5; }
   .finding-label { padding: 14px 16px; border-bottom: var(--border-hairline); }
   .finding-card dl { margin: 0; padding: 4px 16px 10px; }
@@ -390,7 +340,7 @@ const faqs = [
   .limits-grid article { min-height: 170px; padding: 18px; border-right: var(--border-hairline); border-bottom: var(--border-hairline); }
   .limit-mark { display: inline-grid; width: 20px; height: 20px; place-items: center; margin-bottom: 20px; border: 1px solid var(--accent); color: var(--accent); font: 12px ui-monospace, monospace; }
   .limits-grid h3 { margin: 0; font-size: 12px; line-height: 1.4; }
-  .limits-grid p { margin: 9px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+  .limits-grid p { margin: 9px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
   .faq-list { max-width: 980px; margin-left: auto; border-top: var(--border-hairline); }
   .faq-item { border-bottom: var(--border-hairline); }
   .faq-item summary { display: grid; grid-template-columns: 35px 1fr 20px; gap: 12px; align-items: center; padding: 17px 8px; cursor: pointer; list-style: none; }
@@ -408,8 +358,8 @@ const faqs = [
   .copy-button { display: flex; min-height: 44px; align-items: center; justify-content: space-between; width: calc(100% - 32px); margin: 0 16px; padding: 12px 13px; border: 1px solid var(--accent); background: transparent; color: var(--text); cursor: pointer; font-size: 11px; font-weight: 650; text-align: left; }
   .copy-button span { color: var(--accent); }
   .copy-button:hover { background: #211b1a; }
-  .copy-status { margin: 0; padding: 12px 16px 15px; color: var(--faint); font-size: 10px; line-height: 1.5; }
-  .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 70px; padding: 16px 5vw; color: var(--muted); font-size: 9px; }
+  .copy-status { margin: 0; padding: 12px 16px 15px; color: var(--faint); font-size: 11px; line-height: 1.5; }
+  .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 70px; padding: 16px 5vw; color: var(--muted); font-size: 10px; }
   .site-footer .brand { color: var(--text); font-size: 11px; }
   .site-footer>a:nth-of-type(2) { color: var(--text); }
   @media (max-width: 1000px) {
@@ -425,9 +375,10 @@ const faqs = [
     .site-header { min-height: 60px; padding: 0 16px; gap: 10px; }
     .brand { font-size: 10px; gap: 7px; }
     .brand-mark { width: 24px; height: 24px; }
-    .header-link { font-size: 0; }
-    .header-link span { margin-left: 0; font-size: 16px; }
-    .header-link::before { content: "ЗАПРОС"; font: 9px var(--font-mono); }
+    .header-link { padding: 8px 9px; font-size: 10px; }
+    .header-link-label .desktop-label { display: none; }
+    .header-link-label .mobile-label-text { display: inline; }
+    .header-link-arrow { margin-left: 6px; }
     nav { display: none; }
     .mobile-menu { position: relative; display: block; margin-left: auto; }
     .mobile-menu summary { display: flex; min-height: 44px; align-items: center; gap: 8px; padding: 8px; border: var(--border-hairline); color: var(--muted); cursor: pointer; list-style: none; font: 9px var(--font-mono); }
@@ -437,7 +388,6 @@ const faqs = [
     .mobile-menu-panel { position: absolute; z-index: 15; top: calc(100% + 8px); right: 0; display: grid; min-width: 190px; padding: 6px; border: var(--border-hairline); background: var(--surface); box-shadow: 0 12px 30px #0008; }
     .mobile-menu-panel a { min-height: 44px; display: flex; align-items: center; padding: 10px 12px; color: var(--text); font-size: 12px; }
     .mobile-menu-panel a:hover { background: var(--surface-2); }
-    .header-link { padding: 8px; font-size: 9px; }
     .hero { grid-template-columns: 1fr; gap: 28px; padding: 39px 18px 35px; }
     h1 { max-width: 520px; margin: 19px 0 14px; font-size: clamp(40px, 11vw, 58px); }
     .lead { font-size: 14px; }
@@ -446,7 +396,7 @@ const faqs = [
     .facts span { font-size: 9px; }
     .report-preview { width: 100%; }
     .row-name { font-size: 10px; }
-    .panel-foot { font-size: 7px; }
+    .panel-foot { font-size: 10px; }
     .section, .request-section { padding: 45px 18px; }
     .section-head { grid-template-columns: 1fr; gap: 13px; margin-bottom: 23px; }
     .section-label { padding-top: 0; }
@@ -454,16 +404,16 @@ const faqs = [
     .check-header { display: none; }
     .check-row { grid-template-columns: 1fr; gap: 9px; padding: 16px 10px; }
     .check-name { align-items: center; }
-    .check-row p { padding-left: 30px; font-size: 11px; }
+    .check-row p { padding-left: 30px; font-size: 12px; }
     .mobile-label { display: block; margin-bottom: 2px; color: var(--faint); font: 9px var(--font-mono); text-transform: uppercase; }
     .detail-line { grid-template-columns: 23px minmax(85px, .65fr) minmax(0, 1.35fr); gap: 8px; padding: 12px 10px; }
-    .detail-line strong, .detail-line>span:last-child { font-size: 10px; }
+    .detail-line strong, .detail-line>span:last-child { font-size: 11px; }
     .report-layout { grid-template-columns: 1fr; }
     .limits-grid { grid-template-columns: 1fr 1fr; }
     .limits-grid article { min-height: 0; padding: 13px; }
     .limit-mark { margin-bottom: 14px; }
     .limits-grid h3 { font-size: 12px; }
-    .limits-grid p { font-size: 10px; }
+    .limits-grid p { font-size: 11px; }
     .process-list li { grid-template-columns: 30px 1fr; gap: 10px; padding: 15px 3px; }
     .faq-item summary { grid-template-columns: 24px 1fr 16px; gap: 8px; padding: 15px 2px; }
     .faq-item summary strong { font-size: 12px; }

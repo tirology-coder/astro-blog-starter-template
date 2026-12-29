@@ -6,10 +6,11 @@
 
 ## Технологии
 
-- Astro 5.16.9
-- Cloudflare Workers через `@astrojs/cloudflare`
-- TypeScript 5.9
-- Node.js 22+
+- Astro 7.5.3
+- Cloudflare Workers через `@astrojs/cloudflare` 15.0.1
+- Cloudflare CLI `cf` и `@cloudflare/vite-plugin`
+- TypeScript 7.1.2
+- Node.js 22.19+
 - Адаптивная вёрстка без внешних изображений и веб-шрифтов
 - Русский язык
 
@@ -26,9 +27,11 @@ npm run dev
 
 ```bash
 npm run check
+node scripts/smoke-worker.mjs
+npm audit
 ```
 
-Команда выполняет Astro build, проверку целостности сгенерированного HTML, TypeScript и `wrangler deploy --dry-run`. Проверка HTML контролирует метаданные, landmarks, уникальность ID, внутренние якоря, alt у изображений и JSON-LD. Команда не публикует Worker.
+`npm run check` выполняет Astro build, проверку целостности HTML, TypeScript и `cf deploy --dry-run`. Smoke-тест запускает локальный Cloudflare runtime и проверяет HTTP-ответ главной, внешний `app.js` и пользовательскую 404-страницу. Совместимость собранного HTML с CSP и содержимое `_headers` отдельно проверяет `scripts/validate-site.mjs`; dev-сервер может внедрять Vite `<style>` для HMR. Команды не публикуют Worker и не меняют production-трафик.
 
 ## Сборка и предпросмотр
 
@@ -37,21 +40,25 @@ npm run build
 npm run preview
 ```
 
-Результат сборки находится в `dist/`.
+Cloudflare Worker build output создаётся в `.cloudflare/output/v1/`; `dist/` используется как промежуточный каталог Astro.
 
 ## Публикация
 
-Проект использует существующий Cloudflare Worker `astro-blog-starter-template`. Конфигурация Worker находится в `wrangler.json`. Автоматический GitHub Actions workflow проверяет сборку при push в `main` и при pull request; сам workflow не выполняет production deploy.
+Проект использует Cloudflare Worker `astro-blog-starter-template`. Конфигурация Worker находится в `cloudflare.config.ts`; production-публикация выполняется через `cf deploy` только отдельной командой. GitHub Actions запускает проверки и dry-run, но не выполняет production deploy.
 
 Публичный адрес и canonical URL остаются на workers.dev до подключения собственного домена.
 
 ## Структура
 
 - `src/pages/index.astro` — главная страница и её стили.
+- `src/pages/404.astro` — собственная 404-страница.
 - `public/favicon.svg` — фирменный знак HU.
-- `scripts/validate-site.mjs` — проверки сгенерированной страницы без дополнительных зависимостей.
+- `public/_headers` — security headers для Cloudflare Assets.
+- `public/app.js` — same-origin клиентская логика.
+- `scripts/validate-site.mjs` — проверки сгенерированного сайта.
+- `scripts/smoke-worker.mjs` — локальная HTTP-проверка Worker.
 - `astro.config.mjs` — конфигурация Astro и Cloudflare adapter.
-- `wrangler.json` — конфигурация существующего Worker.
+- `cloudflare.config.ts` — конфигурация Cloudflare Worker.
 - `AGENTS.md` — обязательные правила разработки и проверки.
 - `STYLE_PROMPT.md` — визуальная система и редакционный бриф.
 

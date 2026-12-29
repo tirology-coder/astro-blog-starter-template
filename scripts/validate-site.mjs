@@ -1,9 +1,10 @@
 import { readFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
 
-const output = resolve("dist/index.html");
-const robotsPath = resolve("dist/robots.txt");
-const sitemapPath = resolve("dist/sitemap-index.xml");
+const assetsDir = resolve(".cloudflare/output/v1/workers/default/assets");
+const output = resolve(assetsDir, "index.html");
+const robotsPath = resolve(assetsDir, "robots.txt");
+const sitemapPath = resolve(assetsDir, "sitemap-index.xml");
 
 function fail(message) {
   console.error(`[site-check] FAIL: ${message}`);
@@ -11,7 +12,7 @@ function fail(message) {
 }
 
 if (!existsSync(output)) {
-  fail("dist/index.html is missing; run astro build first");
+  fail(".cloudflare/output/v1/workers/default/assets/index.html is missing; run astro build first");
   process.exit();
 }
 
@@ -84,8 +85,51 @@ if (!existsSync(sitemapPath)) {
   fail("generated sitemap-index.xml is missing");
 }
 
+const notFoundPath = resolve(assetsDir, "404.html");
+const headersPath = resolve(assetsDir, "_headers");
+const appScriptPath = resolve(assetsDir, "app.js");
+
+if (!existsSync(notFoundPath)) {
+  fail("Cloudflare assets/404.html is missing");
+} else {
+  const notFound = readFileSync(notFoundPath, "utf8");
+  if (!/<html\b[^>]*\blang=["']ru["']/i.test(notFound)) fail("404 page must declare lang=ru");
+  if (!/<h1(?:\s|>)/i.test(notFound)) fail("404 page must contain a main heading");
+  if (!/name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(notFound)) fail("404 page must be noindex");
+  if (!/href=["']\//.test(notFound)) fail("404 page must link back to the home page");
+  if (/<style\b/i.test(notFound)) fail("404 page contains inline CSS blocked by the strict Content-Security-Policy");
+}
+
+if (/<style\b/i.test(html)) {
+  fail("main page contains inline CSS blocked by the strict Content-Security-Policy");
+}
+
+if (!existsSync(headersPath)) {
+  fail("Cloudflare assets/_headers is missing");
+} else {
+  const headers = readFileSync(headersPath, "utf8");
+  for (const header of ["X-Content-Type-Options", "Referrer-Policy", "X-Frame-Options", "Permissions-Policy", "Content-Security-Policy"]) {
+    if (!headers.includes(header + ":")) fail("security header is missing: " + header);
+  }
+  const csp = headers.match(/Content-Security-Policy:\s*([^\n]+)/i)?.[1] ?? "";
+  if (!csp.includes("default-src 'self'") || !csp.includes("object-src 'none'") || !csp.includes("frame-ancestors 'none'")) {
+    fail("CSP is missing required restrictive directives");
+  }
+  if (/unsafe-inline|unsafe-eval/.test(csp)) fail("CSP must not allow unsafe-inline or unsafe-eval");
+}
+
+if (!existsSync(appScriptPath)) {
+  fail("Cloudflare assets/app.js is missing");
+} else if (!/src=["']\/app\.js["']/i.test(html)) {
+  fail("the main page must load the external same-origin app.js");
+}
+
+if (/<script\b(?![^>]*\bsrc=)(?![^>]*type=["']application\/ld\+json["'])[^>]*>/i.test(html)) {
+  fail("the main page contains an executable inline script incompatible with strict CSP");
+}
+
 if (process.exitCode) {
   console.error("[site-check] Site integrity checks failed.");
 } else {
-  console.log("[site-check] Passed: metadata, canonical consistency, landmarks, IDs, anchors, image alt text, JSON-LD, robots.txt and sitemap output.");
+  console.log("[site-check] Passed: metadata, canonical consistency, landmarks, IDs, anchors, image alt text, JSON-LD, robots.txt, sitemap, 404, external stylesheets, security headers and external application script.");
 }
