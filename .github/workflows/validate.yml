@@ -2,7 +2,7 @@ name: Validate Astro and Cloudflare Worker
 
 on:
   push:
-    branches: [main]
+    branches: [main, security/astro7-cloudflare15]
   pull_request:
     branches: [main]
 
@@ -36,7 +36,7 @@ jobs:
         run: npm audit fix --no-fund
 
       - name: Migrate Wrangler configuration to Cloudflare CLI
-        if: ${{ github.event_name == 'pull_request' && github.head_ref == 'security/astro7-cloudflare15' && !hashFiles('cloudflare.config.ts') }}
+        if: ${{ github.ref_name == 'security/astro7-cloudflare15' && !hashFiles('cloudflare.config.ts') }}
         run: |
           npx --yes cf migrate --wrangler-config wrangler.json
           test -s cloudflare.config.ts
