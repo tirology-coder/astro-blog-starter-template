@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 
 const port = 8787;
 const origin = `http://127.0.0.1:${port}`;
-const child = spawn("npx", ["cf", "dev", "--port", String(port)], {
+const child = spawn("npx", ["cf", "dev", "--host", "127.0.0.1", "--port", String(port)], {
   stdio: ["ignore", "pipe", "pipe"],
   detached: process.platform !== "win32",
 });
