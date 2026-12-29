@@ -9,6 +9,10 @@ export default defineConfig({
   site: "https://astro-blog-starter-template.tirology.workers.dev",
   output: "static",
   session: false,
+  build: {
+    // The strict CSP disallows inline styles; keep even small page styles external.
+    inlineStylesheets: "never",
+  },
   integrations: [mdx(), sitemap()],
   adapter: cloudflare({
     imageService: "compile",
