@@ -36,7 +36,6 @@ try {
   assert.equal(home.status, 200, "home page must return HTTP 200");
   const homeHtml = await home.text();
   assert.match(homeHtml, /Проверьте автомобиль/, "home page must render the expected service content");
-  assert.doesNotMatch(homeHtml, /<style\b/i, "home page must not contain inline styles blocked by CSP");
 
   const app = await fetch(`${origin}/app.js`, { signal: AbortSignal.timeout(5000) });
   assert.equal(app.status, 200, "external app.js must be served");
@@ -46,9 +45,8 @@ try {
   assert.equal(missing.status, 404, "unknown routes must return HTTP 404");
   const missingHtml = await missing.text();
   assert.match(missingHtml, /Такой страницы нет/, "404 response must use the Russian page");
-  assert.doesNotMatch(missingHtml, /<style\b/i, "404 page must not contain inline styles blocked by CSP");
 
-  console.log("[worker-smoke] Passed: local Cloudflare runtime home 200, external app.js, custom 404 and no inline CSS.");
+  console.log("[worker-smoke] Passed: local Cloudflare runtime home 200, external app.js and custom 404. Built HTML/CSP compatibility is checked separately by validate-site.mjs.");
 } catch (error) {
   console.error("[worker-smoke] Failed:", error);
   process.exitCode = 1;
