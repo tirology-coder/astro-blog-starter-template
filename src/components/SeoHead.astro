@@ -1,0 +1,91 @@
+---
+import { siteConfig } from "../config/site";
+
+interface Props {
+  pageTitle: string;
+  description: string;
+  canonicalPath: string;
+  schemaType?: string;
+  breadcrumbs?: { label: string; path: string }[];
+}
+const { site } = siteConfig;
+const { pageTitle, description, canonicalPath, schemaType = "WebPage", breadcrumbs = [] } = Astro.props as Props;
+const origin = new URL("/", site.url).toString().replace(/\/$/, "");
+const canonicalUrl = new URL(canonicalPath, `${origin}/`).toString();
+const imageUrl = new URL(site.social.image, `${origin}/`).toString();
+const ogLocale = site.language === "ru" ? "ru_RU" : /^[a-z]{2}-[A-Z]{2}$/.test(site.language) ? site.language.replace("-", "_") : undefined;
+const breadcrumbId = `${canonicalUrl}#breadcrumb`;
+const graph: Record<string, unknown>[] = [
+  {
+    ...site.schema,
+    "@id": `${origin}/#organization`,
+    "@type": site.schema["@type"] || "Organization",
+    name: site.name,
+    description: site.description,
+    url: `${origin}/`,
+  },
+  {
+    "@type": "WebSite",
+    "@id": `${origin}/#website`,
+    url: `${origin}/`,
+    name: site.name,
+    inLanguage: site.language,
+    publisher: { "@id": `${origin}/#organization` },
+  },
+  {
+    "@type": schemaType,
+    "@id": `${canonicalUrl}#webpage`,
+    url: canonicalUrl,
+    name: pageTitle,
+    description,
+    inLanguage: site.language,
+    isPartOf: { "@id": `${origin}/#website` },
+    ...(breadcrumbs.length ? { breadcrumb: { "@id": breadcrumbId } } : {}),
+  },
+];
+if (breadcrumbs.length) {
+  graph.push({
+    "@type": "BreadcrumbList",
+    "@id": breadcrumbId,
+    itemListElement: breadcrumbs.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.label,
+      item: new URL(item.path, `${origin}/`).toString(),
+    })),
+  });
+}
+const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
+const imageType = /\.png(?:\?|$)/i.test(site.social.image) ? "image/png" : /\.(?:jpe?g)(?:\?|$)/i.test(site.social.image) ? "image/jpeg" : "image/svg+xml";
+---
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content={site.themeColor} />
+<meta name="color-scheme" content={site.theme === "dark" ? "dark" : "light"} />
+<meta name="site-environment" content={site.status} />
+<meta name="robots" content={site.status === "production" ? "index, follow, max-image-preview:large" : "noindex, nofollow"} />
+<link rel="canonical" href={canonicalUrl} />
+<link rel="sitemap" href="/sitemap-index.xml" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="stylesheet" href="/site.css" />
+<meta name="description" content={description} />
+<meta property="og:type" content="website" />
+{ogLocale && <meta property="og:locale" content={ogLocale} />}
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:title" content={pageTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:secure_url" content={imageUrl} />
+<meta property="og:image:type" content={imageType} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={site.social.imageAlt} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={pageTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+<meta name="twitter:image:alt" content={site.social.imageAlt} />
+<title>{pageTitle}</title>
+<script type="application/ld+json" set:html={jsonLd}></script>
