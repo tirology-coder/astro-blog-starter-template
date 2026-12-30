@@ -3,9 +3,8 @@ import { siteConfig } from "../config/site";
 
 export const prerender = true;
 
-const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (char) => ({
-  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-})[char] ?? char);
+const htmlEntities: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (char) => htmlEntities[char] ?? char);
 
 export const GET: APIRoute = () => {
   const { site, brand } = siteConfig;
