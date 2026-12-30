@@ -56,6 +56,8 @@ Do not collapse these into one generic "SEO/health check". Mark each layer as PA
 ### A. Repository and architecture
 
 - Confirm the actual entry points, data flow, configuration ownership and component boundaries.
+- Confirm the compact route model: home, services, about, contact, blog index and one route per published Markdown article.
+- Confirm Markdown frontmatter is schema-validated and drafts/future-dated posts are excluded from public routes and RSS.
 - Find duplicated configuration, dead code, unused dependencies, hidden coupling and unnecessary abstractions.
 - Check that sample/demo content is clearly identified and cannot be mistaken for verified client facts.
 - Confirm documentation matches implementation.
@@ -78,16 +80,16 @@ Also inspect the package scripts and CI workflow first; adapt only when the curr
 
 Inspect the built output and, where available, run the site or Cloudflare Worker locally. Verify actual HTTP responses, not just source code:
 
-- homepage and configured routes;
+- homepage, services, about, contact, blog index and every published article route;
 - 404 behavior and indexing directives;
-- title, description, canonical and social metadata;
+- title, description, canonical and per-page social metadata, including article-specific image overrides;
 - JSON-LD validity and factual consistency;
-- `robots.txt`, sitemap and manifest;
+- `robots.txt`, sitemap, RSS feed and manifest;
 - icons, offline page and service-worker registration/update behavior;
 - CSP and security headers;
 - status codes, redirects, content types and asset paths.
 
-Check that the sitemap contains only intended canonical indexable URLs and excludes utility/offline routes. Check that robots rules do not accidentally block intended content. Never report a runtime behavior as verified from static source inspection alone.
+Check that the sitemap contains only intended canonical indexable URLs and excludes RSS, utility and offline routes. Verify that RSS contains only published, non-future articles and each item points to its canonical article URL. Check that robots rules do not accidentally block intended content. Never report a runtime behavior as verified from static source inspection alone.
 
 ### D. Visual, responsive and accessibility QA
 
@@ -104,8 +106,8 @@ Verify implementation and rendered output for:
 - canonical URL and absolute URL consistency;
 - indexability directives and robots behavior;
 - valid sitemap URLs and intended inclusion/exclusion;
-- Open Graph/Twitter metadata where applicable;
-- JSON-LD syntax, entity identity, supported properties and consistency with visible content;
+- Open Graph/Twitter metadata, social image dimensions/type/absolute URL, RSS discovery and native share/copy behavior;
+- JSON-LD syntax, entity identity, page-appropriate types, BlogPosting author/date/image properties and consistency with visible content;
 - image alt text and crawlable links;
 - performance-related implementation risks, including unnecessary JavaScript, render-blocking resources, oversized assets and caching behavior.
 
