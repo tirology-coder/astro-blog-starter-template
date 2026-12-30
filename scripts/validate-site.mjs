@@ -60,6 +60,7 @@ for (const path of htmlFiles) {
   const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
 
   if (siteStatus === "demo" && !/name=["']robots["'][^>]*noindex, nofollow/i.test(html)) fail(name + ": demo pages must be noindex, nofollow");
+  if (siteStatus === "production" && !/name=["\x27]robots["\x27][^>]*index, follow/i.test(html)) fail(name + ": production pages must be indexable");
   if (duplicates.length) fail(name + ": duplicate IDs: " + [...new Set(duplicates)].join(", "));
   if (!/<html\b[^>]*\blang=["'][^"']+["']/i.test(html)) fail(name + ": HTML language is missing");
   if (count(/<title(?:\s|>)/gi) !== 1) fail(name + ": expected exactly one title");
