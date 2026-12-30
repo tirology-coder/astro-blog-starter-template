@@ -14,7 +14,7 @@ Reusable, config-driven static site for business and personal websites with a co
 - Every indexable page needs a unique title, useful description, one H1, canonical URL, crawlable internal links and page-appropriate metadata.
 - Output Open Graph and Twitter metadata, per-article image overrides, Schema.org entities, breadcrumbs, sitemap, robots.txt and RSS.
 - Keep social sharing native: Web Share API where available, clipboard fallback otherwise. No social SDKs, tracking pixels or share counters.
-- Use absolute HTTPS canonical and social-image URLs. Prefer 1200×630 PNG/JPEG images for broad crawler compatibility; the generated SVG is a starter fallback, not a guarantee of support on every platform.
+- Use absolute HTTPS canonical and social-image URLs. Production must use a real 1200×630 PNG/JPEG/WebP social image; the generated SVG is demo-only and the production validator rejects it.
 - Use BlogPosting structured data only for real published articles, with visible publication dates and a real author or configured organization.
 - Never add meta keywords, keyword stuffing, fabricated FAQ, fake authorship, reviews, links, metrics or schema properties.
 
