@@ -19,7 +19,7 @@ const contactLinks = [
   contact.phone ? { label: "Телефон", value: contact.phone, href: `tel:${contact.phone.replace(/[^+\d]/g, "")}` } : null,
   contact.telegram ? { label: "Telegram", value: contact.telegram.replace(/^https?:\/\//, ""), href: contact.telegram.startsWith("http") ? contact.telegram : `https://t.me/${contact.telegram.replace(/^@/, "")}` } : null,
   contact.website ? { label: "Сайт", value: contact.website.replace(/^https?:\/\//, ""), href: contact.website.startsWith("http") ? contact.website : `https://${contact.website}` } : null,
-].filter(Boolean);
+].filter((item) => item !== null);
 ---
 <!doctype html>
 <html lang={site.language}>
@@ -88,7 +88,7 @@ const contactLinks = [
         </aside>
       </section>
 
-      {siteConfig.sections.map((section) => <SectionRenderer section={section} />)}
+      {siteConfig.sections.filter((section) => section.enabled).map((section) => <SectionRenderer section={section} />)}
 
       {contact.enabled && (
         <section class="contact-section" id={contact.id} aria-labelledby="contact-title">
