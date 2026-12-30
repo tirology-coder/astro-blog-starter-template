@@ -21,13 +21,13 @@ const published = pubDate.toISOString();
 const modified = (updatedDate ?? pubDate).toISOString();
 const authorSchema = author
   ? { "@type": "Person", name: author, ...(authorUrl ? { url: authorUrl } : {}) }
-  : { "@id": `${site.url.replace(/\/$/, "")}/#organization` };
+  : { "@id": `${site.url.replace(/\/$/, "")}/#entity` };
 const pageSchema = {
   headline: title,
   datePublished: published,
   dateModified: modified,
   author: authorSchema,
-  publisher: { "@id": `${site.url.replace(/\/$/, "")}/#organization` },
+  publisher: { "@id": `${site.url.replace(/\/$/, "")}/#entity` },
   mainEntityOfPage: new URL(canonicalPath, `${site.url.replace(/\/$/, "")}/`).toString(),
   ...(image ? { image: new URL(image, `${site.url.replace(/\/$/, "")}/`).toString() } : {}),
   ...(tags.length ? { keywords: tags.join(", ") } : {}),
