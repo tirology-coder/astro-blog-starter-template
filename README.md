@@ -1,25 +1,49 @@
 # Universal Astro PWA Starter
 
-A lightweight, config-driven website starter for business pages, services, products and portfolios.
+A lightweight, config-driven Astro site for businesses, professionals, products and portfolios. It includes a small set of SEO pages and a Markdown blog without a CMS or database.
 
-## Edit one file
-Start with `src/config/site.ts`. It is the only routine editing point for site facts, AI-prepared content and presentation settings: identity, language, canonical origin, brand, navigation, hero, sections, contacts and footer. AI creates the project-specific SEO strategy and content from the supplied facts; the template does not implement an SEO engine or a separate SEO configuration. The template simply renders the values AI supplies and provides basic technical plumbing (canonical, sitemap, robots.txt and metadata output). Replace all sample content before production. Favicon and PWA icons are generated from the configured brand mark and colors. The Cloudflare Worker name is derived from `site.shortName`.
+## Edit one config and write Markdown
+Use `src/config/site.ts` for the site identity, canonical origin, language, brand, navigation, homepage, the three fixed information pages, blog index, sections, contacts and footer. AI prepares project-specific SEO research, page copy and metadata from verified facts; the template renders those values and provides technical SEO and sharing support.
+
+The default structure is:
+- `/` — homepage;
+- `/services/` — services or products;
+- `/about/` — company, specialist or project information;
+- `/contact/` — contact details;
+- `/blog/` — article index;
+- `/blog/<slug>/` — one page per published article.
+
+Edit the small number of fixed pages in `src/config/site.ts`. Add articles as Markdown files in `src/content/blog/`. Required frontmatter: `title`, `description` (at least 40 characters) and `pubDate`. Optional fields: `updatedDate`, `author`, `authorUrl`, `image`, `imageAlt`, `tags` and `draft`. Drafts and future-dated posts are excluded from public pages and RSS.
+
+## Included publishing and discovery
+- Unique title, description, canonical URL and robots directives per page.
+- Open Graph and Twitter metadata, a site-wide generated social preview and per-article image override.
+- Schema.org graph for the organization, website, pages, breadcrumbs and BlogPosting articles.
+- XML sitemap, robots.txt and RSS 2.0 feed at `/rss.xml`.
+- Internal navigation, breadcrumbs and native share / copy-link behavior.
+- Dependency-free generated-site checks across every HTML page.
+- PWA manifest, service worker, offline fallback and Cloudflare Worker output.
+
+For broad social-platform compatibility, use a real 1200×630 PNG or JPEG as the configured social image; the generated SVG is a lightweight starter fallback. Article-specific images should also be absolute-path or site-relative image assets with meaningful alt text.
 
 ## SEO workflow
-1. Supply accurate business, product, service, audience and location facts in `src/config/site.ts`.
-2. Ask AI to research the target market and produce the page structure, copy, titles, descriptions and appropriate structured data.
-3. AI updates the existing config/content, including verified Schema.org properties in `site.schema`; do not add a separate SEO config or SEO subsystem.
+1. Supply accurate business, audience, geography, service/product and contact facts in `src/config/site.ts`.
+2. Research search intent and prepare only pages and articles that answer real audience needs.
+3. Put fixed-page content and metadata in the central config; write long-form articles as Markdown in `src/content/blog/`.
+4. Add only verified Schema.org properties to `site.schema`. Keep source references and fact-check dates in the editorial research brief, not in a public SEO subsystem.
+5. Connect Google Search Console and Bing Webmaster Tools after deployment to inspect indexation and actual search performance. The template does not invent rankings or traffic.
 
-The starter provides technical rendering only. It cannot guarantee rankings.
+The default site status is `demo`: all generated pages receive `noindex, nofollow`. Change it to `production` only after replacing sample content, setting the real HTTPS origin, checking contact details and social images, and completing the launch checks. This template cannot guarantee rankings.
 
 ## Stack
 - Astro static output + TypeScript
+- Native Markdown content collections
 - External CSS and minimal progressive JavaScript
 - PWA manifest, service worker and offline fallback
 - Cloudflare Worker static assets
 - GitHub validation workflow
 
-No CMS, database or server-side application is required.
+No CMS, database, account system, external font dependency, analytics or cookie banner is required by default.
 
 ## Local development
 Requires Node.js 22.19+.
@@ -33,6 +57,6 @@ npm audit
 ```
 
 ## Deploy
-Set the real canonical origin in `src/config/site.ts` before publishing. The same value configures Astro sitemap generation, canonical metadata and robots.txt. Connect the repository to the configured Cloudflare deployment process.
+Set the real canonical origin in `src/config/site.ts` before publishing. The same value configures canonical metadata, sitemap, robots.txt and RSS URLs. Set `site.status` to `production` only after the launch checklist is complete.
 
-See [AGENTS.md](./AGENTS.md) for implementation and validation rules.
+See [AGENTS.md](./AGENTS.md) and [AI_AUDIT.md](./AI_AUDIT.md) for implementation and verification rules.
