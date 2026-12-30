@@ -1,6 +1,6 @@
 /**
  * Единственная точка редактирования контента и внешнего вида сайта.
- * Для нового проекта измените этот файл; favicon и PWA icons генерируются автоматически из brand и site settings.
+ * Для нового проекта измените только этот файл. SEO-контент и значения metadata готовит ИИ из фактов проекта; шаблон только выводит их. Favicon и PWA icons генерируются автоматически.
  */
 export const siteConfig = {
   site: {
@@ -14,7 +14,6 @@ export const siteConfig = {
     theme: "dark",
     accent: "red",
     schemaType: "Organization",
-    keywords: ["услуги", "студия", "проекты"],
   },
   brand: {
     mark: "N",

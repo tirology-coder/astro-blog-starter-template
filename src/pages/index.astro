@@ -35,7 +35,6 @@ const contactLinks = [
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="stylesheet" href="/site.css" />
     <meta name="description" content={description} />
-    {site.keywords.length > 0 && <meta name="keywords" content={site.keywords.join(", ")} />}
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={site.language === "ru" ? "ru_RU" : site.language} />
     <meta property="og:url" content={canonicalUrl} />

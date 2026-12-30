@@ -39,6 +39,9 @@ The starter supports:
 
 Sections are data-driven and can be disabled or reordered in `src/config/site.ts`. Do not add a section merely to fill space. The first screen must explain what the site represents, who it serves and what the next step is.
 
+## SEO content ownership
+AI is responsible for project-specific SEO research and execution: search intent, page structure, headings, copy, titles, descriptions and suitable structured data. Use verified facts from the project brief. Store AI-produced content in the existing `src/config/site.ts` structure; do not introduce separate SEO files, SEO dashboards, keyword systems or manual scoring workflows. The template's role is limited to rendering the supplied content and its basic technical metadata.
+
 ## Content integrity
 - Replace all sample content before production.
 - Do not invent testimonials, customer logos, metrics, prices, guarantees, awards, project outcomes or contact details.

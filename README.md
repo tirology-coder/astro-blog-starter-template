@@ -3,7 +3,14 @@
 A lightweight, config-driven website starter for business pages, services, products and portfolios.
 
 ## Edit one file
-Start with `src/config/site.ts`. It controls the site identity, description, language, canonical URL, theme, brand, navigation, hero, content sections (intro, services, products, projects, process and FAQ), contacts and footer. Components, SEO metadata, JSON-LD, robots.txt and the PWA manifest are generated from this configuration. Replace all sample copy and brand settings before production. Favicon and PWA icons are generated from the configured brand mark and colors.
+Start with `src/config/site.ts`. It is the only routine editing point for site facts, AI-prepared content and presentation settings: identity, language, canonical origin, brand, navigation, hero, sections, contacts and footer. AI creates the project-specific SEO strategy and content from the supplied facts; the template does not implement an SEO engine or a separate SEO configuration. The template simply renders the values AI supplies and provides basic technical plumbing (canonical, sitemap, robots.txt and metadata output). Replace all sample content before production. Favicon and PWA icons are generated from the configured brand mark and colors.
+
+## SEO workflow
+1. Supply accurate business, product, service, audience and location facts in `src/config/site.ts`.
+2. Ask AI to research the target market and produce the page structure, copy, titles, descriptions and appropriate structured data.
+3. AI updates the existing config/content; do not add a separate SEO config or SEO subsystem.
+
+The starter provides technical rendering only. It cannot guarantee rankings.
 
 ## Stack
 - Astro static output + TypeScript
