@@ -1,4 +1,4 @@
-const CACHE_NAME = "site-shell-v2";
+const CACHE_NAME = "site-shell-v3";
 const APP_SHELL = [
   "/",
   "/offline.html",
@@ -33,14 +33,19 @@ self.addEventListener("fetch", (event) => {
 
   event.respondWith((async () => {
     const cached = await caches.match(request);
-    if (cached) return cached;
-    try {
-      const response = await fetch(request);
+    const refresh = fetch(request).then(async (response) => {
       if (response.ok && response.type === "basic") {
         const cache = await caches.open(CACHE_NAME);
         await cache.put(request, response.clone());
       }
       return response;
+    });
+    if (cached) {
+      event.waitUntil(refresh.catch(() => {}));
+      return cached;
+    }
+    try {
+      return await refresh;
     } catch {
       return new Response("", { status: 503, statusText: "Offline" });
     }
