@@ -15,6 +15,11 @@ export const siteConfig = {
     themeColor: "#111315",
     theme: "dark",
     accent: "red",
+    verification: {
+      google: "",
+      bing: "",
+      yandex: "",
+    },
     social: {
       image: "/og-image.svg",
       imageAlt: "Предварительный социальный preview Northline Studio. Замените изображение перед публикацией.",
