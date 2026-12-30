@@ -11,7 +11,8 @@ document.querySelectorAll("[data-share-button]").forEach((button) => {
   button.addEventListener("click", async () => {
     const status = button.parentElement?.querySelector("[data-share-status]") ??
       document.querySelector("[data-share-status]");
-    const shareData = { title: document.title, url: window.location.href };
+    const canonicalUrl = document.querySelector('link[rel="canonical"]')?.href || window.location.href;
+    const shareData = { title: document.title, url: canonicalUrl };
     try {
       if (navigator.share) {
         await navigator.share(shareData);
