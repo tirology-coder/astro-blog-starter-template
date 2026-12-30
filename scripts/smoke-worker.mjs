@@ -35,7 +35,7 @@ try {
   const home = await fetch(origin, { signal: AbortSignal.timeout(5000) });
   assert.equal(home.status, 200, "home page must return HTTP 200");
   const homeHtml = await home.text();
-  assert.match(homeHtml, /<h1\\b/, "home page must render a main heading");
+  assert.match(homeHtml, /<h1\b/, "home page must render a main heading");
 
   const app = await fetch(`${origin}/app.js`, { signal: AbortSignal.timeout(5000) });
   assert.equal(app.status, 200, "external app.js must be served");
@@ -63,7 +63,7 @@ try {
   const missing = await fetch(`${origin}/route-that-does-not-exist`, { signal: AbortSignal.timeout(5000) });
   assert.equal(missing.status, 404, "unknown routes must return HTTP 404");
   const missingHtml = await missing.text();
-  assert.match(missingHtml, /<h1\\b/, "404 response must contain a main heading");
+  assert.match(missingHtml, /<h1\b/, "404 response must contain a main heading");
 
   console.log("[worker-smoke] Passed: local Cloudflare runtime home 200, external app.js and custom 404. Built HTML/CSP compatibility is checked separately by validate-site.mjs.");
 } catch (error) {
