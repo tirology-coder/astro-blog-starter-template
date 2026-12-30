@@ -3,6 +3,13 @@
 ## Purpose
 Reusable, config-driven static site for business and personal websites with a compact SEO page structure and a Markdown article blog. Keep it fast, accessible, crawlable, secure and usable without JavaScript.
 
+
+## 24-hour prompt-to-live target
+
+A standard site should be publishable within 24 hours from a complete project prompt, provided the deployment account, repository connection and domain access are already available. The normal path is AI-led fact intake and research, config/content generation, build and validation, then automatic Cloudflare Workers deployment from the connected Git branch.
+
+Treat 24 hours as a delivery target, not a promise that external account approval, domain registration, DNS propagation, missing client facts or third-party outages can be controlled. Do not invent business facts to meet the deadline. Escalate only missing launch-critical inputs; defer optional polish and nonessential features. The reusable template must not require per-site programming for standard pages, navigation, blog, SEO metadata or social sharing.
+
 ## Content model
 - `src/config/site.ts` is the single editing point for site facts, brand, navigation, homepage, services, about, contact, blog-index copy, shared sections and social identity.
 - `src/content/blog/` holds long-form Markdown articles; optional MDX is available through the existing integration when needed. Validate frontmatter through the single Astro content collection in `src/content.config.ts`.
