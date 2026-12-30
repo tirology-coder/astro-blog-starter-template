@@ -8,6 +8,7 @@ import { siteConfig } from "./src/config/site.ts";
 export default defineConfig({
   site: siteConfig.site.url,
   output: "static",
+  trailingSlash: "always",
   session: false,
   build: { inlineStylesheets: "never" },
   integrations: [mdx(), sitemap({ filter: (page) => !page.endsWith("/offline.html") && !page.endsWith("/rss.xml") })],
