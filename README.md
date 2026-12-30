@@ -24,7 +24,7 @@ Edit the small number of fixed pages in `src/config/site.ts`. Add articles as Ma
 - Dependency-free generated-site checks across every HTML page.
 - PWA manifest, service worker, offline fallback and Cloudflare Worker output.
 
-For broad social-platform compatibility, use a real 1200×630 PNG or JPEG as the configured social image; the generated SVG is a lightweight starter fallback. Article-specific images should also be absolute-path or site-relative image assets with meaningful alt text.
+For broad social-platform compatibility, production requires a real 1200×630 PNG, JPEG or WebP as the configured social image; the generated SVG is a lightweight demo fallback and the production validator rejects it. Article-specific images should also be absolute-path or site-relative image assets with meaningful alt text.
 
 ## SEO workflow
 1. Supply accurate business, audience, geography, service/product and contact facts in `src/config/site.ts`.
