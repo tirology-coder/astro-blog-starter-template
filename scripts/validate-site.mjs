@@ -131,10 +131,66 @@ else {
     fail("robots.txt must allow crawling and declare absolute sitemap");
   }
 }
-if (!existsSync(file("sitemap-index.xml"))) fail("sitemap index missing");
-else {
-  const sitemap = readFileSync(file("sitemap-index.xml"), "utf8");
-  if (/<loc>[^<]*rss\.xml<\/loc>/i.test(sitemap)) fail("RSS feed must not be included in the sitemap");
+if (!existsSync(file("sitemap-index.xml"))) {
+  fail("sitemap index missing");
+} else {
+  const sitemapIndex = readFileSync(file("sitemap-index.xml"), "utf8");
+  const extractLocs = (xml) => [...xml.matchAll(/<loc>\\s*([^<]+?)\\s*<\\/loc>/gi)]
+    .map((match) => match[1].replace(/&amp;/g, "&").trim());
+  const sitemapFiles = [];
+  if (/<sitemapindex\\b/i.test(sitemapIndex)) {
+    const indexLocs = extractLocs(sitemapIndex);
+    if (!indexLocs.length) fail("sitemap index must reference at least one sitemap file");
+    for (const location of indexLocs) {
+      let pathname;
+      try {
+        const url = new URL(location);
+        if (url.protocol !== "https:") fail("sitemap file URL must use HTTPS: " + location);
+        pathname = decodeURIComponent(url.pathname);
+      } catch {
+        fail("sitemap index contains an invalid sitemap URL: " + location);
+        continue;
+      }
+      const target = resolve(assetsDir, pathname.replace(/^\\//, ""));
+      if (!target.startsWith(assetsDir + "/") || !existsSync(target)) {
+        fail("sitemap index references a missing or unsafe sitemap file: " + location);
+        continue;
+      }
+      sitemapFiles.push({ location, content: readFileSync(target, "utf8") });
+    }
+  } else if (/<urlset\\b/i.test(sitemapIndex)) {
+    sitemapFiles.push({ location: "sitemap-index.xml", content: sitemapIndex });
+  } else {
+    fail("sitemap index must contain sitemapindex or urlset XML");
+  }
+
+  const sitemapUrls = new Set();
+  for (const sitemapFile of sitemapFiles) {
+    if (!/<urlset\\b/i.test(sitemapFile.content)) {
+      fail("referenced sitemap is not a valid urlset: " + sitemapFile.location);
+      continue;
+    }
+    for (const location of extractLocs(sitemapFile.content)) {
+      let url;
+      try {
+        url = new URL(location);
+      } catch {
+        fail("sitemap contains an invalid page URL: " + location);
+        continue;
+      }
+      if (url.protocol !== "https:") fail("sitemap page URL must use HTTPS: " + location);
+      if (url.pathname === "/rss.xml" || url.pathname === "/offline.html" || /example-article/.test(url.pathname)) {
+        fail("sitemap contains a utility, offline or draft URL: " + location);
+      }
+      if (sitemapUrls.has(location)) fail("duplicate URL in sitemap: " + location);
+      sitemapUrls.add(location);
+      if (!canonicalPages.has(location)) fail("sitemap URL has no matching generated canonical page: " + location);
+    }
+  }
+
+  for (const canonical of canonicalPages.keys()) {
+    if (!sitemapUrls.has(canonical)) fail("generated canonical page is missing from sitemap: " + canonical);
+  }
 }
 if (!existsSync(file("rss.xml"))) fail("RSS feed missing");
 else {
