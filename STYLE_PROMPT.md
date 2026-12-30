@@ -1,16 +1,16 @@
-# Visual & Typography Prompt — АВТОПОДБОР HU
+# Visual System — Universal Astro PWA Template
 
-Используй этот документ как рабочее задание при визуальных изменениях сайта на Astro. Он дополняет `AGENTS.md`; при конфликте соблюдай фактические ограничения проекта и запрет на выдуманные данные.
+This document defines the visual quality bar for the reusable starter. It supplements `AGENTS.md`.
 
-## Референсы и их роль
+## Visual direction
+- Clear, editorial layout inspired by the information hierarchy of modern SaaS and product websites.
+- Strong first-screen proposition, concise supporting text and one primary action.
+- Restrained grid, fine 1px dividers, mostly square geometry and one accent color.
+- Avoid ornamental gradients, heavy shadows, generic stock photography and motion without a functional purpose.
+- Keep the system neutral enough to support business, service, product and portfolio content.
 
-- **Anduril — инженерная точность:** строгая модульная сетка, ясная иерархия, крупные технические заголовки, фактура вместо рекламных обещаний. Не копировать милитари-атрибутику и декоративный пафос.
-- **Substack — читаемость:** спокойная типографика, комфортная ширина текста 60–70ch, основной текст с line-height 1.55–1.65, заметки и отчёты как содержательные документы.
-- **Linear (сайт и приложение) — интерфейсная дисциплина:** компактная плотность, тонкие разделители 1px, таблицы, чек-листы, ясные статусы и предсказуемые состояния. Не имитировать продуктовые функции, которых нет на сайте.
-
-## Кириллица и шрифты
-
-Сначала использовать системный стек без загрузки внешних файлов:
+## Typography
+Use a system font stack first; do not load external fonts by default.
 
 ```css
 :root {
@@ -21,44 +21,36 @@
 }
 ```
 
-- Не подключать Inter Display, condensed grotesks или другие веб-шрифты без проверки кириллических глифов, начертаний и реального рендера.
-- Не использовать искусственное сжатие текста через transform или чрезмерный отрицательный letter-spacing.
-- Основной текст: 60–70ch, line-height 1.55–1.65.
-- Технические метки: 10–12px, uppercase, letter-spacing 0.04–0.08em; не делать длинные русские подписи капсом без необходимости.
-- Для цен, годов, пробегов, дат, процентов, номеров и ID: `font-variant-numeric: tabular-nums`.
-- Моноширинный шрифт — для кодов, меток, значений и статусов, не для длинного текста.
-- Если системный рендер на целевых устройствах неудовлетворителен, сначала проверить IBM Plex Sans/Mono или Inter с полноценной кириллицей и только затем принимать решение о локальном подключении. Не добавлять шрифтовые зависимости автоматически.
+- Main text line length: 60–70ch; line-height 1.55–1.65.
+- Technical labels: 10–12px; use uppercase sparingly.
+- Use tabular numerals for prices, dates, percentages and IDs.
+- Use monospace for labels and identifiers, not long paragraphs.
+- Check Cyrillic glyph coverage before adding any web font.
 
-## Визуальная система
+## Page structure
+The starter supports:
+- Hero / value proposition
+- Intro / about
+- Services or product categories
+- Projects / portfolio
+- Process / steps
+- FAQ
+- Contact details
 
-- Геометрия: преимущественно прямые углы; радиус 0–6px.
-- Разделение: hairline 1px вместо тяжёлых теней.
-- Нейтральная графитовая или светлая база, один акцентный цвет. Семантические цвета статусов использовать только при наличии реального статуса.
-- Фотографии — только реальные материалы осмотра, если они предоставлены и разрешены к публикации. Не подменять отсутствие фактов стоковыми фото или вымышленными UI-данными.
-- Не создавать бесконечные ленты, блоговые блоки и декоративные номера без содержательной функции.
+Sections are data-driven and can be disabled or reordered in `src/config/site.ts`. Do not add a section merely to fill space. The first screen must explain what the site represents, who it serves and what the next step is.
 
-## Продуктовая структура
+## Content integrity
+- Replace all sample content before production.
+- Do not invent testimonials, customer logos, metrics, prices, guarantees, awards, project outcomes or contact details.
+- Use real images only when they add information. Provide meaningful alt text.
+- A visual mockup must be labelled as a mockup, not represented as a real result.
 
-- Первый экран должен быстро объяснять: проверка конкретного автомобиля до покупки в Венгрии; что входит в результат; какие ограничения есть; как сделать следующий шаг.
-- Рядом допустим UI-артефакт — структура отчёта, чек-лист или карточка проверки. Если это макет, явно подписать его как структуру/пример полей.
-- Реальные контакты, сроки, тарифы, отзывы и кейсы добавлять только после подтверждения. Не показывать фиктивные телефон, Telegram, городскую зону обслуживания, скидку, вердикт или экономию.
-- Ленту кейсов создавать только из реальных осмотров с разрешением на публикацию. До появления таких данных показывать структуру отчёта и методику, а не фальшивые кейсы.
-- Финальный CTA должен вести на существующий рабочий канал или честно обозначенный следующий шаг. Не выдавать копирование шаблона за отправку заявки.
+## Responsive and accessible behavior
+- Check 375px and desktop widths; no horizontal overflow.
+- Maintain semantic landmarks, one H1, ordered headings and descriptive link text.
+- All navigation must work with keyboard and touch.
+- Preserve visible focus and reduced-motion preferences.
+- Do not use inline styles or inline executable scripts; the strict Cloudflare CSP requires external CSS and JavaScript.
 
-## Astro и проверка
-
-- Проект: Astro 7.5.3, Cloudflare adapter 15.0.1, Cloudflare CLI `cf` 1.4.x, `@cloudflare/vite-plugin` 2.x; конфигурация Worker находится в `cloudflare.config.ts`.
-- Не менять платформу, Worker, маршруты и процесс публикации без обоснованной необходимости.
-- Проверять desktop и viewport 375px; горизонтальный скролл недопустим.
-- Проверять кириллицу, переносы, контраст, focus, skip-link, canonical и Open Graph без дублей.
-- Не объявлять мобильный рендер визуально проверенным только на основании CSS или успешной сборки.
-- Перед завершением выполнять `npm run check`, `node scripts/smoke-worker.mjs` и `npm audit`.
-- После каждого этапа сообщать Changed / Evidence / Validation / Not verified.
-
-## Порядок реализации
-
-1. Сначала обновить только CSS-токены, шрифтовой стек и первый экран. Сохранить структуру отчёта как явно обозначенный макет. Не добавлять кейсы, контакты, цены и сроки.
-2. Проверить сборку и реальный рендер на 375px и desktop. Зафиксировать проблемы кириллицы и переполнения.
-3. Только после появления реальных данных и проверки первого экрана проектировать ленту кейсов в формате Linear/GitHub changelog.
-4. Отдельно улучшать длинные отчёты и FAQ в спокойной читаемой подаче Substack.
-5. Перед завершением удалить повторения и рекламные клише, не вырезая полезные ограничения и факты.
+## Validation
+Before visual changes, run the project checks. A successful build is not proof of visual correctness: inspect actual mobile and desktop renders before claiming visual verification.
