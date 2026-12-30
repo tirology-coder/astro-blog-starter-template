@@ -33,6 +33,7 @@ export const siteConfig = {
     { label: "Главная", href: "/" },
     { label: "Услуги", href: "/services/" },
     { label: "О компании", href: "/about/" },
+    { label: "Блог", href: "/blog/" },
     { label: "Контакты", href: "/contact/" },
   ],
   pages: [
@@ -71,6 +72,15 @@ export const siteConfig = {
       showContact: true,
     },
   ],
+  blog: {
+    title: "Блог — Northline Studio",
+    description: "Статьи, руководства и полезные материалы Northline Studio по профильным темам.",
+    eyebrow: "СТАТЬИ И МАТЕРИАЛЫ",
+    heading: "Знания, которыми стоит делиться.",
+    intro: "Публикуйте проверенные материалы, отвечающие на реальные вопросы аудитории. Каждая статья — отдельная индексируемая страница.",
+    emptyTitle: "Публикации готовятся.",
+    emptyText: "Новые материалы появятся здесь. Возвращайтесь позже.",
+  },
   hero: {
     eyebrow: "НЕЗАВИСИМАЯ СТУДИЯ / DIGITAL",
     title: "Создаём решения",
