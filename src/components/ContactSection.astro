@@ -2,10 +2,10 @@
 import { siteConfig } from "../config/site";
 const { contact } = siteConfig;
 const contactLinks = [
-  contact.email ? { label: "Email", value: contact.email, href: `mailto:${contact.email}` } : null,
-  contact.phone ? { label: "Телефон", value: contact.phone, href: `tel:${contact.phone.replace(/[^+\\d]/g, "")}` } : null,
-  contact.telegram ? { label: "Telegram", value: contact.telegram.replace(/^https?:\\/\\//, ""), href: contact.telegram.startsWith("http") ? contact.telegram : `https://t.me/${contact.telegram.replace(/^@/, "")}` } : null,
-  contact.website ? { label: "Сайт", value: contact.website.replace(/^https?:\\/\\//, ""), href: contact.website.startsWith("http") ? contact.website : `https://${contact.website}` } : null,
+  contact.email ? { label: "Email", value: contact.email, href: \`mailto:\${contact.email}\` } : null,
+  contact.phone ? { label: "Телефон", value: contact.phone, href: \`tel:\${contact.phone.replace(/[^+\d]/g, "")}\` } : null,
+  contact.telegram ? { label: "Telegram", value: contact.telegram.replace(/^https?:\/\//, ""), href: contact.telegram.startsWith("http") ? contact.telegram : \`https://t.me/\${contact.telegram.replace(/^@/, "")}\` } : null,
+  contact.website ? { label: "Сайт", value: contact.website.replace(/^https?:\/\//, ""), href: contact.website.startsWith("http") ? contact.website : \`https://\${contact.website}\` } : null,
 ].filter((item) => item !== null);
 ---
 {contact.enabled && (
