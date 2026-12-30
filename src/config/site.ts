@@ -41,6 +41,11 @@ export const siteConfig = {
     { label: "Блог", href: "/blog/" },
     { label: "Контакты", href: "/contact/" },
   ],
+  dropdown: {
+    enabled: false,
+    label: "Дополнительно",
+    items: [] as { label: string; href: string }[],
+  },
   pages: [
     {
       slug: "services",
