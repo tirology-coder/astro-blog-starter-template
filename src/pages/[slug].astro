@@ -49,7 +49,7 @@ const breadcrumbs = [
         <p class="lead">{page.intro}</p>
       </header>
       {sections.map((section) => <SectionRenderer section={section} />)}
-      {page.showContact && <ContactSection />}
+      {"showContact" in page && page.showContact && <ContactSection />}
     </main>
     <SiteFooter />
     <script src="/app.js" defer></script>
