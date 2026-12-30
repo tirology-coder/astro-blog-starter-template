@@ -17,6 +17,9 @@ if (siteStatus === "production") {
   }
   const origin = configSource.match(/\burl:\s*["'](https:\/\/[^"']+)["']/)?.[1] ?? "";
   if (!origin || /workers\.dev|example\./i.test(origin)) fail("production requires the real canonical HTTPS origin");
+  const socialImage = configSource.match(/\bsocial:\s*\{[\s\S]*?\bimage:\s*["\x27]([^"\x27]+)["\x27]/)?.[1] ?? "";
+  if (!/\.(?:png|jpe?g|webp)(?:\?|$)/i.test(socialImage)) fail("production requires a raster social preview image (PNG, JPEG or WebP)");
+  if (socialImage.startsWith("/") && !existsSync(resolve(assetsDir, socialImage.slice(1)))) fail("configured production social preview image does not exist in the build output");
   const contactBlock = configSource.match(/\bcontact:\s*\{([\s\S]*?)\n\s*\},/)?.[1] ?? "";
   if (!/\b(?:email|phone|telegram|website):\s*["'][^"']+["']/.test(contactBlock)) fail("production requires at least one configured contact channel");
 }
