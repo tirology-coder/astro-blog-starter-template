@@ -1,6 +1,8 @@
 import type { APIRoute } from "astro";
 import { siteConfig } from "../config/site";
 
+export const prerender = true;
+
 export const GET: APIRoute = () => {
   const body = [
     "User-agent: *",
