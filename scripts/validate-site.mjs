@@ -1,47 +1,119 @@
-import { readFileSync, existsSync } from "node:fs";
-import { resolve } from "node:path";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
+import { resolve, relative, join } from "node:path";
+
 const assetsDir = resolve(".cloudflare/output/v1/workers/default/assets");
-const output = resolve(assetsDir, "index.html");
-const fail = (message) => { console.error(`[site-check] FAIL: ${message}`); process.exitCode = 1; };
-if (!existsSync(output)) { fail("Cloudflare assets/index.html is missing; run astro build first"); process.exit(); }
-const html = readFileSync(output, "utf8");
-const count = (pattern) => [...html.matchAll(pattern)].length;
-const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
-const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
-if (duplicates.length) fail(`duplicate IDs: ${[...new Set(duplicates)].join(", ")}`);
-if (!/<html\b[^>]*\blang=["'][^"']+["']/i.test(html)) fail("HTML language is missing");
-if (count(/<title(?:\s|>)/gi) !== 1) fail("expected exactly one title");
-if (count(/<h1(?:\s|>)/gi) !== 1) fail("expected exactly one H1");
-if (count(/<main\b/gi) !== 1 || !/id=["']main-content["']/.test(html)) fail("main landmark or skip target is missing");
-for (const [label, pattern] of [["canonical",/rel=["']canonical["']/gi],["Open Graph URL",/property=["']og:url["']/gi]]) if (count(pattern)!==1) fail(`expected exactly one ${label}`);
-if (!/name=["']description["'][^>]*content=["'][^"']{30,}["']/i.test(html)) fail("meta description is missing or too short");
-if (!/name=["']viewport["']/i.test(html) || !/href=["']\/favicon\.svg["']/i.test(html)) fail("viewport or favicon is missing");
-if (!/rel=["']manifest["'][^>]*href=["']\/manifest\.webmanifest["']/i.test(html)) fail("PWA manifest link is missing");
-if (!/rel=["']sitemap["'][^>]*href=["']\/sitemap-index\.xml["']/i.test(html)) fail("sitemap discovery link is missing");
-if (!/property=["']og:title["']/i.test(html) || !/property=["']og:description["']/i.test(html) || !/name=["']twitter:card["']/i.test(html)) fail("social metadata is incomplete");
-const canonical = html.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i)?.[1];
-const ogUrl = html.match(/<meta\b[^>]*property=["']og:url["'][^>]*content=["']([^"']+)["']/i)?.[1];
-if (!canonical || !/^https:\/\//.test(canonical) || canonical!==ogUrl) fail("canonical and Open Graph URLs must be matching absolute HTTPS URLs");
-const anchors = [...html.matchAll(/href=["']#([^"']+)["']/g)].map((match)=>match[1]);
-for (const target of anchors) if (!ids.includes(target)) fail(`anchor target #${target} does not exist`);
-if ([...html.matchAll(/<img\b(?![^>]*\balt=)[^>]*>/gi)].length) fail("image missing alt text");
-const jsonLd = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
-if (jsonLd.length!==1) fail("expected exactly one JSON-LD block");
-else { try { const data=JSON.parse(jsonLd[0][1]); if(!data["@type"]||!data.name||!data.description||data.url!==canonical) fail("generic JSON-LD fields or URL are invalid"); } catch(error) { fail(`JSON-LD invalid: ${error.message}`); } }
-const file=(name)=>resolve(assetsDir,name);
+const fail = (message) => { console.error(\`[site-check] FAIL: \${message}\`); process.exitCode = 1; };
+if (!existsSync(assetsDir)) { fail("Cloudflare assets directory is missing; run astro build first"); process.exit(); }
+
+const walk = (directory) => readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+  const path = join(directory, entry.name);
+  return entry.isDirectory() ? walk(path) : [path];
+});
+const htmlFiles = walk(assetsDir).filter((path) =>
+  path.endsWith(".html") && !["404.html", "offline.html"].includes(relative(assetsDir, path))
+);
+const canonicalPages = new Map();
+const file = (name) => resolve(assetsDir, name);
+
+if (!htmlFiles.some((path) => relative(assetsDir, path) === "index.html")) fail("homepage index.html is missing");
+if (!htmlFiles.some((path) => relative(assetsDir, path) === "blog/index.html")) fail("blog index page is missing");
+if (htmlFiles.length < 5) fail("expected homepage, services, about, contact and blog pages");
+
+for (const path of htmlFiles) {
+  const name = relative(assetsDir, path);
+  const html = readFileSync(path, "utf8");
+  const count = (pattern) => [...html.matchAll(pattern)].length;
+  const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
+  const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
+
+  if (duplicates.length) fail(\`\${name}: duplicate IDs: \${[...new Set(duplicates)].join(", ")}\`);
+  if (!/<html\b[^>]*\blang=["'][^"']+["']/i.test(html)) fail(\`\${name}: HTML language is missing\`);
+  if (count(/<title(?:\s|>)/gi) !== 1) fail(\`\${name}: expected exactly one title\`);
+  if (count(/<h1(?:\s|>)/gi) !== 1) fail(\`\${name}: expected exactly one H1\`);
+  if (count(/<main\b/gi) !== 1 || !/id=["']main-content["']/.test(html)) fail(\`\${name}: main landmark or skip target is missing\`);
+  for (const [label, pattern] of [["canonical", /rel=["']canonical["']/gi], ["Open Graph URL", /property=["']og:url["']/gi]]) {
+    if (count(pattern) !== 1) fail(\`\${name}: expected exactly one \${label}\`);
+  }
+  if (!/name=["']description["'][^>]*content=["'][^"']{30,}["']/i.test(html)) fail(\`\${name}: meta description is missing or too short\`);
+  if (!/name=["']viewport["']/i.test(html) || !/href=["']\/favicon\.svg["']/i.test(html)) fail(\`\${name}: viewport or favicon is missing\`);
+  if (!/rel=["']manifest["'][^>]*href=["']\/manifest\.webmanifest["']/i.test(html)) fail(\`\${name}: PWA manifest link is missing\`);
+  if (!/rel=["']sitemap["'][^>]*href=["']\/sitemap-index\.xml["']/i.test(html)) fail(\`\${name}: sitemap discovery link is missing\`);
+  if (!/type=["']application\/rss\+xml["'][^>]*href=["']\/rss\.xml["']/i.test(html)) fail(\`\${name}: RSS discovery link is missing\`);
+  if (!/property=["']og:title["']/i.test(html) || !/property=["']og:description["']/i.test(html) || !/property=["']og:image["']/i.test(html) || !/name=["']twitter:card["']/i.test(html)) fail(\`\${name}: social metadata is incomplete\`);
+
+  const canonical = html.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i)?.[1];
+  const ogUrl = html.match(/<meta\b[^>]*property=["']og:url["'][^>]*content=["']([^"']+)["']/i)?.[1];
+  if (!canonical || !/^https:\/\//.test(canonical) || canonical !== ogUrl) fail(\`\${name}: canonical and Open Graph URLs must be matching absolute HTTPS URLs\`);
+  if (canonicalPages.has(canonical)) fail(\`\${name}: duplicate canonical URL also used by \${canonicalPages.get(canonical)}\`);
+  else if (canonical) canonicalPages.set(canonical, name);
+
+  const ogImage = html.match(/<meta\b[^>]*property=["']og:image["'][^>]*content=["']([^"']+)["']/i)?.[1];
+  if (!ogImage || !/^https:\/\//.test(ogImage)) fail(\`\${name}: social image must be an absolute HTTPS URL\`);
+  if ([...html.matchAll(/<img\b(?![^>]*\balt=)[^>]*>/gi)].length) fail(\`\${name}: image missing alt text\`);
+
+  const anchors = [...html.matchAll(/href=["']#([^"']+)["']/g)].map((match) => match[1]);
+  for (const target of anchors) if (!ids.includes(target)) fail(\`\${name}: anchor target #\${target} does not exist\`);
+
+  const jsonLd = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+  if (jsonLd.length !== 1) fail(\`\${name}: expected exactly one JSON-LD block\`);
+  else {
+    try {
+      const data = JSON.parse(jsonLd[0][1]);
+      const pageNode = data["@graph"]?.find((node) => node.url === canonical);
+      if (!Array.isArray(data["@graph"]) || !pageNode?.["@type"] || !pageNode.name || !pageNode.description) {
+        fail(\`\${name}: JSON-LD graph is missing a valid page entity\`);
+      }
+      if (pageNode?.["@type"] === "BlogPosting" && (!pageNode.datePublished || !pageNode.author || !pageNode.publisher)) {
+        fail(\`\${name}: BlogPosting structured data is incomplete\`);
+      }
+    } catch (error) {
+      fail(\`\${name}: JSON-LD invalid: \${error.message}\`);
+    }
+  }
+
+  if (/<style\b/i.test(html)) fail(\`\${name}: inline CSS is disallowed by CSP\`);
+  if (!/href=["']\/site\.css["']/i.test(html) || !/<script\b[^>]*src=["']\/app\.js["']/i.test(html)) fail(\`\${name}: external CSS or app.js is not linked\`);
+  if (/<script\b(?![^>]*\bsrc=)(?![^>]*type=["']application\/ld\+json["'])[^>]*>/i.test(html)) fail(\`\${name}: executable inline script is disallowed by CSP\`);
+}
+
 if (!existsSync(file("robots.txt"))) fail("robots.txt missing");
-else { const robots=readFileSync(file("robots.txt"),"utf8"); if(!/^User-agent:\s*\*/im.test(robots)||!/^Allow:\s*\//im.test(robots)||!/^Sitemap:\s*https:\/\/[^\s]+\/sitemap-index\.xml\s*$/im.test(robots)) fail("robots.txt must allow crawling and declare absolute sitemap"); }
+else {
+  const robots = readFileSync(file("robots.txt"), "utf8");
+  if (!/^User-agent:\s*\*/im.test(robots) || !/^Allow:\s*\//im.test(robots) || !/^Sitemap:\s*https:\/\/[^\s]+\/sitemap-index\.xml\s*$/im.test(robots)) {
+    fail("robots.txt must allow crawling and declare absolute sitemap");
+  }
+}
 if (!existsSync(file("sitemap-index.xml"))) fail("sitemap index missing");
+else {
+  const sitemap = readFileSync(file("sitemap-index.xml"), "utf8");
+  if (/<loc>[^<]*rss\.xml<\/loc>/i.test(sitemap)) fail("RSS feed must not be included in the sitemap");
+}
+if (!existsSync(file("rss.xml"))) fail("RSS feed missing");
+else {
+  const rss = readFileSync(file("rss.xml"), "utf8");
+  if (!/<rss\b[^>]*version=["']2\.0["']/i.test(rss) || !/<channel>[\s\S]*<\/channel>/i.test(rss)) fail("RSS feed structure is invalid");
+  if (/example-article/.test(rss)) fail("draft articles must not appear in RSS");
+}
 if (!existsSync(file("404.html"))) fail("Cloudflare 404 page missing");
-else { const notFound=readFileSync(file("404.html"),"utf8"); if(!/name=["']robots["'][^>]*noindex/i.test(notFound)||!/<h1\b/i.test(notFound)||!/<link\b[^>]*rel=["']stylesheet["'][^>]*href=["']\/site\.css["']/i.test(notFound)||/<style\b/i.test(notFound)) fail("404 page must be noindex, have H1 and use external CSS"); }
-if (/<style\b/i.test(html)) fail("inline CSS is disallowed by CSP");
-if (!existsSync(file("site.css"))||!existsSync(file("manifest.webmanifest"))||!existsSync(file("sw.js"))||!existsSync(file("offline.html"))||!existsSync(file("favicon.svg"))||!existsSync(file("pwa-192.svg"))||!existsSync(file("pwa-512.svg"))) fail("one or more CSS, icon or PWA assets are missing");
-if (existsSync(file("offline.html")) && /<style/i.test(readFileSync(file("offline.html"),"utf8"))) fail("offline page contains inline CSS blocked by CSP");
-if (!/href=["']\/site\.css["']/i.test(html)||!/<script\b[^>]*src=["']\/app\.js["']/i.test(html)) fail("external CSS or app.js is not linked");
-if (/<script\b(?![^>]*\bsrc=)(?![^>]*type=["']application\/ld\+json["'])[^>]*>/i.test(html)) fail("executable inline script is disallowed by CSP");
-const headersPath=file("_headers");
+else {
+  const notFound = readFileSync(file("404.html"), "utf8");
+  if (!/name=["']robots["'][^>]*noindex/i.test(notFound) || !/<h1\b/i.test(notFound) || !/href=["']\/site\.css["']/i.test(notFound) || /<style\b/i.test(notFound)) fail("404 page must be noindex, have H1 and use external CSS");
+}
+if (!existsSync(file("site.css")) || !existsSync(file("manifest.webmanifest")) || !existsSync(file("sw.js")) || !existsSync(file("offline.html")) || !existsSync(file("favicon.svg")) || !existsSync(file("pwa-192.svg")) || !existsSync(file("pwa-512.svg")) || !existsSync(file("og-image.svg"))) {
+  fail("one or more CSS, icon, social preview or PWA assets are missing");
+}
+if (existsSync(file("offline.html")) && /<style/i.test(readFileSync(file("offline.html"), "utf8"))) fail("offline page contains inline CSS blocked by CSP");
+const headersPath = file("_headers");
 if (!existsSync(headersPath)) fail("Cloudflare _headers missing");
-else { const headers=readFileSync(headersPath,"utf8"); for(const name of ["X-Content-Type-Options","Referrer-Policy","X-Frame-Options","Permissions-Policy","Content-Security-Policy"]) if(!headers.includes(name+":")) fail(`security header missing: ${name}`); const csp=headers.match(/Content-Security-Policy:\s*([^\n]+)/i)?.[1]??""; if(!csp.includes("default-src 'self'")||!csp.includes("object-src 'none'")||!csp.includes("frame-ancestors 'none'")||/unsafe-inline|unsafe-eval/.test(csp)) fail("strict CSP directives are invalid"); }
+else {
+  const headers = readFileSync(headersPath, "utf8");
+  for (const name of ["X-Content-Type-Options", "Referrer-Policy", "X-Frame-Options", "Permissions-Policy", "Content-Security-Policy"]) {
+    if (!headers.includes(name + ":")) fail(\`security header missing: \${name}\`);
+  }
+  const csp = headers.match(/Content-Security-Policy:\s*([^\n]+)/i)?.[1] ?? "";
+  if (!csp.includes("default-src 'self'") || !csp.includes("object-src 'none'") || !csp.includes("frame-ancestors 'none'") || /unsafe-inline|unsafe-eval/.test(csp)) fail("strict CSP directives are invalid");
+}
 if (!existsSync(file("app.js"))) fail("app.js missing");
+
 if (process.exitCode) console.error("[site-check] Site integrity checks failed.");
-else console.log("[site-check] Passed: generic metadata, canonical, JSON-LD, landmarks, links, sitemap, robots, 404, manifest, offline fallback, CSP and external assets.");
+else console.log(\`[site-check] Passed: \${htmlFiles.length} HTML pages, unique metadata/canonicals, JSON-LD, social previews, RSS, sitemap, robots, 404, PWA assets, CSP and internal anchors.\`);
