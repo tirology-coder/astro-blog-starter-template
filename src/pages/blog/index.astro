@@ -1,0 +1,53 @@
+---
+import { getCollection } from "astro:content";
+import { siteConfig } from "../../config/site";
+import SeoHead from "../../components/SeoHead.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+
+const { site, blog } = siteConfig;
+const posts = (await getCollection("blog", ({ data }) => !data.draft && data.pubDate <= new Date()))
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+const formatDate = (date: Date) => new Intl.DateTimeFormat(site.language, { day: "numeric", month: "long", year: "numeric" }).format(date);
+---
+<!doctype html>
+<html lang={site.language}>
+  <head>
+    <SeoHead pageTitle={blog.title} description={blog.description} canonicalPath="/blog/" schemaType="Blog" />
+  </head>
+  <body data-theme={site.theme} data-accent={site.accent}>
+    <a class="skip-link" href="#main-content">К содержанию</a>
+    <SiteHeader activePath="/blog/" />
+    <main id="main-content" tabindex="-1">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <ol><li><a href="/">Главная</a></li><li aria-current="page">Блог</li></ol>
+      </nav>
+      <header class="page-hero">
+        <p class="eyebrow">{blog.eyebrow}</p>
+        <h1>{blog.heading}</h1>
+        <p class="lead">{blog.intro}</p>
+      </header>
+      {posts.length > 0 ? (
+        <section class="blog-list" aria-label="Публикации">
+          <div class="blog-grid">
+            {posts.map((post) => (
+              <article class="blog-card">
+                <p class="blog-date"><time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time></p>
+                <h2><a href={`/blog/${post.id}/`}>{post.data.title}</a></h2>
+                <p>{post.data.description}</p>
+                <a class="text-link" href={`/blog/${post.id}/`}>Читать статью <span aria-hidden="true">↗</span></a>
+              </article>
+            ))}
+          </div>
+        </section>
+      ) : (
+        <section class="blog-empty">
+          <h2>{blog.emptyTitle}</h2>
+          <p>{blog.emptyText}</p>
+        </section>
+      )}
+    </main>
+    <SiteFooter />
+    <script src="/app.js" defer></script>
+  </body>
+</html>
