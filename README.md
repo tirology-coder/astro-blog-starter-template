@@ -31,7 +31,7 @@ For broad social-platform compatibility, use a real 1200×630 PNG or JPEG as the
 2. Research search intent and prepare only pages and articles that answer real audience needs.
 3. Put fixed-page content and metadata in the central config; write long-form articles as Markdown in `src/content/blog/`.
 4. Add only verified Schema.org properties to `site.schema`. Keep source references and fact-check dates in the editorial research brief, not in a public SEO subsystem.
-5. Connect Google Search Console and Bing Webmaster Tools after deployment to inspect indexation and actual search performance. The template does not invent rankings or traffic.
+5. Connect Google Search Console and Bing Webmaster Tools after deployment to inspect indexation and actual search performance. The template does not invent rankings or traffic. Add optional Google, Bing and Yandex site-verification tokens in `site.verification` after registering the property with the relevant webmaster service.
 
 The default site status is `demo`: all generated pages receive `noindex, nofollow`. Change it to `production` only after replacing sample content, setting the real HTTPS origin, checking contact details and social images, and completing the launch checks. This template cannot guarantee rankings.
 
