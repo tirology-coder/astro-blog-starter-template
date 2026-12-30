@@ -41,6 +41,7 @@ if (htmlFiles.length < 5) fail("expected homepage, services, about, contact and 
 for (const path of htmlFiles) {
   const name = relative(assetsDir, path);
   const html = readFileSync(path, "utf8");
+  if (siteStatus === "production" && name === "blog/index.html" && /class=["\x27]blog-empty["\x27]/i.test(html)) fail("production blog must contain at least one published article");
   const count = (pattern) => [...html.matchAll(pattern)].length;
   const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
   const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
