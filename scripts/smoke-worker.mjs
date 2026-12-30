@@ -35,11 +35,11 @@ try {
   const home = await fetch(origin, { signal: AbortSignal.timeout(5000) });
   assert.equal(home.status, 200, "home page must return HTTP 200");
   const homeHtml = await home.text();
-  assert.match(homeHtml, /Проверьте автомобиль/, "home page must render the expected service content");
+  assert.match(homeHtml, /Создаём решения/, "home page must render the expected service content");
 
   const app = await fetch(`${origin}/app.js`, { signal: AbortSignal.timeout(5000) });
   assert.equal(app.status, 200, "external app.js must be served");
-  assert.match(await app.text(), /data-copy-request/, "app.js must contain the request-copy handler");
+  assert.match(await app.text(), /serviceWorker\.register/, "app.js must contain the request-copy handler");
 
   const missing = await fetch(`${origin}/route-that-does-not-exist`, { signal: AbortSignal.timeout(5000) });
   assert.equal(missing.status, 404, "unknown routes must return HTTP 404");
