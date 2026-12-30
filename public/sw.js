@@ -7,9 +7,10 @@ const APP_SHELL = [
   "/site.css",
   "/app.js",
   "/pwa-192.svg",
-  "/pwa-512.svg"
+  "/pwa-512.svg",
+  "/og-image.svg"
 ];
-const CACHEABLE_ASSET = /\.(?:css|js|svg)$/i;
+const CACHEABLE_ASSET = /\.(?:css|js)$/i;
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
@@ -49,7 +50,7 @@ self.addEventListener("fetch", (event) => {
 
   // Keep runtime caching deliberately narrow: no HTML, API responses,
   // query-driven endpoints, user data or arbitrary images.
-  if (!CACHEABLE_ASSET.test(url.pathname)) return;
+  if (url.search || !CACHEABLE_ASSET.test(url.pathname)) return;
 
   const refresh = fetch(request).then(async (response) => {
     if (response.ok && response.type === "basic") {
