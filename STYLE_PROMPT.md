@@ -25,7 +25,7 @@ The default compact site includes:
 The homepage can also render selected data-driven sections: intro, services, products, projects, process and FAQ. Do not add a page, archive or section merely to fill space. Every page must have a distinct user purpose and unique content.
 
 ## SEO content ownership
-AI is responsible for project-specific SEO research, search intent, page structure, headings, copy, titles, descriptions, article planning, fact checking and suitable structured data. Store fixed-page content in `src/config/site.ts` and long-form articles in `src/content/blog/*.md`. Do not introduce SEO dashboards, keyword systems, manual scoring workflows or a CMS.
+AI is responsible for project-specific SEO research, search intent, page structure, headings, copy, titles, descriptions, article planning, fact checking and suitable structured data. Store fixed-page content in `src/config/site.ts` and long-form Markdown articles in `src/content/blog/` (optional MDX only when required). Do not introduce SEO dashboards, keyword systems, manual scoring workflows or a CMS.
 
 ## Content integrity
 Replace all sample content before production. Drafts must remain unpublished. Do not invent testimonials, customer logos, metrics, prices, guarantees, awards, project outcomes or contact details. Use meaningful alt text and image captions where useful. Keep sources and verification dates for changing facts in the editorial brief.
