@@ -8,7 +8,7 @@ Start with `src/config/site.ts`. It is the only routine editing point for site f
 ## SEO workflow
 1. Supply accurate business, product, service, audience and location facts in `src/config/site.ts`.
 2. Ask AI to research the target market and produce the page structure, copy, titles, descriptions and appropriate structured data.
-3. AI updates the existing config/content; do not add a separate SEO config or SEO subsystem.
+3. AI updates the existing config/content, including verified Schema.org properties in `site.schema`; do not add a separate SEO config or SEO subsystem.
 
 The starter provides technical rendering only. It cannot guarantee rankings.
 

@@ -13,7 +13,10 @@ export const siteConfig = {
     themeColor: "#111315",
     theme: "dark",
     accent: "red",
-    schemaType: "Organization",
+    schema: {
+      "@type": "Organization",
+      // AI adds only verified Schema.org properties here (e.g. address, telephone, sameAs).
+    },
   },
   brand: {
     mark: "N",

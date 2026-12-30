@@ -10,6 +10,6 @@ export default defineConfig({
   output: "static",
   session: false,
   build: { inlineStylesheets: "never" },
-  integrations: [mdx(), sitemap()],
+  integrations: [mdx(), sitemap({ filter: (page) => !page.endsWith("/offline.html") })],
   adapter: cloudflare({ imageService: "compile" })
 });

@@ -7,13 +7,15 @@ const title = site.title;
 const description = site.description;
 const canonicalUrl = new URL("/", site.url).toString();
 const isDark = site.theme === "dark";
+const ogLocale = site.language === "ru" ? "ru_RU" : /^[a-z]{2}-[A-Z]{2}$/.test(site.language) ? site.language.replace("-", "_") : undefined;
 const schema = {
   "@context": "https://schema.org",
-  "@type": site.schemaType,
+  ...site.schema,
   name: site.name,
   description,
   url: canonicalUrl,
 };
+const jsonLd = JSON.stringify(schema).replace(/</g, "\\u003c");
 const contactLinks = [
   contact.email ? { label: "Email", value: contact.email, href: `mailto:${contact.email}` } : null,
   contact.phone ? { label: "Телефон", value: contact.phone, href: `tel:${contact.phone.replace(/[^+\d]/g, "")}` } : null,
@@ -36,7 +38,7 @@ const contactLinks = [
     <link rel="stylesheet" href="/site.css" />
     <meta name="description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content={site.language === "ru" ? "ru_RU" : site.language} />
+    {ogLocale && <meta property="og:locale" content={ogLocale} />}
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
@@ -45,7 +47,7 @@ const contactLinks = [
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <title>{title}</title>
-    <script type="application/ld+json" set:html={JSON.stringify(schema)}></script>
+    <script type="application/ld+json" set:html={jsonLd}></script>
   </head>
   <body data-theme={site.theme} data-accent={site.accent}>
     <a class="skip-link" href="#main-content">К содержанию</a>
