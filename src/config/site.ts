@@ -1,6 +1,7 @@
 /**
  * Единственная точка редактирования контента и внешнего вида сайта.
- * Для нового проекта измените только этот файл. SEO-контент и значения metadata готовит ИИ из фактов проекта; шаблон только выводит их. Favicon и PWA icons генерируются автоматически.
+ * SEO-тексты и структура страниц готовятся ИИ на основе проверенных фактов проекта.
+ * Шаблон отвечает за вывод, техническую индексацию и социальные previews.
  */
 export const siteConfig = {
   site: {
@@ -10,9 +11,14 @@ export const siteConfig = {
     description: "Независимая студия цифровых решений. Услуги, проекты и контакты.",
     language: "ru",
     url: "https://astro-blog-starter-template.tirology.workers.dev",
+    status: "demo",
     themeColor: "#111315",
     theme: "dark",
     accent: "red",
+    social: {
+      image: "/og-image.svg",
+      imageAlt: "Предварительный социальный preview Northline Studio. Замените изображение перед публикацией.",
+    },
     schema: {
       "@type": "Organization",
       // AI adds only verified Schema.org properties here (e.g. address, telephone, sameAs).
@@ -24,18 +30,54 @@ export const siteConfig = {
     tagline: "INDEPENDENT STUDIO",
   },
   navigation: [
-    { label: "Услуги", href: "#services" },
-    { label: "О подходе", href: "#about" },
-    { label: "Проекты", href: "#projects" },
-    { label: "Контакты", href: "#contact" },
+    { label: "Главная", href: "/" },
+    { label: "Услуги", href: "/services/" },
+    { label: "О компании", href: "/about/" },
+    { label: "Контакты", href: "/contact/" },
+  ],
+  pages: [
+    {
+      slug: "services",
+      label: "Услуги",
+      title: "Услуги и направления — Northline Studio",
+      description: "Основные услуги и направления Northline Studio. Изучите предложения и выберите подходящее решение.",
+      eyebrow: "УСЛУГИ И НАПРАВЛЕНИЯ",
+      heading: "Решения для конкретных задач.",
+      intro: "Опишите здесь специализацию, основные предложения, целевую аудиторию и практическую пользу услуг. Замените демонстрационный текст фактами проекта.",
+      schemaType: "CollectionPage",
+      sectionIds: ["services", "products"],
+    },
+    {
+      slug: "about",
+      label: "О компании",
+      title: "О Northline Studio — подход и опыт",
+      description: "Информация о Northline Studio, специализации, подходе к работе и подтверждённых проектах.",
+      eyebrow: "О ПРОЕКТЕ",
+      heading: "Понятная специализация. Прозрачная работа.",
+      intro: "Расскажите, кто стоит за проектом, в чём его специализация, какие задачи он решает и чем подтверждается компетентность. Не добавляйте неподтверждённые достижения.",
+      schemaType: "AboutPage",
+      sectionIds: ["about", "projects", "process", "faq"],
+    },
+    {
+      slug: "contact",
+      label: "Контакты",
+      title: "Контакты Northline Studio",
+      description: "Способы связи с Northline Studio, адрес и информация о доступности услуг.",
+      eyebrow: "СВЯЗЬ",
+      heading: "Обсудим вашу задачу.",
+      intro: "Выберите удобный способ связи. Укажите рабочие контактные данные и фактическую географию обслуживания.",
+      schemaType: "ContactPage",
+      sectionIds: [],
+      showContact: true,
+    },
   ],
   hero: {
     eyebrow: "НЕЗАВИСИМАЯ СТУДИЯ / DIGITAL",
     title: "Создаём решения",
     highlight: "для реальных задач.",
     description: "Коротко объясните, чем занимается проект, для кого он работает и какую задачу помогает решить.",
-    primaryAction: { label: "Обсудить задачу", href: "#contact" },
-    secondaryAction: { label: "Посмотреть направления", href: "#services" },
+    primaryAction: { label: "Связаться", href: "/contact/" },
+    secondaryAction: { label: "Наши услуги", href: "/services/" },
     panelLabel: "PROJECT OVERVIEW",
     panelTitle: "От идеи до результата",
     panelItems: ["Стратегия и планирование", "Разработка и запуск", "Поддержка и развитие"],
