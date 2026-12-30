@@ -76,7 +76,7 @@ for (const path of htmlFiles) {
   else {
     try {
       const data = JSON.parse(jsonLd[0][1]);
-      const pageNode = data["@graph"]?.find((node) => node.url === canonical);
+      const pageNode = data["@graph"]?.find((node) => node["@id"] === canonical + "#webpage");
       if (!Array.isArray(data["@graph"]) || !pageNode?.["@type"] || !pageNode.name || !pageNode.description) {
         fail(name + ": JSON-LD graph is missing a valid page entity");
       }
