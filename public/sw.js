@@ -31,23 +31,15 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  event.respondWith((async () => {
-    const cached = await caches.match(request);
-    const refresh = fetch(request).then(async (response) => {
-      if (response.ok && response.type === "basic") {
-        const cache = await caches.open(CACHE_NAME);
-        await cache.put(request, response.clone());
-      }
-      return response;
-    });
-    if (cached) {
-      event.waitUntil(refresh.catch(() => {}));
-      return cached;
+  const refresh = fetch(request).then(async (response) => {
+    if (response.ok && response.type === "basic") {
+      const cache = await caches.open(CACHE_NAME);
+      await cache.put(request, response.clone());
     }
-    try {
-      return await refresh;
-    } catch {
-      return new Response("", { status: 503, statusText: "Offline" });
-    }
-  })());
+    return response;
+  });
+  event.waitUntil(refresh.then(() => undefined).catch(() => {}));
+  event.respondWith(caches.match(request).then((cached) => cached || refresh).catch(() => {
+    return new Response("", { status: 503, statusText: "Offline" });
+  }));
 });
