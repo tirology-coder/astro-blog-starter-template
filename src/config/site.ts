@@ -62,6 +62,18 @@ export const siteConfig = {
       ],
     },
     {
+      enabled: false,
+      type: "products",
+      id: "products",
+      eyebrow: "ПРОДУКТЫ",
+      title: "Каталог продуктов",
+      description: "Включите этот блок, если сайт представляет товары или отдельные продуктовые предложения.",
+      items: [
+        { title: "Продукт 01", text: "Краткое описание назначения, состава или ключевой особенности.", meta: "PRODUCT", href: "" },
+        { title: "Продукт 02", text: "Краткое описание назначения, состава или ключевой особенности.", meta: "PRODUCT", href: "" },
+      ],
+    },
+    {
       enabled: true,
       type: "projects",
       id: "projects",
