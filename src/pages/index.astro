@@ -3,7 +3,7 @@ import { siteConfig } from "../config/site";
 import SectionRenderer from "../components/SectionRenderer.astro";
 
 const { site, brand, navigation, hero, contact, footer } = siteConfig;
-const title = site.name;
+const title = site.title;
 const description = site.description;
 const canonicalUrl = new URL("/", site.url).toString();
 const isDark = site.theme === "dark";
@@ -64,7 +64,7 @@ const contactLinks = [
           {contact.enabled && <a href="#contact">Контакты</a>}
         </div>
       </details>
-      {contact.enabled && <a class="header-link" href="#contact"><span>Связаться</span><span aria-hidden="true">↗</span></a>}
+      {contact.enabled && <a class="header-link" href="#contact"><span>{contact.ctaLabel}</span><span aria-hidden="true">↗</span></a>}
     </header>
 
     <main id="main-content" tabindex="-1">
