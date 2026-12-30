@@ -1,6 +1,6 @@
 /**
  * Единственная точка редактирования контента и внешнего вида сайта.
- * Для нового проекта измените этот файл и public/favicon.svg / PWA icons.
+ * Для нового проекта измените этот файл; favicon и PWA icons генерируются автоматически из brand и site settings.
  */
 export const siteConfig = {
   site: {
