@@ -1,4 +1,4 @@
-const CACHE_NAME = "site-shell-v4";
+const CACHE_NAME = "site-shell-v5";
 const APP_SHELL = [
   "/",
   "/offline.html",
@@ -9,6 +9,7 @@ const APP_SHELL = [
   "/pwa-192.svg",
   "/pwa-512.svg"
 ];
+const CACHEABLE_ASSET = /\.(?:css|js|svg)$/i;
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
@@ -32,12 +33,23 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   const request = event.request;
-  if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
+  if (request.method !== "GET") return;
+
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
 
   if (request.mode === "navigate") {
-    event.respondWith(fetch(request).catch(async () => (await caches.match(request)) || caches.match("/offline.html")));
+    event.respondWith(
+      fetch(request).catch(async () =>
+        (await caches.match(request)) || caches.match("/offline.html"),
+      ),
+    );
     return;
   }
+
+  // Keep runtime caching deliberately narrow: no HTML, API responses,
+  // query-driven endpoints, user data or arbitrary images.
+  if (!CACHEABLE_ASSET.test(url.pathname)) return;
 
   const refresh = fetch(request).then(async (response) => {
     if (response.ok && response.type === "basic") {
@@ -46,8 +58,12 @@ self.addEventListener("fetch", (event) => {
     }
     return response;
   });
+
+  // Refresh cached assets in the background; use the cached copy immediately.
   event.waitUntil(refresh.then(() => undefined).catch(() => {}));
-  event.respondWith(caches.match(request).then((cached) => cached || refresh).catch(() => {
-    return new Response("", { status: 503, statusText: "Offline" });
-  }));
+  event.respondWith(
+    caches.open(CACHE_NAME)
+      .then(async (cache) => (await cache.match(request)) || refresh)
+      .catch(() => new Response("", { status: 503, statusText: "Offline" })),
+  );
 });
