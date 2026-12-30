@@ -48,7 +48,7 @@ const contactLinks = [
     <title>{title}</title>
     <script type="application/ld+json" set:html={JSON.stringify(schema)}></script>
   </head>
-  <body data-theme={site.theme} data-accent={site.accent} style={`--site-bg:${isDark ? "#111315" : "#f5f5f2"};--site-surface:${isDark ? "#171a1d" : "#ffffff"};--site-text:${isDark ? "#e8e9e7" : "#171a1d"};--site-muted:${isDark ? "#a4aaad" : "#5c6266"};--site-line:${isDark ? "#30363b" : "#d9ddda"};--site-accent:${site.accent === "red" ? "#e45b4f" : site.accent === "blue" ? "#5b8def" : site.accent === "green" ? "#4c9a75" : site.accent}`}>
+  <body data-theme={site.theme} data-accent={site.accent}>
     <a class="skip-link" href="#main-content">К содержанию</a>
     <header class="site-header" id="top">
       <a class="brand" href="#top" aria-label={`${site.name} — главная`}>
