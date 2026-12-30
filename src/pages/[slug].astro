@@ -16,7 +16,7 @@ export function getStaticPaths() {
 const { page } = Astro.props as { page: (typeof siteConfig.pages)[number] };
 const sectionIds = new Set<string>(page.sectionIds);
 const sections = siteConfig.sections.filter((section) => section.enabled && sectionIds.has(section.id));
-const canonicalPath = \`/\${page.slug}/\`;
+const canonicalPath = "/" + page.slug + "/";
 const breadcrumbs = [
   { label: "Главная", path: "/" },
   { label: page.label, path: canonicalPath },
