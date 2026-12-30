@@ -70,6 +70,9 @@ const imageType = /\.png(?:\?|$)/i.test(socialImage) ? "image/png" : /\.(?:jpe?g
 <meta name="theme-color" content={site.themeColor} />
 <meta name="color-scheme" content={site.theme === "dark" ? "dark" : "light"} />
 <meta name="site-environment" content={site.status} />
+{site.verification.google && <meta name="google-site-verification" content={site.verification.google} />}
+{site.verification.bing && <meta name="msvalidate.01" content={site.verification.bing} />}
+{site.verification.yandex && <meta name="yandex-verification" content={site.verification.yandex} />}
 <meta name="robots" content={site.status === "production" ? "index, follow, max-image-preview:large" : "noindex, nofollow"} />
 <link rel="canonical" href={canonicalUrl} />
 <link rel="sitemap" href="/sitemap-index.xml" />
