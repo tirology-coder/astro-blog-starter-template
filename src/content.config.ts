@@ -13,9 +13,14 @@ const blog = defineCollection({
     authorUrl: z.string().url().optional(),
     image: z.string().startsWith("/").optional(),
     imageAlt: z.string().optional(),
+    imageWidth: z.number().int().positive().optional(),
+    imageHeight: z.number().int().positive().optional(),
     draft: z.boolean().default(false),
     tags: z.array(z.string()).default([]),
-  }),
+  }).refine(
+    (data) => (data.imageWidth === undefined) === (data.imageHeight === undefined),
+    { message: "imageWidth and imageHeight must be provided together", path: ["imageWidth"] },
+  ),
 });
 
 export const collections = { blog };
