@@ -5,6 +5,7 @@
 export const siteConfig = {
   site: {
     name: "Northline Studio",
+    title: "Northline Studio — независимая цифровая студия",
     shortName: "Northline",
     description: "Независимая студия цифровых решений. Услуги, проекты и контакты.",
     language: "ru",
@@ -107,7 +108,7 @@ export const siteConfig = {
     telegram: "",
     website: "",
     address: "",
-    ctaLabel: "Написать на email",
+    ctaLabel: "Связаться",
   },
   footer: {
     note: "КРАТКОЕ ОПИСАНИЕ ПРОЕКТА",
