@@ -39,6 +39,7 @@ export const siteConfig = {
   },
   sections: [
     {
+      enabled: true,
       type: "intro",
       id: "about",
       eyebrow: "ПОДХОД",
@@ -47,6 +48,7 @@ export const siteConfig = {
       points: ["Понятная специализация", "Прозрачный процесс", "Результат без лишней сложности"],
     },
     {
+      enabled: true,
       type: "services",
       id: "services",
       eyebrow: "НАПРАВЛЕНИЯ",
@@ -59,6 +61,7 @@ export const siteConfig = {
       ],
     },
     {
+      enabled: true,
       type: "projects",
       id: "projects",
       eyebrow: "ПРИМЕРЫ РАБОТЫ",
@@ -70,6 +73,7 @@ export const siteConfig = {
       ],
     },
     {
+      enabled: true,
       type: "process",
       id: "process",
       eyebrow: "ПРОЦЕСС",
@@ -81,6 +85,7 @@ export const siteConfig = {
       ],
     },
     {
+      enabled: true,
       type: "faq",
       id: "faq",
       eyebrow: "FAQ",
