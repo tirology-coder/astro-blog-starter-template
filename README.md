@@ -13,6 +13,9 @@ The default structure is:
 - `/blog/` — article index;
 - `/blog/<slug>/` — one page per published article.
 
+
+An optional single-level dropdown is already supported in `siteConfig.dropdown`. It is disabled and empty by default; populate it with links when needed. It does not generate additional pages.
+
 Edit the small number of fixed pages in `src/config/site.ts`. Add articles as Markdown files in `src/content/blog/` (optional MDX is supported when a richer article layout is genuinely needed). Required frontmatter: `title`, `description` (at least 40 characters) and `pubDate`. Optional fields: `updatedDate`, `author`, `authorUrl`, `image`, `imageAlt`, `tags` and `draft`. Article `image` paths must point to local assets under `public/`; use a 1200×630 image when it is also used as the social preview. Drafts and future-dated posts are excluded from public pages and RSS.
 
 ## Included publishing and discovery
@@ -58,5 +61,8 @@ npm audit
 
 ## Deploy
 Set the real canonical origin in `src/config/site.ts` before publishing. The same value configures canonical metadata, sitemap, robots.txt and RSS URLs. Set `site.status` to `production` only after the launch checklist is complete.
+
+### 24-hour prompt-to-live target
+The standard workflow is designed to publish within 24 hours when the Cloudflare account, GitHub connection, domain access and launch-critical business facts are ready. AI prepares verified content and configuration; CI builds and validates the site; the connected Cloudflare Workers deployment publishes the branch. Missing facts, account approvals, domain/DNS work and third-party outages are external blockers. Never invent facts or bypass validation to meet the target.
 
 See [AGENTS.md](./AGENTS.md) and [AI_AUDIT.md](./AI_AUDIT.md) for implementation and verification rules.
