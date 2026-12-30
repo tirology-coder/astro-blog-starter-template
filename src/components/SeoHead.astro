@@ -24,7 +24,7 @@ const breadcrumbId = `${canonicalUrl}#breadcrumb`;
 const graph: Record<string, unknown>[] = [
   {
     ...site.schema,
-    "@id": `${origin}/#organization`,
+    "@id": `${origin}/#entity`,
     "@type": site.schema["@type"] || "Organization",
     name: site.name,
     description: site.description,
@@ -36,7 +36,7 @@ const graph: Record<string, unknown>[] = [
     url: `${origin}/`,
     name: site.name,
     inLanguage: site.language,
-    publisher: { "@id": `${origin}/#organization` },
+    publisher: { "@id": `${origin}/#entity` },
   },
   {
     ...pageSchema,
@@ -63,7 +63,7 @@ if (breadcrumbs.length) {
   });
 }
 const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
-const imageType = /\.png(?:\?|$)/i.test(socialImage) ? "image/png" : /\.(?:jpe?g)(?:\?|$)/i.test(socialImage) ? "image/jpeg" : "image/svg+xml";
+const imageType = /\.png(?:\?|$)/i.test(socialImage) ? "image/png" : /\.(?:jpe?g)(?:\?|$)/i.test(socialImage) ? "image/jpeg" : /\.webp(?:\?|$)/i.test(socialImage) ? "image/webp" : "image/svg+xml";
 ---
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
