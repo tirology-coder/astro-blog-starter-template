@@ -76,6 +76,12 @@ for (const path of htmlFiles) {
 
   const anchors = [...html.matchAll(/href=["']#([^"']+)["']/g)].map((match) => match[1]);
   for (const target of anchors) if (!ids.includes(target)) fail(name + ": anchor target #" + target + " does not exist");
+  const localReferences = [...html.matchAll(/(?:href|src)=["'](\/(?!\/)[^"']*)["']/g)].map((match) => match[1]);
+  for (const reference of localReferences) {
+    const pathname = reference.split(/[?#]/, 1)[0];
+    const target = pathname === "/" ? "index.html" : /\.[a-z0-9]+$/i.test(pathname) ? pathname.slice(1) : pathname.replace(/^\//, "").replace(/\/$/, "") + "/index.html";
+    if (!existsSync(file(target))) fail(name + ": local asset or route does not exist: " + reference);
+  }
 
   const jsonLd = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
   if (jsonLd.length !== 1) fail(name + ": expected exactly one JSON-LD block");
