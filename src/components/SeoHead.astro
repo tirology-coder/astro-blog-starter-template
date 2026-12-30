@@ -62,7 +62,7 @@ if (breadcrumbs.length) {
   });
 }
 const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
-const imageType = /\.png(?:\?|$)/i.test(site.social.image) ? "image/png" : /\.(?:jpe?g)(?:\?|$)/i.test(site.social.image) ? "image/jpeg" : "image/svg+xml";
+const imageType = /\.png(?:\?|$)/i.test(socialImage) ? "image/png" : /\.(?:jpe?g)(?:\?|$)/i.test(socialImage) ? "image/jpeg" : "image/svg+xml";
 ---
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
