@@ -1,73 +1,21 @@
 ---
 import { siteConfig } from "../config/site";
+import SeoHead from "../components/SeoHead.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import ContactSection from "../components/ContactSection.astro";
 import SectionRenderer from "../components/SectionRenderer.astro";
 
-const { site, brand, navigation, hero, contact, footer } = siteConfig;
-const title = site.title;
-const description = site.description;
-const canonicalUrl = new URL("/", site.url).toString();
-const isDark = site.theme === "dark";
-const ogLocale = site.language === "ru" ? "ru_RU" : /^[a-z]{2}-[A-Z]{2}$/.test(site.language) ? site.language.replace("-", "_") : undefined;
-const schema = {
-  ...site.schema,
-  "@context": "https://schema.org",
-  name: site.name,
-  description,
-  url: canonicalUrl,
-};
-const jsonLd = JSON.stringify(schema).replace(/</g, "\\u003c");
-const contactLinks = [
-  contact.email ? { label: "Email", value: contact.email, href: `mailto:${contact.email}` } : null,
-  contact.phone ? { label: "Телефон", value: contact.phone, href: `tel:${contact.phone.replace(/[^+\d]/g, "")}` } : null,
-  contact.telegram ? { label: "Telegram", value: contact.telegram.replace(/^https?:\/\//, ""), href: contact.telegram.startsWith("http") ? contact.telegram : `https://t.me/${contact.telegram.replace(/^@/, "")}` } : null,
-  contact.website ? { label: "Сайт", value: contact.website.replace(/^https?:\/\//, ""), href: contact.website.startsWith("http") ? contact.website : `https://${contact.website}` } : null,
-].filter((item) => item !== null);
+const { site, brand, hero } = siteConfig;
 ---
 <!doctype html>
 <html lang={site.language}>
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content={site.themeColor} />
-    <meta name="color-scheme" content={isDark ? "dark" : "light"} />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
-    <link rel="canonical" href={canonicalUrl} />
-    <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="stylesheet" href="/site.css" />
-    <meta name="description" content={description} />
-    <meta property="og:type" content="website" />
-    {ogLocale && <meta property="og:locale" content={ogLocale} />}
-    <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:site_name" content={site.name} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <title>{title}</title>
-    <script type="application/ld+json" set:html={jsonLd}></script>
+    <SeoHead pageTitle={site.title} description={site.description} canonicalPath="/" schemaType="WebPage" />
   </head>
   <body data-theme={site.theme} data-accent={site.accent}>
     <a class="skip-link" href="#main-content">К содержанию</a>
-    <header class="site-header" id="top">
-      <a class="brand" href="#top" aria-label={`${site.name} — главная`}>
-        <span class="brand-mark">{brand.mark}</span><span>{brand.name}</span>
-      </a>
-      <nav class="desktop-nav" aria-label="Основная навигация">
-        {navigation.map((item) => <a href={item.href}>{item.label}</a>)}
-      </nav>
-      <details class="mobile-menu">
-        <summary aria-label="Открыть навигацию"><span>МЕНЮ</span><span aria-hidden="true">+</span></summary>
-        <div class="mobile-menu-panel">
-          {navigation.map((item) => <a href={item.href}>{item.label}</a>)}
-          {contact.enabled && <a href="#contact">Контакты</a>}
-        </div>
-      </details>
-      {contact.enabled && <a class="header-link" href="#contact"><span>{contact.ctaLabel}</span><span aria-hidden="true">↗</span></a>}
-    </header>
-
+    <SiteHeader activePath="/" />
     <main id="main-content" tabindex="-1">
       <section class="hero" aria-labelledby="page-title">
         <div class="hero-copy">
@@ -88,36 +36,10 @@ const contactLinks = [
           </ol>
         </aside>
       </section>
-
       {siteConfig.sections.filter((section) => section.enabled).map((section) => <SectionRenderer section={section} />)}
-
-      {contact.enabled && (
-        <section class="contact-section" id={contact.id} aria-labelledby="contact-title">
-          <div class="contact-copy">
-            <p class="eyebrow">{contact.eyebrow}</p>
-            <h2 id="contact-title">{contact.title}</h2>
-            <p>{contact.description}</p>
-            {contact.address && <p class="contact-address">{contact.address}</p>}
-          </div>
-          <div class="contact-panel">
-            {contactLinks.length > 0 ? (
-              <ul class="contact-list">
-                {contactLinks.map((item) => <li><span>{item.label}</span><a href={item.href}>{item.value}<span aria-hidden="true">↗</span></a></li>)}
-              </ul>
-            ) : (
-              <p class="contact-empty">Добавьте email, телефон, Telegram или адрес сайта в <code>src/config/site.ts</code>. Пустые каналы связи не публикуются.</p>
-            )}
-          </div>
-        </section>
-      )}
+      <ContactSection />
     </main>
-
-    <footer class="site-footer">
-      <a class="brand" href="#top"><span class="brand-mark">{brand.mark}</span><span>{brand.name}</span></a>
-      <span>{footer.note}</span>
-      <a href="#top">НАВЕРХ ↑</a>
-      <span class="copyright">{footer.copyright}</span>
-    </footer>
+    <SiteFooter />
     <script src="/app.js" defer></script>
   </body>
 </html>
