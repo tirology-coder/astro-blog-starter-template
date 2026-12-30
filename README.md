@@ -1,67 +1,31 @@
-# АВТОПОДБОР HU
+# Universal Astro PWA Starter
 
-Независимая проверка конкретного подержанного автомобиля перед покупкой в Венгрии.
+A lightweight, config-driven website starter for business pages, services, products and portfolios.
 
-Сайт объясняет состав технического осмотра, порядок согласования и ограничения проверки. Это не услуга поиска автомобиля с нуля и не юридическая экспертиза сделки.
+## Edit one file
+Start with `src/config/site.ts`. It controls the site identity, description, language, canonical URL, theme, brand, navigation, hero, content sections, contacts and footer. Components, SEO metadata, JSON-LD, robots.txt and the PWA manifest are generated from this configuration. Replace all sample copy and brand assets before production.
 
-## Технологии
+## Stack
+- Astro static output + TypeScript
+- External CSS and minimal progressive JavaScript
+- PWA manifest, service worker and offline fallback
+- Cloudflare Worker static assets
+- GitHub validation workflow
 
-- Astro 7.5.3
-- Cloudflare Workers через `@astrojs/cloudflare` 15.0.1
-- Cloudflare CLI `cf` и `@cloudflare/vite-plugin`
-- TypeScript 7.1.2
-- Node.js 22.19+
-- Адаптивная вёрстка без внешних изображений и веб-шрифтов
-- Русский язык
+No CMS, database or server-side application is required.
 
-Точные версии зависимостей закреплены в `package.json` и `package-lock.json`.
+## Local development
+Requires Node.js 22.19+.
 
-## Локальная разработка
-
-```bash
+```sh
 npm ci
 npm run dev
-```
-
-## Проверка перед изменениями
-
-```bash
 npm run check
 node scripts/smoke-worker.mjs
 npm audit
 ```
 
-`npm run check` выполняет Astro build, проверку целостности HTML, TypeScript и `cf deploy --dry-run`. Smoke-тест запускает локальный Cloudflare runtime и проверяет HTTP-ответ главной, внешний `app.js` и пользовательскую 404-страницу. Совместимость собранного HTML с CSP и содержимое `_headers` отдельно проверяет `scripts/validate-site.mjs`; dev-сервер может внедрять Vite `<style>` для HMR. Команды не публикуют Worker и не меняют production-трафик.
+## Deploy
+Set the real canonical origin in `src/config/site.ts` before publishing. The same value configures Astro sitemap generation, canonical metadata and robots.txt. Connect the repository to the configured Cloudflare deployment process.
 
-## Сборка и предпросмотр
-
-```bash
-npm run build
-npm run preview
-```
-
-Cloudflare Worker build output создаётся в `.cloudflare/output/v1/`; `dist/` используется как промежуточный каталог Astro.
-
-## Публикация
-
-Проект использует Cloudflare Worker `astro-blog-starter-template`. Конфигурация Worker находится в `cloudflare.config.ts`; production-публикация выполняется через `cf deploy` только отдельной командой. GitHub Actions запускает проверки и dry-run, но не выполняет production deploy.
-
-Публичный адрес и canonical URL остаются на workers.dev до подключения собственного домена.
-
-## Структура
-
-- `src/pages/index.astro` — главная страница и её стили.
-- `src/pages/404.astro` — собственная 404-страница.
-- `public/favicon.svg` — фирменный знак HU.
-- `public/_headers` — security headers для Cloudflare Assets.
-- `public/app.js` — same-origin клиентская логика.
-- `scripts/validate-site.mjs` — проверки сгенерированного сайта.
-- `scripts/smoke-worker.mjs` — локальная HTTP-проверка Worker.
-- `astro.config.mjs` — конфигурация Astro и Cloudflare adapter.
-- `cloudflare.config.ts` — конфигурация Cloudflare Worker.
-- `AGENTS.md` — обязательные правила разработки и проверки.
-- `STYLE_PROMPT.md` — визуальная система и редакционный бриф.
-
-## Продуктовые ограничения
-
-Не добавлять фиктивные контакты, тарифы, отзывы, сроки, кейсы или результаты осмотров. Не представлять макет отчёта как реальный документ. Канал связи и коммерческие условия публикуются только после фактического подтверждения.
+See [AGENTS.md](./AGENTS.md) for implementation and validation rules.
