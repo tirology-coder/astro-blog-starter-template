@@ -28,6 +28,17 @@ const walk = (directory) => readdirSync(directory, { withFileTypes: true }).flat
   const path = join(directory, entry.name);
   return entry.isDirectory() ? walk(path) : [path];
 });
+const contentDir = resolve("src/content/blog");
+if (existsSync(contentDir)) {
+  for (const path of walk(contentDir).filter((entry) => /\.(?:md|mdx)$/i.test(entry))) {
+    const source = readFileSync(path, "utf8");
+    const imagePath = source.match(/^image:\s*["']?(\/[^"'\r\n]+)["']?\s*$/m)?.[1];
+    if (imagePath && !existsSync(resolve("public", imagePath.slice(1)))) {
+      fail(relative(contentDir, path) + ": article image asset does not exist in public: " + imagePath);
+    }
+  }
+}
+
 const htmlFiles = walk(assetsDir).filter((path) =>
   path.endsWith(".html") && !["404.html", "offline.html"].includes(relative(assetsDir, path))
 );
