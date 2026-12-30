@@ -35,6 +35,7 @@ if (htmlFiles.length < 5) fail("expected homepage, services, about, contact and 
 for (const path of htmlFiles) {
   const name = relative(assetsDir, path);
   const html = readFileSync(path, "utf8");
+  if (siteStatus === "demo" && !/name=["\x27]robots["\x27][^>]*noindex, nofollow/i.test(html)) fail(`${name}: demo pages must be noindex, nofollow`);
   const count = (pattern) => [...html.matchAll(pattern)].length;
   const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
   const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
