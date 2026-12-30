@@ -13,7 +13,7 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat(site.language, { day:
 <!doctype html>
 <html lang={site.language}>
   <head>
-    <SeoHead pageTitle={blog.title} description={blog.description} canonicalPath="/blog/" schemaType="Blog" />
+    <SeoHead pageTitle={blog.title} description={blog.description} canonicalPath="/blog/" schemaType="Blog" breadcrumbs={[{ label: "Главная", path: "/" }, { label: "Блог", path: "/blog/" }]} />
   </head>
   <body data-theme={site.theme} data-accent={site.accent}>
     <a class="skip-link" href="#main-content">К содержанию</a>
