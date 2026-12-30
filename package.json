@@ -1,6 +1,6 @@
 {
-  "name": "autopodbor-hu",
-  "description": "Независимая проверка подержанных автомобилей перед покупкой в Венгрии.",
+  "name": "universal-astro-pwa-starter",
+  "description": "Config-driven static Astro PWA starter for business, service, product and portfolio websites.",
   "dependencies": {
     "@astrojs/cloudflare": "^15.0.1",
     "@astrojs/mdx": "8.2.1",
