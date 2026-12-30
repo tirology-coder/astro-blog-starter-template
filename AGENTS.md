@@ -26,6 +26,9 @@ Manifest generated from config. Service worker is progressive enhancement and mu
 ## Accessibility and responsive design
 Mobile-first, no horizontal overflow at 320px and 375px, keyboard-operable navigation, visible focus, skip link and reduced-motion support. Keep text readable and contrast adequate. Every interactive control must work.
 
+## Independent AI audits
+For a reproducible, evidence-based repository, runtime, PWA, security, accessibility and SEO audit, follow [`AI_AUDIT.md`](./AI_AUDIT.md). Read it before beginning an independent audit. It defines the audit layers, verification limits, evidence requirements, severity levels and change-control rules. Keep template technical SEO separate from the SEO/content performance of a deployed site.
+
 ## Validation
 Run `npm ci`, `npm run check`, `node scripts/smoke-worker.mjs`, and `npm audit`. Inspect generated HTML, manifest, robots, sitemap, 404, CSP and PWA assets. Do not claim visual or production verification without actually performing it.
 
