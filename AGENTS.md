@@ -22,7 +22,7 @@ Reusable, config-driven static site for business and personal websites with a co
 AI handles market research, search intent, keyword selection, content strategy, article drafting, fact checking and editorial audits. The Astro template renders the supplied content and implements minimum technical plumbing. Do not build an SEO engine, dashboard, scoring system, keyword database, analytics platform or manual SEO workflow.
 
 ## Production and trust
-The default `site.status` is `demo`; generated pages must be `noindex, nofollow` until the real site is ready. Before production, replace sample facts and content, set the canonical HTTPS origin, configure contact channels and social images, verify article facts and complete the launch checks. Never invent reviews, customers, case studies, metrics, prices, contact details, certifications or guarantees.
+The default `site.status` is `demo`; generated pages must be `noindex, nofollow` until the real site is ready. Before production, replace sample facts and content, set the canonical HTTPS origin, configure contact channels, publish at least one useful article, supply a real raster social image and verify article facts. Never invent reviews, customers, case studies, metrics, prices, contact details, certifications or guarantees.
 
 ## Architecture
 - Astro static output + TypeScript.
