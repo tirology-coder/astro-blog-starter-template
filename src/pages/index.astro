@@ -9,8 +9,8 @@ const canonicalUrl = new URL("/", site.url).toString();
 const isDark = site.theme === "dark";
 const ogLocale = site.language === "ru" ? "ru_RU" : /^[a-z]{2}-[A-Z]{2}$/.test(site.language) ? site.language.replace("-", "_") : undefined;
 const schema = {
-  "@context": "https://schema.org",
   ...site.schema,
+  "@context": "https://schema.org",
   name: site.name,
   description,
   url: canonicalUrl,
