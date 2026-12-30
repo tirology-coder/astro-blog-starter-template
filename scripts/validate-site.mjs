@@ -135,10 +135,10 @@ if (!existsSync(file("sitemap-index.xml"))) {
   fail("sitemap index missing");
 } else {
   const sitemapIndex = readFileSync(file("sitemap-index.xml"), "utf8");
-  const extractLocs = (xml) => [...xml.matchAll(/<loc>\\s*([^<]+?)\\s*<\\/loc>/gi)]
+  const extractLocs = (xml) => [...xml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)]
     .map((match) => match[1].replace(/&amp;/g, "&").trim());
   const sitemapFiles = [];
-  if (/<sitemapindex\\b/i.test(sitemapIndex)) {
+  if (/<sitemapindex\b/i.test(sitemapIndex)) {
     const indexLocs = extractLocs(sitemapIndex);
     if (!indexLocs.length) fail("sitemap index must reference at least one sitemap file");
     for (const location of indexLocs) {
@@ -151,14 +151,14 @@ if (!existsSync(file("sitemap-index.xml"))) {
         fail("sitemap index contains an invalid sitemap URL: " + location);
         continue;
       }
-      const target = resolve(assetsDir, pathname.replace(/^\\//, ""));
+      const target = resolve(assetsDir, pathname.replace(/^\//, ""));
       if (!target.startsWith(assetsDir + "/") || !existsSync(target)) {
         fail("sitemap index references a missing or unsafe sitemap file: " + location);
         continue;
       }
       sitemapFiles.push({ location, content: readFileSync(target, "utf8") });
     }
-  } else if (/<urlset\\b/i.test(sitemapIndex)) {
+  } else if (/<urlset\b/i.test(sitemapIndex)) {
     sitemapFiles.push({ location: "sitemap-index.xml", content: sitemapIndex });
   } else {
     fail("sitemap index must contain sitemapindex or urlset XML");
@@ -166,7 +166,7 @@ if (!existsSync(file("sitemap-index.xml"))) {
 
   const sitemapUrls = new Set();
   for (const sitemapFile of sitemapFiles) {
-    if (!/<urlset\\b/i.test(sitemapFile.content)) {
+    if (!/<urlset\b/i.test(sitemapFile.content)) {
       fail("referenced sitemap is not a valid urlset: " + sitemapFile.location);
       continue;
     }
