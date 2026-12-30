@@ -3,6 +3,8 @@ import { siteConfig } from "../config/site";
 
 export const prerender = true;
 
+const size = 512;
+
 const xmlEntities: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" };
 const xmlEscape = (value: string) => value.replace(/[&<>"']/g, (char) => xmlEntities[char] ?? char);
 
