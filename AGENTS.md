@@ -1,129 +1,33 @@
-# Product UI & Content Rules — АВТОПОДБОР HU
+# Universal Astro PWA Template
 
-Стандарт обязателен для всех новых страниц, компонентов, текстов и изменений интерфейса. Применять при генерации кода и проверке каждого PR.
+## Purpose
+Reusable config-driven static site for business and personal landing pages, services, products and portfolios. The site must remain fast, accessible, SEO-friendly and usable without JavaScript.
 
-## 1. Продуктовая позиция
+## Single editing point
+All project-specific content and presentation settings belong in `src/config/site.ts`: identity, description, language, canonical origin, theme, brand, navigation, hero, ordered content sections, contact channels and footer. Components, metadata, JSON-LD, robots.txt and manifest are generated from this configuration. New projects should normally require editing this file and replacing public brand assets.
 
-- Продукт: независимая проверка конкретного подержанного автомобиля перед покупкой в Венгрии.
-- Клиент уже нашёл автомобиль; услуга не позиционируется как поиск машины с нуля.
-- Сначала объяснять результат услуги, состав проверки и ограничения. Не продавать абстрактные преимущества.
-- Язык: русский. Формулировки короткие, конкретные и понятные неспециалисту.
+## Architecture
+- Astro static output + TypeScript.
+- External CSS; strict CSP disallows inline styles and executable inline scripts.
+- Minimal progressive JavaScript; core content works without it.
+- No required CMS, database, account system or external font dependency.
+- Cloudflare Worker configuration remains in `cloudflare.config.ts`.
+- Astro canonical origin is sourced from the central site config.
 
-## 2. Запрещено
+## Content and trust
+Never invent reviews, customers, case studies, metrics, prices, contact details, certifications or guarantees. Replace sample copy before production. Contact methods render only when configured. Use semantic HTML, one H1, ordered headings, descriptive links and useful image alt text. JSON-LD must describe only the configured entity and supported properties.
 
-- Рекламные штампы: «индивидуальный подход», «команда профессионалов», «лучшее качество», «полный контроль», «без риска», «под ключ» и аналогичные обещания без проверяемого содержания.
-- Выдуманные отзывы, кейсы, автомобили, дефекты, цены, сроки, пробеги, проценты, гарантии, квалификации и результаты.
-- Фиктивные контакты, номера телефонов, адреса, домены и ссылки.
-- Декоративные блоки с нумерацией 01/02/03 без полезных данных.
-- Большие hero-баннеры, стоковые фотографии, градиентные пятна, абстрактные иллюстрации и декоративная анимация.
-- Пустые секции «Преимущества» и «Отзывы», SEO-тексты ради объёма и блогерская подача.
+## SEO
+Unique title and useful description, absolute canonical, Open Graph/Twitter metadata, generated sitemap and robots.txt, generic JSON-LD, correct language, crawlable links and real 404. Do not promise rankings: useful content, competition and reputation also matter.
 
-## 3. Первый экран
+## PWA
+Manifest generated from config. Service worker is progressive enhancement and must not block core site functionality. Cache same-origin app shell/static assets and provide offline navigation fallback. Version cache when changing strategy or shell assets. Never cache cross-origin or non-GET requests.
 
-В пределах первого экрана пользователь должен понять:
-1. Что проверяется: конкретный подержанный автомобиль до покупки.
-2. Что получает клиент: только фактически подтверждённый перечень результатов проверки.
-3. Где оказывается услуга: Венгрия.
-4. Как перейти к следующему действию: реальный канал связи, когда он предоставлен, либо рабочая внутренняя ссылка на описание процесса.
+## Accessibility and responsive design
+Mobile-first, no horizontal overflow at 320px and 375px, keyboard-operable navigation, visible focus, skip link and reduced-motion support. Keep text readable and contrast adequate. Every interactive control must work.
 
-Рядом показывать компактный UI-артефакт: структуру отчёта, чек-лист осмотра, фрагмент журнала или статус проверки.
+## Validation
+Run `npm ci`, `npm run check`, `node scripts/smoke-worker.mjs`, and `npm audit`. Inspect generated HTML, manifest, robots, sitemap, 404, CSP and PWA assets. Do not claim visual or production verification without actually performing it.
 
-Если реальные данные ещё не предоставлены:
-- не имитировать завершённую проверку;
-- явно подписывать макет как «структура отчёта» или «пример полей»;
-- использовать нейтральные состояния вроде «не проверено» / «данные не внесены»;
-- не показывать выдуманные значения.
-
-Контактный канал, цены и сроки не заполнять догадками. До их подтверждения не создавать фиктивных CTA.
-
-## 4. Контент и доказательства
-
-Предпочтительные форматы:
-- чек-листы с конкретными пунктами проверки;
-- таблицы параметров и результатов;
-- журнал изменений в стиле changelog;
-- карточки реальных случаев;
-- фрагменты отчёта с пояснением статуса и источника данных.
-
-Публиковать кейс только при наличии исходных данных и разрешения на раскрытие информации. Персональные данные, VIN, номера регистрации и данные владельцев не публиковать. Если реальных кейсов нет, показывать процесс или структуру отчёта, а не выдуманную ленту.
-
-## 5. Визуальная система
-
-- Референсы: Anduril — инженерная строгость; Substack — спокойная читаемость отчётов; Linear — плотность интерфейса и статусная дисциплина.
-- Product-first, не marketing-first.
-- Строгая сетка, ясная иерархия, компактные блоки.
-- Тонкие границы 1px; тени использовать только при функциональной необходимости.
-- Не более одного акцентного цвета.
-- Приоритет контрасту и читаемости.
-- Моноширинный шрифт использовать для кодов, статусов, технических меток и журналов, не для длинного текста.
-
-## 6. Адаптивность и доступность
-
-- Проверять ширину 375px без горизонтальной прокрутки.
-- Таблицы на узких экранах преобразовывать в читаемые карточки или компактные строки; не уменьшать текст до нечитаемого размера.
-- Сохранять семантические заголовки, корректные landmarks, видимый focus, доступные подписи элементов управления и достаточный контраст.
-- Ссылки должны вести к существующим разделам или реальным адресам.
-- Не добавлять интерактивные элементы, которые ничего не делают.
-
-## 7. Тон и редактура
-
-- Сухой, честный, инженерный.
-- Короткие предложения и абзацы.
-- Называть ограничения прямо.
-- Разделять факт, результат проверки и предположение.
-- Указывать, что именно проверено и каким способом, если это известно.
-- Удалять повторения и текст, не помогающий принять решение.
-
-## 8. Технические ограничения проекта
-
-- Стек: Astro 7.5.3, `@astrojs/cloudflare` 15.0.1, Cloudflare CLI `cf` и `@cloudflare/vite-plugin`; Worker configuration is in `cloudflare.config.ts`.
-- Не откатывать Astro или Cloudflare adapter на уязвимые major-линии.
-- Не менять платформу, Worker, маршруты и процесс публикации без обоснованной необходимости.
-- Не добавлять зависимости, CMS, базы данных, формы или серверные функции без конкретной задачи и подтверждённой пользы.
-- Использовать существующие компоненты и стили; новые компоненты делать переиспользуемыми только там, где это оправдано.
-- Не добавлять изображения, если они не несут информационной ценности.
-
-## 9. Проверка перед PR
-
-PR не готов, пока не выполнены применимые проверки:
-- [ ] Первый экран ясно объясняет услугу и следующий шаг.
-- [ ] Все факты, цифры, кейсы и ссылки подтверждены.
-- [ ] Нет рекламных штампов, заглушек и фиктивных данных.
-- [ ] Каждый блок несёт конкретную информацию или функцию.
-- [ ] На ширине 375px нет горизонтальной прокрутки.
-- [ ] Проверены контраст, клавиатурная навигация, focus и семантика.
-- [ ] Ссылки и элементы управления работают.
-- [ ] `npm ci` проходит на lockfile.
-- [ ] `npm run check` проходит: Astro build, site validation, TypeScript и `cf deploy --dry-run`.
-- [ ] `node scripts/smoke-worker.mjs` проверяет локальные HTTP-ответы home, app.js и 404.
-- [ ] `scripts/validate-site.mjs` проверяет production build: отсутствие inline CSS/JS, CSP и security headers в Cloudflare assets.
-- [ ] `npm audit` не сообщает об известных уязвимостях.
-- [ ] Production deployment и DNS не считаются выполненными без отдельной проверки.
-
-## 10. Формат описания изменений
-
-Описывать изменения как GitHub/Linear changelog:
-
-### Changed
-- Что именно изменено.
-
-### Evidence
-- Какой файл, компонент, маршрут или проверка подтверждает изменение.
-
-### Validation
-- Какие команды или проверки выполнены и каков результат.
-
-### Not verified
-- Что осталось непроверенным, включая production deployment, если он не подтверждён.
-
-Не писать «готово», «работает» или «опубликовано» без соответствующей проверки.
-
-## 11. Типографика и визуальные референсы
-
-- Для кириллицы по умолчанию использовать системный стек: `"Helvetica Neue", Helvetica, Arial, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif`. Моноширинный стек: `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace`.
-- Не подключать веб-шрифты, пока не проверены кириллические глифы, начертания и фактический рендер. Не использовать искусственное сжатие и чрезмерный отрицательный letter-spacing.
-- Основной текст: 60–70ch и line-height 1.55–1.65. Технические метки: 10–12px и умеренный letter-spacing. Цены, пробеги, годы, даты и ID — `font-variant-numeric: tabular-nums`.
-- Геометрия 0–6px, hairline 1px, один основной акцент. Семантические статусы показывать только при наличии реальных данных.
-- Первый этап визуальной переработки ограничен первым экраном и CSS-токенами. Не добавлять кейсы, цены, сроки, телефон или Telegram без подтверждения. Структуру отчёта подписывать как макет.
-- Кейс-ленту создавать только из реальных осмотров с разрешением на публикацию.
-- Подробный исполняемый бриф находится в `STYLE_PROMPT.md` и обязателен для визуальных изменений.
+## Change report
+Use Changed / Evidence / Validation / Not verified. Do not claim success beyond evidence.
