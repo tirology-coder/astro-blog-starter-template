@@ -11,7 +11,7 @@ const configSource = readFileSync(configPath, "utf8");
 const siteStatus = configSource.match(/\bstatus:\s*["'](demo|production)["']/)?.[1];
 if (!siteStatus) fail("site.status must be explicitly set to demo or production");
 if (siteStatus === "production") {
-  const placeholders = ["Northline Studio", "astro-blog-starter-template", "Опишите", "Публикации готовятся", "Продукт 01", "Проект / продукт 01", "Добавьте email"];
+  const placeholders = ["Northline Studio", "astro-blog-starter-template", "Опишите", "Публикации готовятся", "Продукт 01", "Проект / продукт 01", "Добавьте email", "Предварительный социальный preview", "КРАТКОЕ ОПИСАНИЕ ПРОЕКТА", "Коротко объясните", "Перечислите основные услуги", "Покажите реальные проекты", "Расскажите, кто стоит"];
   for (const placeholder of placeholders) {
     if (configSource.includes(placeholder)) fail("production config still contains demo placeholder: " + placeholder);
   }
