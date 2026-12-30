@@ -1,5 +1,14 @@
-const CACHE_NAME = "site-shell-v1";
-const APP_SHELL = ["/", "/offline.html", "/favicon.svg", "/manifest.webmanifest"];
+const CACHE_NAME = "site-shell-v2";
+const APP_SHELL = [
+  "/",
+  "/offline.html",
+  "/favicon.svg",
+  "/manifest.webmanifest",
+  "/site.css",
+  "/app.js",
+  "/pwa-192.svg",
+  "/pwa-512.svg"
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)));
@@ -16,9 +25,24 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
+
   if (request.mode === "navigate") {
     event.respondWith(fetch(request).catch(async () => (await caches.match(request)) || caches.match("/offline.html")));
     return;
   }
-  event.respondWith(caches.match(request).then((cached) => cached || fetch(request)));
+
+  event.respondWith((async () => {
+    const cached = await caches.match(request);
+    if (cached) return cached;
+    try {
+      const response = await fetch(request);
+      if (response.ok && response.type === "basic") {
+        const cache = await caches.open(CACHE_NAME);
+        await cache.put(request, response.clone());
+      }
+      return response;
+    } catch {
+      return new Response("", { status: 503, statusText: "Offline" });
+    }
+  })());
 });
