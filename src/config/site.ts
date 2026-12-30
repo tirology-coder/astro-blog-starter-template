@@ -11,7 +11,7 @@ export const siteConfig = {
     description: "Независимая студия цифровых решений. Услуги, проекты и контакты.",
     language: "ru",
     url: "https://astro-blog-starter-template.tirology.workers.dev",
-    status: "demo",
+    status: "demo" as "demo" | "production",
     themeColor: "#111315",
     theme: "dark",
     accent: "red",
