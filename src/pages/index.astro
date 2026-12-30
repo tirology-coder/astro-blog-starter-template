@@ -61,10 +61,10 @@ const contactLinks = [
         <summary aria-label="Открыть навигацию"><span>МЕНЮ</span><span aria-hidden="true">+</span></summary>
         <div class="mobile-menu-panel">
           {navigation.map((item) => <a href={item.href}>{item.label}</a>)}
-          <a href="#contact">Контакты</a>
+          {contact.enabled && <a href="#contact">Контакты</a>}
         </div>
       </details>
-      <a class="header-link" href="#contact"><span>Связаться</span><span aria-hidden="true">↗</span></a>
+      {contact.enabled && <a class="header-link" href="#contact"><span>Связаться</span><span aria-hidden="true">↗</span></a>}
     </header>
 
     <main id="main-content" tabindex="-1">
