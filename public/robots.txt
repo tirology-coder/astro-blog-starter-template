@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://astro-blog-starter-template.tirology.workers.dev/sitemap-index.xml
