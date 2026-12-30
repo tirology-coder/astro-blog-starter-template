@@ -39,7 +39,25 @@ try {
 
   const app = await fetch(`${origin}/app.js`, { signal: AbortSignal.timeout(5000) });
   assert.equal(app.status, 200, "external app.js must be served");
-  assert.match(await app.text(), /serviceWorker\.register/, "app.js must contain the request-copy handler");
+  assert.match(await app.text(), /serviceWorker\.register/, "app.js must register the service worker");
+
+  const manifest = await fetch(`${origin}/manifest.webmanifest`, { signal: AbortSignal.timeout(5000) });
+  assert.equal(manifest.status, 200, "generated PWA manifest must return HTTP 200");
+  assert.equal((await manifest.json()).name, "Northline Studio", "manifest must use configured site identity");
+
+  const offline = await fetch(`${origin}/offline.html`, { signal: AbortSignal.timeout(5000) });
+  assert.equal(offline.status, 200, "generated offline fallback must return HTTP 200");
+  assert.match(await offline.text(), /OFFLINE MODE/, "offline fallback must be generated");
+
+  for (const iconPath of ["/favicon.svg", "/pwa-192.svg", "/pwa-512.svg"]) {
+    const icon = await fetch(`${origin}${iconPath}`, { signal: AbortSignal.timeout(5000) });
+    assert.equal(icon.status, 200, `${iconPath} must be served`);
+    assert.match(await icon.text(), /<svg/, `${iconPath} must return SVG`);
+  }
+
+  const robots = await fetch(`${origin}/robots.txt`, { signal: AbortSignal.timeout(5000) });
+  assert.equal(robots.status, 200, "generated robots.txt must return HTTP 200");
+  assert.match(await robots.text(), /Sitemap:/, "robots.txt must declare sitemap");
 
   const missing = await fetch(`${origin}/route-that-does-not-exist`, { signal: AbortSignal.timeout(5000) });
   assert.equal(missing.status, 404, "unknown routes must return HTTP 404");
