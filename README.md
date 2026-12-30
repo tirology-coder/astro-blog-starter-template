@@ -3,7 +3,7 @@
 A lightweight, config-driven website starter for business pages, services, products and portfolios.
 
 ## Edit one file
-Start with `src/config/site.ts`. It controls the site identity, description, language, canonical URL, theme, brand, navigation, hero, content sections, contacts and footer. Components, SEO metadata, JSON-LD, robots.txt and the PWA manifest are generated from this configuration. Replace all sample copy and brand settings before production. Favicon and PWA icons are generated from the configured brand mark and colors.
+Start with `src/config/site.ts`. It controls the site identity, description, language, canonical URL, theme, brand, navigation, hero, content sections (intro, services, products, projects, process and FAQ), contacts and footer. Components, SEO metadata, JSON-LD, robots.txt and the PWA manifest are generated from this configuration. Replace all sample copy and brand settings before production. Favicon and PWA icons are generated from the configured brand mark and colors.
 
 ## Stack
 - Astro static output + TypeScript
