@@ -2,8 +2,21 @@ import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { resolve, relative, join } from "node:path";
 
 const assetsDir = resolve(".cloudflare/output/v1/workers/default/assets");
+const configPath = resolve("src/config/site.ts");
 const fail = (message) => { console.error(\`[site-check] FAIL: \${message}\`); process.exitCode = 1; };
 if (!existsSync(assetsDir)) { fail("Cloudflare assets directory is missing; run astro build first"); process.exit(); }
+if (!existsSync(configPath)) { fail("central site config is missing"); process.exit(); }
+const configSource = readFileSync(configPath, "utf8");
+const siteStatus = configSource.match(/\bstatus:\s*["\x27](demo|production)["\x27]/)?.[1];
+if (!siteStatus) fail("site.status must be explicitly set to demo or production");
+if (siteStatus === "production") {
+  const placeholders = ["Northline Studio", "astro-blog-starter-template", "Опишите", "Публикации готовятся", "Продукт 01", "Проект / продукт 01", "Добавьте email"];
+  for (const placeholder of placeholders) if (configSource.includes(placeholder)) fail(`production config still contains demo placeholder: ${placeholder}`);
+  const origin = configSource.match(/\burl:\s*["\x27](https:\/\/[^"\x27]+)["\x27]/)?.[1] ?? "";
+  if (!origin || /workers\.dev|example\./i.test(origin)) fail("production requires the real canonical HTTPS origin");
+  const contactBlock = configSource.match(/\bcontact:\s*\{([\s\S]*?)\n\s*\},/)?.[1] ?? "";
+  if (!/\b(?:email|phone|telegram|website):\s*["\x27][^"\x27]+["\x27]/.test(contactBlock)) fail("production requires at least one configured contact channel");
+}
 
 const walk = (directory) => readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
   const path = join(directory, entry.name);
