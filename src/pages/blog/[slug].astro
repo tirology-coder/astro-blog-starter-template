@@ -1,5 +1,5 @@
 ---
-import { getCollection, render } from "astro:content";
+import { getCollection, render, type CollectionEntry } from "astro:content";
 import { siteConfig } from "../../config/site";
 import SeoHead from "../../components/SeoHead.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
@@ -10,13 +10,12 @@ export async function getStaticPaths() {
   return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
 
-const { post } = Astro.props;
+const { post } = Astro.props as { post: CollectionEntry<"blog"> };
 const { Content } = await render(post);
 const { site } = siteConfig;
 const { title, description, pubDate, updatedDate, author, authorUrl, image, imageAlt, tags } = post.data;
 const canonicalPath = `/blog/${post.id}/`;
 const socialImage = image ?? site.social.image;
-const socialImageUrl = new URL(socialImage, `${site.url.replace(/\/$/, "")}/`).toString();
 const published = pubDate.toISOString();
 const modified = (updatedDate ?? pubDate).toISOString();
 const authorSchema = author
