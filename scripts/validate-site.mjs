@@ -35,7 +35,8 @@ if (!existsSync(file("sitemap-index.xml"))) fail("sitemap index missing");
 if (!existsSync(file("404.html"))) fail("Cloudflare 404 page missing");
 else { const notFound=readFileSync(file("404.html"),"utf8"); if(!/name=["']robots["'][^>]*noindex/i.test(notFound)||!/<h1/i.test(notFound)||/<style\b/i.test(notFound)) fail("404 page must be noindex, have H1 and use external CSS"); }
 if (/<style\b/i.test(html)) fail("inline CSS is disallowed by CSP");
-if (!existsSync(file("site.css"))||!existsSync(file("manifest.webmanifest"))||!existsSync(file("sw.js"))||!existsSync(file("offline.html"))) fail("one or more PWA/static assets are missing");
+if (!existsSync(file("site.css"))||!existsSync(file("manifest.webmanifest"))||!existsSync(file("sw.js"))||!existsSync(file("offline.html"))||!existsSync(file("favicon.svg"))||!existsSync(file("pwa-192.svg"))||!existsSync(file("pwa-512.svg"))) fail("one or more CSS, icon or PWA assets are missing");
+if (existsSync(file("offline.html")) && /<style/i.test(readFileSync(file("offline.html"),"utf8"))) fail("offline page contains inline CSS blocked by CSP");
 if (!/href=["']\/site\.css["']/i.test(html)||!/<script\b[^>]*src=["']\/app\.js["']/i.test(html)) fail("external CSS or app.js is not linked");
 if (/<script\b(?![^>]*\bsrc=)(?![^>]*type=["']application\/ld\+json["'])[^>]*>/i.test(html)) fail("executable inline script is disallowed by CSP");
 const headersPath=file("_headers");
