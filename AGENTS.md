@@ -7,6 +7,7 @@ Reusable, config-driven static site for business and personal websites with a co
 - `src/config/site.ts` is the single editing point for site facts, brand, navigation, homepage, services, about, contact, blog-index copy, shared sections and social identity.
 - `src/content/blog/` holds long-form Markdown articles; optional MDX is available through the existing integration when needed. Validate frontmatter through the single Astro content collection in `src/content.config.ts`.
 - Default fixed routes: homepage, services, about, contact and blog index. Each published Markdown article receives its own `/blog/<slug>/` route.
+- Main navigation stays compact. An optional single-level dropdown is reserved in `siteConfig.dropdown`; it is disabled and empty by default. Add links to existing or separately configured routes there without creating pages just to populate the menu. Desktop and mobile navigation must expose the same links.
 - Draft and future-dated articles must never appear in the public blog index, article routes, RSS or sitemap.
 - Do not create tag/category archives, author pages, search UI, pagination, CMS, database or extra content subsystems until real scale or user needs justify them.
 
