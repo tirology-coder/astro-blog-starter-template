@@ -1,5 +1,5 @@
 import { defineConfig } from "cf/config";
-import { siteConfig } from "./src/config/site";
+import { siteConfig } from "./src/config/site.ts";
 
 const workerName = siteConfig.site.shortName
   .toLowerCase()
