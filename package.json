@@ -1,6 +1,6 @@
 {
   "name": "universal-astro-pwa-starter",
-  "description": "Config-driven static Astro PWA starter for business, service, product and portfolio websites.",
+  "description": "Config-driven Astro PWA starter for business websites, SEO pages and Markdown blogs.",
   "dependencies": {
     "@astrojs/cloudflare": "^15.0.1",
     "@astrojs/mdx": "8.2.1",
