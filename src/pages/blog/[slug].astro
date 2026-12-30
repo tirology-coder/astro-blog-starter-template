@@ -29,7 +29,7 @@ const pageSchema = {
   author: authorSchema,
   publisher: { "@id": `${site.url.replace(/\/$/, "")}/#organization` },
   mainEntityOfPage: new URL(canonicalPath, `${site.url.replace(/\/$/, "")}/`).toString(),
-  image: socialImageUrl,
+  ...(image ? { image: new URL(image, `${site.url.replace(/\/$/, "")}/`).toString() } : {}),
   ...(tags.length ? { keywords: tags.join(", ") } : {}),
 };
 const formatDate = (date: Date) => new Intl.DateTimeFormat(site.language, { day: "numeric", month: "long", year: "numeric" }).format(date);
