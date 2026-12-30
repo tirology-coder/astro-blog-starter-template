@@ -4,7 +4,7 @@
 Reusable config-driven static site for business and personal landing pages, services, products and portfolios. The site must remain fast, accessible, SEO-friendly and usable without JavaScript.
 
 ## Single editing point
-All project-specific content and presentation settings belong in `src/config/site.ts`: identity, description, language, canonical origin, theme, brand, navigation, hero, ordered content sections, contact channels and footer. Components, metadata, JSON-LD, robots.txt and manifest are generated from this configuration. New projects should normally require editing this file; favicon and PWA icons are generated from the brand settings.
+All project-specific content and presentation settings belong in `src/config/site.ts`: identity, description, language, canonical origin, theme, brand, navigation, hero, ordered content sections (including product showcases), contact channels and footer. Components, metadata, JSON-LD, robots.txt and manifest are generated from this configuration. New projects should normally require editing this file; favicon and PWA icons are generated from the brand settings.
 
 ## Architecture
 - Astro static output + TypeScript.
