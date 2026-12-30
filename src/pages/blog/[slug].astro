@@ -76,7 +76,7 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat(site.language, { day:
             {author && <span>{author}</span>}
           </div>
         </header>
-        {image && <img class="article-cover" src={image} alt={imageAlt ?? title} loading="eager" />}
+        {image && <img class="article-cover" src={image} alt={imageAlt ?? title} width="1200" height="630" loading="eager" decoding="async" />}
         <div class="article-content"><Content /></div>
         <footer class="article-footer">
           <a class="text-link" href="/blog/">← Все статьи</a>
