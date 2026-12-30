@@ -32,6 +32,8 @@ const htmlFiles = walk(assetsDir).filter((path) =>
   path.endsWith(".html") && !["404.html", "offline.html"].includes(relative(assetsDir, path))
 );
 const canonicalPages = new Map();
+const pageTitles = new Set();
+const pageDescriptions = new Set();
 const file = (name) => resolve(assetsDir, name);
 
 if (!htmlFiles.some((path) => relative(assetsDir, path) === "index.html")) fail("homepage index.html is missing");
@@ -84,6 +86,7 @@ for (const path of htmlFiles) {
       if (!Array.isArray(data["@graph"]) || !pageNode?.["@type"] || !pageNode.name || !pageNode.description) {
         fail(name + ": JSON-LD graph is missing a valid page entity");
       }
+      if (pageNode?.["@type"] === "BlogPosting" && !/property=["\x27]og:type["\x27][^>]*content=["\x27]article["\x27]/i.test(html)) fail(name + ": BlogPosting must use article Open Graph type");
       if (pageNode?.["@type"] === "BlogPosting" && (!pageNode.datePublished || !pageNode.author || !pageNode.publisher)) {
         fail(name + ": BlogPosting structured data is incomplete");
       }
