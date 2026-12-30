@@ -1,0 +1,57 @@
+---
+import { siteConfig } from "../config/site";
+import SeoHead from "../components/SeoHead.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import ContactSection from "../components/ContactSection.astro";
+import SectionRenderer from "../components/SectionRenderer.astro";
+
+export function getStaticPaths() {
+  return siteConfig.pages.map((page) => ({
+    params: { slug: page.slug },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props as { page: (typeof siteConfig.pages)[number] };
+const sectionIds = new Set<string>(page.sectionIds);
+const sections = siteConfig.sections.filter((section) => section.enabled && sectionIds.has(section.id));
+const canonicalPath = \`/\${page.slug}/\`;
+const breadcrumbs = [
+  { label: "Главная", path: "/" },
+  { label: page.label, path: canonicalPath },
+];
+---
+<!doctype html>
+<html lang={siteConfig.site.language}>
+  <head>
+    <SeoHead
+      pageTitle={page.title}
+      description={page.description}
+      canonicalPath={canonicalPath}
+      schemaType={page.schemaType}
+      breadcrumbs={breadcrumbs}
+    />
+  </head>
+  <body data-theme={siteConfig.site.theme} data-accent={siteConfig.site.accent}>
+    <a class="skip-link" href="#main-content">К содержанию</a>
+    <SiteHeader activePath={canonicalPath} />
+    <main id="main-content" tabindex="-1">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <ol>
+          <li><a href="/">Главная</a></li>
+          <li aria-current="page">{page.label}</li>
+        </ol>
+      </nav>
+      <header class="page-hero">
+        <p class="eyebrow">{page.eyebrow}</p>
+        <h1>{page.heading}</h1>
+        <p class="lead">{page.intro}</p>
+      </header>
+      {sections.map((section) => <SectionRenderer section={section} />)}
+      {page.showContact && <ContactSection />}
+    </main>
+    <SiteFooter />
+    <script src="/app.js" defer></script>
+  </body>
+</html>
