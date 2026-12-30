@@ -39,6 +39,7 @@ const graph: Record<string, unknown>[] = [
     publisher: { "@id": `${origin}/#organization` },
   },
   {
+    ...pageSchema,
     "@type": schemaType,
     "@id": `${canonicalUrl}#webpage`,
     url: canonicalUrl,
@@ -76,7 +77,7 @@ const imageType = /\.png(?:\?|$)/i.test(socialImage) ? "image/png" : /\.(?:jpe?g
 <link rel="manifest" href="/manifest.webmanifest" />
 <link rel="stylesheet" href="/site.css" />
 <meta name="description" content={description} />
-<meta property="og:type" content="website" />
+<meta property="og:type" content={socialType} />
 {ogLocale && <meta property="og:locale" content={ogLocale} />}
 <meta property="og:url" content={canonicalUrl} />
 <meta property="og:site_name" content={site.name} />
