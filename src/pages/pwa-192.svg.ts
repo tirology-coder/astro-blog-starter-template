@@ -3,9 +3,8 @@ import { siteConfig } from "../config/site";
 
 export const prerender = true;
 
-const xmlEscape = (value: string) => value.replace(/[&<>"']/g, (char) => ({
-  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;"
-})[char] ?? char);
+const xmlEntities: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" };
+const xmlEscape = (value: string) => value.replace(/[&<>"']/g, (char) => xmlEntities[char] ?? char);
 
 export const GET: APIRoute = () => {
   const { site, brand } = siteConfig;
