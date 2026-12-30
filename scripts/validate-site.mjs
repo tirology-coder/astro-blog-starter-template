@@ -57,7 +57,13 @@ for (const path of htmlFiles) {
   for (const pair of [["canonical", /rel=["']canonical["']/gi], ["Open Graph URL", /property=["']og:url["']/gi]]) {
     if (count(pair[1]) !== 1) fail(name + ": expected exactly one " + pair[0]);
   }
-  if (!/name=["']description["'][^>]*content=["'][^"']{30,}["']/i.test(html)) fail(name + ": meta description is missing or too short");
+  const description = html.match(/<meta\b[^>]*name=["']description["'][^>]*content=["']([^"']+)["']/i)?.[1] ?? "";
+  if (description.length < 30) fail(name + ": meta description is missing or too short");
+  if (pageDescriptions.has(description)) fail(name + ": duplicate meta description");
+  else pageDescriptions.add(description);
+  const titleText = html.match(/<title(?:\s[^>]*)?>([\s\S]*?)<\/title>/i)?.[1]?.trim() ?? "";
+  if (pageTitles.has(titleText)) fail(name + ": duplicate title");
+  else pageTitles.add(titleText);
   if (!/name=["']viewport["']/i.test(html) || !/href=["']\/favicon\.svg["']/i.test(html)) fail(name + ": viewport or favicon is missing");
   if (!/rel=["']manifest["'][^>]*href=["']\/manifest\.webmanifest["']/i.test(html)) fail(name + ": PWA manifest link is missing");
   if (!/rel=["']sitemap["'][^>]*href=["']\/sitemap-index\.xml["']/i.test(html)) fail(name + ": sitemap discovery link is missing");
