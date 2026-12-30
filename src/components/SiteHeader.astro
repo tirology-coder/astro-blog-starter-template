@@ -1,0 +1,20 @@
+---
+import { siteConfig } from "../config/site";
+const { site, brand, navigation, contact } = siteConfig;
+const { activePath = "/" } = Astro.props as { activePath?: string };
+---
+<header class="site-header" id="top">
+  <a class="brand" href="/" aria-label={`${site.name} — главная`}>
+    <span class="brand-mark">{brand.mark}</span><span>{brand.name}</span>
+  </a>
+  <nav class="desktop-nav" aria-label="Основная навигация">
+    {navigation.map((item) => <a href={item.href} aria-current={activePath === item.href ? "page" : undefined}>{item.label}</a>)}
+  </nav>
+  <details class="mobile-menu">
+    <summary aria-label="Открыть навигацию"><span>МЕНЮ</span><span aria-hidden="true">+</span></summary>
+    <div class="mobile-menu-panel">
+      {navigation.map((item) => <a href={item.href} aria-current={activePath === item.href ? "page" : undefined}>{item.label}</a>)}
+    </div>
+  </details>
+  {contact.enabled && <a class="header-link" href="/contact/"><span>{contact.ctaLabel}</span><span aria-hidden="true">↗</span></a>}
+</header>
