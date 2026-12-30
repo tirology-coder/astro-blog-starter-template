@@ -3,7 +3,7 @@
 A lightweight, config-driven website starter for business pages, services, products and portfolios.
 
 ## Edit one file
-Start with `src/config/site.ts`. It is the only routine editing point for site facts, AI-prepared content and presentation settings: identity, language, canonical origin, brand, navigation, hero, sections, contacts and footer. AI creates the project-specific SEO strategy and content from the supplied facts; the template does not implement an SEO engine or a separate SEO configuration. The template simply renders the values AI supplies and provides basic technical plumbing (canonical, sitemap, robots.txt and metadata output). Replace all sample content before production. Favicon and PWA icons are generated from the configured brand mark and colors.
+Start with `src/config/site.ts`. It is the only routine editing point for site facts, AI-prepared content and presentation settings: identity, language, canonical origin, brand, navigation, hero, sections, contacts and footer. AI creates the project-specific SEO strategy and content from the supplied facts; the template does not implement an SEO engine or a separate SEO configuration. The template simply renders the values AI supplies and provides basic technical plumbing (canonical, sitemap, robots.txt and metadata output). Replace all sample content before production. Favicon and PWA icons are generated from the configured brand mark and colors. The Cloudflare Worker name is derived from `site.shortName`.
 
 ## SEO workflow
 1. Supply accurate business, product, service, audience and location facts in `src/config/site.ts`.
