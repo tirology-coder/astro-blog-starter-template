@@ -1,36 +1,48 @@
 # Universal Astro PWA Template
 
 ## Purpose
-Reusable config-driven static site for business and personal landing pages, services, products and portfolios. The site must remain fast, accessible, SEO-friendly and usable without JavaScript.
+Reusable, config-driven static site for business and personal websites with a compact SEO page structure and a Markdown article blog. Keep it fast, accessible, crawlable, secure and usable without JavaScript.
 
-## Single editing point
-All project-specific facts, content and presentation settings belong in `src/config/site.ts`. This is the only routine editing point. AI prepares and optimizes the actual page content and SEO values from the supplied business facts; the template does not contain an SEO engine, keyword research workflow, SEO dashboard or separate SEO configuration. The template only renders supplied values and provides lightweight technical foundations such as canonical URLs, sitemap, robots.txt and metadata output. Favicon and PWA icons are generated from brand settings.
+## Content model
+- `src/config/site.ts` is the single editing point for site facts, brand, navigation, homepage, services, about, contact, blog-index copy, shared sections and social identity.
+- `src/content/blog/*.md` holds long-form articles. Validate frontmatter through the single Astro content collection in `src/content.config.ts`.
+- Default fixed routes: homepage, services, about, contact and blog index. Each published Markdown article receives its own `/blog/<slug>/` route.
+- Draft and future-dated articles must never appear in the public blog index, article routes, RSS or sitemap.
+- Do not create tag/category archives, author pages, search UI, pagination, CMS, database or extra content subsystems until real scale or user needs justify them.
+
+## SEO and sharing
+- Every indexable page needs a unique title, useful description, one H1, canonical URL, crawlable internal links and page-appropriate metadata.
+- Output Open Graph and Twitter metadata, per-article image overrides, Schema.org entities, breadcrumbs, sitemap, robots.txt and RSS.
+- Keep social sharing native: Web Share API where available, clipboard fallback otherwise. No social SDKs, tracking pixels or share counters.
+- Use absolute HTTPS canonical and social-image URLs. Prefer 1200×630 PNG/JPEG images for broad crawler compatibility; the generated SVG is a starter fallback, not a guarantee of support on every platform.
+- Use BlogPosting structured data only for real published articles, with visible publication dates and a real author or configured organization.
+- Never add meta keywords, keyword stuffing, fabricated FAQ, fake authorship, reviews, links, metrics or schema properties.
+
+## AI ownership
+AI handles market research, search intent, keyword selection, content strategy, article drafting, fact checking and editorial audits. The Astro template renders the supplied content and implements minimum technical plumbing. Do not build an SEO engine, dashboard, scoring system, keyword database, analytics platform or manual SEO workflow.
+
+## Production and trust
+The default `site.status` is `demo`; generated pages must be `noindex, nofollow` until the real site is ready. Before production, replace sample facts and content, set the canonical HTTPS origin, configure contact channels and social images, verify article facts and complete the launch checks. Never invent reviews, customers, case studies, metrics, prices, contact details, certifications or guarantees.
 
 ## Architecture
 - Astro static output + TypeScript.
 - External CSS; strict CSP disallows inline styles and executable inline scripts.
-- Minimal progressive JavaScript; core content works without it.
-- No required CMS, database, account system or external font dependency.
+- Minimal progressive JavaScript; content and navigation work without it.
+- No required CMS, database, account system, analytics, external font or cookie banner.
 - Cloudflare Worker configuration remains in `cloudflare.config.ts`.
-- Astro canonical origin is sourced from the central site config.
-
-## Content and trust
-Never invent reviews, customers, case studies, metrics, prices, contact details, certifications or guarantees. Replace sample copy before production. Contact methods render only when configured. Use semantic HTML, one H1, ordered headings, descriptive links and useful image alt text. JSON-LD must describe only the configured entity and supported properties.
-
-## SEO ownership
-SEO strategy and SEO content are produced by AI for each project from its real business information and target market. AI supplies the page title, description, page copy, headings and the appropriate structured-data type/content through the existing project configuration/content. The template must not grow a separate SEO subsystem, SEO-specific config files, keyword tools, content scoring, dashboards or manual SEO workflows. It only outputs the supplied metadata and provides the minimum technical plumbing already required: canonical URL, sitemap, robots.txt, crawlable HTML and social metadata. Never invent business facts or promise rankings.
+- Canonical origin is sourced from the central site config.
 
 ## PWA
-Manifest generated from config. Service worker is progressive enhancement and must not block core site functionality. Cache same-origin app shell/static assets and provide offline navigation fallback. Version cache when changing strategy or shell assets. Never cache cross-origin or non-GET requests.
+Manifest generated from config. Service worker is progressive enhancement and must not block core site functionality. Cache only intended same-origin GET resources. Version cache when changing strategy or shell assets. Never cache cross-origin or non-GET requests.
 
 ## Accessibility and responsive design
 Mobile-first, no horizontal overflow at 320px and 375px, keyboard-operable navigation, visible focus, skip link and reduced-motion support. Keep text readable and contrast adequate. Every interactive control must work.
 
 ## Independent AI audits
-For a reproducible, evidence-based repository, runtime, PWA, security, accessibility and SEO audit, follow [`AI_AUDIT.md`](./AI_AUDIT.md). Read it before beginning an independent audit. It defines the audit layers, verification limits, evidence requirements, severity levels and change-control rules. Keep template technical SEO separate from the SEO/content performance of a deployed site.
+For reproducible repository, runtime, PWA, security, accessibility and SEO audits, follow [`AI_AUDIT.md`](./AI_AUDIT.md). Keep template technical SEO separate from the deployed site's actual search performance.
 
 ## Validation
-Run `npm ci`, `npm run check`, `node scripts/smoke-worker.mjs`, and `npm audit`. Inspect generated HTML, manifest, robots, sitemap, 404, CSP and PWA assets. Do not claim visual or production verification without actually performing it.
+Run `npm ci`, `npm run check`, `node scripts/smoke-worker.mjs` and `npm audit`. Inspect every generated HTML route, Article JSON-LD, social metadata, RSS, sitemap, robots, manifest, 404, CSP and PWA assets. Do not claim visual or production verification without performing it.
 
 ## Change report
 Use Changed / Evidence / Validation / Not verified. Do not claim success beyond evidence.
