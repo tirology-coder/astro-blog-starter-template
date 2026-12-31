@@ -100,7 +100,7 @@ try {
   for (const [iconPath, expectedSize] of [["/pwa-192.png", 192], ["/pwa-512.png", 512], ["/apple-touch-icon.png", 180]]) {
     const icon = await request(iconPath);
     assert.equal(icon.status, 200, iconPath + " must be served");
-    assert.match(icon.headers.get("content-type") || "", /image\\/png/, iconPath + " must use image/png");
+    assert.equal((icon.headers.get("content-type") || "").split(";")[0], "image/png", iconPath + " must use image/png");
     const bytes = Buffer.from(await icon.arrayBuffer());
     assert.deepEqual([...bytes.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10], iconPath + " must be a PNG file");
     assert.equal(bytes.readUInt32BE(16), expectedSize, iconPath + " width must be " + expectedSize);
