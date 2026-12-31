@@ -1,4 +1,5 @@
-const CACHE_NAME = "site-shell-v5";
+const CACHE_NAME = "site-shell-v6";
+const PAGE_CACHE_NAME = "site-pages-v1";
 const APP_SHELL = [
   "/",
   "/offline.html",
@@ -11,6 +12,7 @@ const APP_SHELL = [
   "/og-image.svg"
 ];
 const CACHEABLE_ASSET = /\.(?:css|js)$/i;
+const MAX_CACHED_PAGES = 30;
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
@@ -32,6 +34,21 @@ self.addEventListener("activate", (event) => {
   })());
 });
 
+async function storePage(request, response) {
+  if (!response.ok || response.type !== "basic" || response.redirected) return;
+  const contentType = response.headers.get("content-type") || "";
+  const cacheControl = response.headers.get("cache-control") || "";
+  if (!/^text\/html\b/i.test(contentType)) return;
+  if (/\b(?:private|no-store)\b/i.test(cacheControl) || response.headers.has("set-cookie")) return;
+
+  const cache = await caches.open(PAGE_CACHE_NAME);
+  await cache.put(request, response.clone());
+  const keys = await cache.keys();
+  if (keys.length > MAX_CACHED_PAGES) {
+    await Promise.all(keys.slice(0, keys.length - MAX_CACHED_PAGES).map((key) => cache.delete(key)));
+  }
+}
+
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET") return;
@@ -40,17 +57,25 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
 
   if (request.mode === "navigate") {
-    event.respondWith(
-      fetch(request).catch(async () =>
-        (await caches.match(request)) || caches.match("/offline.html"),
-      ),
-    );
+    event.respondWith((async () => {
+      const cacheable = !url.search && !request.headers.has("authorization");
+      try {
+        const response = await fetch(request);
+        if (cacheable) await storePage(request, response);
+        return response;
+      } catch {
+        if (cacheable) {
+          const cached = await caches.match(request, { cacheName: PAGE_CACHE_NAME });
+          if (cached) return cached;
+        }
+        return (await caches.match("/offline.html")) || new Response("Offline", { status: 503 });
+      }
+    })());
     return;
   }
 
-  // Keep runtime caching deliberately narrow: no HTML, API responses,
-  // query-driven endpoints, user data or arbitrary images.
-  if (url.search || !CACHEABLE_ASSET.test(url.pathname)) return;
+  // Runtime asset caching stays limited to same-origin CSS/JS without query strings.
+  if (url.search || !CACHEABLE_ASSET.test(url.pathname) || request.headers.has("authorization")) return;
 
   const refresh = fetch(request).then(async (response) => {
     if (response.ok && response.type === "basic") {
@@ -60,7 +85,6 @@ self.addEventListener("fetch", (event) => {
     return response;
   });
 
-  // Refresh cached assets in the background; use the cached copy immediately.
   event.waitUntil(refresh.then(() => undefined).catch(() => {}));
   event.respondWith(
     caches.open(CACHE_NAME)
