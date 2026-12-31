@@ -20,6 +20,9 @@ const blog = defineCollection({
   }).refine(
     (data) => (data.imageWidth === undefined) === (data.imageHeight === undefined),
     { message: "imageWidth and imageHeight must be provided together", path: ["imageWidth"] },
+  ).refine(
+    (data) => !data.image || (data.imageWidth !== undefined && data.imageHeight !== undefined),
+    { message: "Cover images require intrinsic imageWidth and imageHeight to prevent layout shift", path: ["imageWidth"] },
   ),
 });
 
