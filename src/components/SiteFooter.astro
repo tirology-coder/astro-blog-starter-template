@@ -1,15 +1,15 @@
 ---
 import { siteConfig } from "../config/site";
-const { brand, footer } = siteConfig;
+const { brand, footer, ui } = siteConfig;
 const navigation = siteConfig.navigation.filter((item) => siteConfig.blog.enabled || item.href !== "/blog/");
 ---
 <footer class="site-footer">
   <a class="brand" href="/"><span class="brand-mark">{brand.mark}</span><span>{brand.name}</span></a>
-  <nav class="footer-nav" aria-label="Навигация в подвале">
+  <nav class="footer-nav" aria-label={ui.footerNavigation}>
     {navigation.map((item) => <a href={item.href}>{item.label}</a>)}
   </nav>
   <div class="footer-share">
-    <button class="share-button" type="button" data-share-button>Поделиться <span aria-hidden="true">↗</span></button>
+    <button class="share-button" type="button" data-share-button>{ui.share} <span aria-hidden="true">↗</span></button>
     <span class="share-status" data-share-status role="status" aria-live="polite"></span>
   </div>
   <span>{footer.note}</span>
