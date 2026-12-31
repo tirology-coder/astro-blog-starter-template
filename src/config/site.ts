@@ -83,7 +83,7 @@ export const siteConfig = {
     },
   ],
   blog: {
-    enabled: true,
+    enabled: false,
     title: "Блог — Northline Studio",
     description: "Статьи, руководства и полезные материалы Northline Studio по профильным темам.",
     eyebrow: "СТАТЬИ И МАТЕРИАЛЫ",
