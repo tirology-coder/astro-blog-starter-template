@@ -7,7 +7,9 @@ export const GET: APIRoute = () => {
   const body = [
     "User-agent: *",
     "Allow: /",
-    `Sitemap: ${siteConfig.site.url.replace(/\/$/, "")}/sitemap-index.xml`,
+    ...(siteConfig.site.status === "production"
+      ? [`Sitemap: ${siteConfig.site.url.replace(/\/$/, "")}/sitemap-index.xml`]
+      : []),
     "",
   ].join("\n");
   return new Response(body, {
