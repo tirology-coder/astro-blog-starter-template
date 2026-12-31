@@ -9,6 +9,64 @@ const fail = (message) => { console.error("[site-check] FAIL: " + message); proc
 if (!existsSync(assetsDir)) { fail("Cloudflare assets directory is missing; run astro build first"); process.exit(); }
 if (!existsSync(configPath)) { fail("central site config is missing"); process.exit(); }
 
+const imageDimensions = (data) => {
+  const pngSignature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
+  if (data.length >= 24 && data.subarray(0, 8).equals(pngSignature) && data.toString("ascii", 12, 16) === "IHDR") {
+    return { width: data.readUInt32BE(16), height: data.readUInt32BE(20) };
+  }
+
+  if (data.length >= 12 && data.toString("ascii", 0, 2) === "BM") {
+    return null;
+  }
+
+  if (data.length >= 12 && data.toString("ascii", 0, 4) === "RIFF" && data.toString("ascii", 8, 12) === "WEBP") {
+    let offset = 12;
+    while (offset + 8 <= data.length) {
+      const type = data.toString("ascii", offset, offset + 4);
+      const size = data.readUInt32LE(offset + 4);
+      const start = offset + 8;
+      if (start + size > data.length) return null;
+      if (type === "VP8X" && size >= 10) {
+        return {
+          width: 1 + data[start + 4] + (data[start + 5] << 8) + (data[start + 6] << 16),
+          height: 1 + data[start + 7] + (data[start + 8] << 8) + (data[start + 9] << 16),
+        };
+      }
+      if (type === "VP8L" && size >= 5 && data[start] === 0x2f) {
+        const bits = data.readUInt32LE(start + 1);
+        return { width: (bits & 0x3fff) + 1, height: ((bits >>> 14) & 0x3fff) + 1 };
+      }
+      if (type === "VP8 " && size >= 10 && data[start + 3] === 0x9d && data[start + 4] === 0x01 && data[start + 5] === 0x2a) {
+        return {
+          width: data.readUInt16LE(start + 6) & 0x3fff,
+          height: data.readUInt16LE(start + 8) & 0x3fff,
+        };
+      }
+      offset = start + size + (size % 2);
+    }
+    return null;
+  }
+
+  if (data.length >= 4 && data[0] === 0xff && data[1] === 0xd8) {
+    const sof = new Set([0xc0, 0xc1, 0xc2, 0xc3, 0xc5, 0xc6, 0xc7, 0xc9, 0xca, 0xcb, 0xcd, 0xce, 0xcf]);
+    let offset = 2;
+    while (offset + 4 <= data.length) {
+      if (data[offset] !== 0xff) { offset++; continue; }
+      while (data[offset] === 0xff) offset++;
+      const marker = data[offset++];
+      if (marker === 0xd8 || marker === 0xd9 || (marker >= 0xd0 && marker <= 0xd7) || marker === 0x01) continue;
+      if (offset + 2 > data.length) return null;
+      const length = data.readUInt16BE(offset);
+      if (length < 2 || offset + length > data.length) return null;
+      if (sof.has(marker) && length >= 7) {
+        return { height: data.readUInt16BE(offset + 3), width: data.readUInt16BE(offset + 5) };
+      }
+      offset += length;
+    }
+  }
+  return null;
+};
+
 const configSource = readFileSync(configPath, "utf8");
 const allowedSchemaTypes = new Set(schemaOrgTypes);
 const configuredEntityType = siteConfig.site.schema["@type"];
@@ -24,8 +82,22 @@ if (siteStatus === "production") {
   const origin = siteConfig.site.url;
   if (!origin || /workers\.dev|example\./i.test(origin)) fail("production requires the real canonical HTTPS origin");
   const socialImage = siteConfig.site.social.image;
-  if (!/\.(?:png|jpe?g|webp)(?:\?|$)/i.test(socialImage)) fail("production requires a raster social preview image (PNG, JPEG or WebP)");
-  if (socialImage.startsWith("/") && !existsSync(resolve(assetsDir, socialImage.slice(1)))) fail("configured production social preview image does not exist in the build output");
+  if (typeof socialImage !== "string" || !/^\/(?!\/)[^?#]+\.(?:png|jpe?g|webp)$/i.test(socialImage)) {
+    fail("production social preview must be a local PNG, JPEG or WebP asset without query parameters");
+  } else {
+    const publicRoot = resolve("public");
+    const sourceImage = resolve(publicRoot, socialImage.slice(1));
+    const builtImage = resolve(assetsDir, socialImage.slice(1));
+    if (!sourceImage.startsWith(publicRoot + "/") || !existsSync(sourceImage) || !existsSync(builtImage)) {
+      fail("configured production social preview image must exist in public and build output");
+    } else {
+      const dimensions = imageDimensions(readFileSync(sourceImage));
+      if (!dimensions || dimensions.width !== 1200 || dimensions.height !== 630) {
+        fail("production social preview image must be a valid 1200x630 PNG, JPEG or WebP; found " +
+          (dimensions ? dimensions.width + "x" + dimensions.height : "an unreadable or unsupported image"));
+      }
+    }
+  }
   if (![siteConfig.contact.email, siteConfig.contact.phone, siteConfig.contact.telegram, siteConfig.contact.website].some((value) => typeof value === "string" && value.trim().length > 0)) fail("production requires at least one configured contact channel");
 }
 
