@@ -1,11 +1,12 @@
 ---
 import { siteConfig } from "../config/site";
+import type { SchemaOrgType } from "../config/schema-types";
 
 interface Props {
   pageTitle: string;
   description: string;
   canonicalPath: string;
-  schemaType?: string;
+  schemaType?: SchemaOrgType;
   breadcrumbs?: { label: string; path: string }[];
   socialImage?: string;
   socialImageAlt?: string;
@@ -81,6 +82,7 @@ const knownImageHeight = socialImageHeight ?? (socialImage === site.social.image
 <link rel="canonical" href={canonicalUrl} />
 {site.status === "production" && <link rel="sitemap" href="/sitemap-index.xml" />}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <link rel="stylesheet" href="/site.css" />
 <meta name="description" content={description} />
