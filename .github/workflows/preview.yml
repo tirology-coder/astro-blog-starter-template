@@ -2,7 +2,7 @@ name: Deploy Draygo preview
 
 on:
   push:
-    branches: [feat/draygo-net-design-adaptation]
+    branches: [feat/draygo-net-design-adaptation, experiment/design-first-style-lab]
 
 permissions:
   contents: read
