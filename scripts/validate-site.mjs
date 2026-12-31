@@ -12,7 +12,7 @@ const siteStatus = configSource.match(/\bstatus:\s*["'](demo|production)["']/)?.
 if (!siteStatus) fail("site.status must be explicitly set to demo or production");
 const blogEnabled = configSource.match(/blog:\s*\{\s*enabled:\s*(true|false)/)?.[1] === "true";
 if (siteStatus === "production") {
-  const placeholders = ["Northline Studio", "astro-blog-starter-template", "Опишите", "Публикации готовятся", "Продукт 01", "Проект / продукт 01", "Добавьте email", "Предварительный социальный preview", "КРАТКОЕ ОПИСАНИЕ ПРОЕКТА", "Коротко объясните", "Перечислите основные услуги", "Покажите реальные проекты", "Расскажите, кто стоит"];
+  const placeholders = ["Northline Studio", "astro-blog-starter-template", "Опишите", "Продукт 01", "Проект / продукт 01", "Добавьте email", "Предварительный социальный preview", "КРАТКОЕ ОПИСАНИЕ ПРОЕКТА", "Коротко объясните", "Перечислите основные услуги", "Покажите реальные проекты", "Расскажите, кто стоит", ...(blogEnabled ? ["Публикации готовятся"] : [])];
   for (const placeholder of placeholders) {
     if (configSource.includes(placeholder)) fail("production config still contains demo placeholder: " + placeholder);
   }
