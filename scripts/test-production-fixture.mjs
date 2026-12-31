@@ -15,6 +15,7 @@ const replacements = [
   ['slug: "contact"', 'slug: "reach-us"'],
   ['href: "/services/"', 'href: "/offerings/"'],
   ['href: "/contact/"', 'href: "/reach-us/"'],
+  ['href: "/about/"', 'href: "/company/"'],
   ['Northline Studio', 'Fixture Studio'],
   ['Northline', 'Fixture'],
   ['Опишите', 'Describe'],
