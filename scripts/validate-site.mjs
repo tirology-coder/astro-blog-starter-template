@@ -82,7 +82,8 @@ for (const path of htmlFiles) {
   if (!/name=["']viewport["']/i.test(html) || !/href=["']\/favicon\.svg["']/i.test(html)) fail(name + ": viewport or favicon is missing");
   if (!/rel=["']manifest["'][^>]*href=["']\/manifest\.webmanifest["']/i.test(html)) fail(name + ": PWA manifest link is missing");
   if (!/rel=["']sitemap["'][^>]*href=["']\/sitemap-index\.xml["']/i.test(html)) fail(name + ": sitemap discovery link is missing");
-  if (!/type=["']application\/rss\+xml["'][^>]*href=["']\/rss\.xml["']/i.test(html)) fail(name + ": RSS discovery link is missing");
+  if (blogEnabled && !/type=["\x27]application\/rss\+xml["\x27][^>]*href=["\x27]\/rss\.xml["\x27]/i.test(html)) fail(name + ": RSS discovery link is missing");
+  if (!blogEnabled && /type=["\x27]application\/rss\+xml["\x27]/i.test(html)) fail(name + ": RSS discovery link must be absent when blog is disabled");
   if (!/property=["']og:title["']/i.test(html) || !/property=["']og:description["']/i.test(html) || !/property=["']og:image["']/i.test(html) || !/name=["']twitter:card["']/i.test(html)) fail(name + ": social metadata is incomplete");
 
   const canonical = html.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i)?.[1];
