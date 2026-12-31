@@ -62,7 +62,7 @@ const posts = isArticle ? [] : (await getCollection("blog", ({ data }) => !data.
       pageSchema={pageSchema}
       breadcrumbs={isArticle
         ? [{ label: ui.home, path: "/" }, { label: ui.blog, path: "/blog/" }, { label: pageTitle, path: canonicalPath }]
-        : [{ label: "Главная", path: "/" }, { label: "Блог", path: "/blog/" }]}
+        : [{ label: ui.home, path: "/" }, { label: ui.blog, path: "/blog/" }]}
     />
   </head>
   <body data-theme={site.theme} data-accent={site.accent}>
