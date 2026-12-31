@@ -5,14 +5,7 @@ A lightweight, config-driven Astro site for businesses, professionals, products 
 ## Edit one config and write Markdown
 Use `src/config/site.ts` for the site identity, canonical origin, language, brand, navigation, homepage, configured information pages, optional blog, sections, contacts and footer. AI prepares project-specific SEO research, page copy and metadata from verified facts; the template renders those values and provides technical SEO and sharing support.
 
-The default structure is:
-- `/` — homepage;
-- `/services/` — services or products;
-- `/about/` — company, specialist or project information;
-- `/contact/` — contact details;
-- `/blog/` — article index;
-- `/blog/<slug>/` — one page per published article.
-
+The homepage is always generated at `/`. Additional information pages are generated from the entries in `siteConfig.pages`; their slugs, labels, metadata and selected sections are configuration-driven, not fixed to a predefined set of routes. The optional blog adds `/blog/` and one `/blog/<slug>/` route per published article only when `siteConfig.blog.enabled` is true. The default configuration includes example Services, About and Contact pages, but projects can replace, remove or add configured pages without changing the route template.
 
 An optional single-level dropdown is already supported in `siteConfig.dropdown`. It is disabled and empty by default; populate it with links when needed. It does not generate additional pages.
 
