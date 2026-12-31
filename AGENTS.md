@@ -42,7 +42,10 @@ The default `site.status` is `demo`; generated pages must be `noindex, nofollow`
 - Canonical origin is sourced from the central site config.
 
 ## PWA
-Manifest generated from config. Service worker is progressive enhancement and must not block core site functionality. Cache only intended same-origin GET resources. Version cache when changing strategy or shell assets. Never cache cross-origin or non-GET requests. Runtime navigation caching is network-first and stores only successful same-origin HTML responses without query strings or authorization headers, excluding `private` and `no-store` responses. Keep a strict maximum of 30 cached pages and preserve the offline fallback. CSS/JS asset caching remains same-origin and query-free.
+Manifest generated from config. The build generates config-colored 192×192 and 512×512 PNG PWA icons plus a 180×180 Apple touch icon using Node built-ins; retain SVG fallbacks and do not add an image dependency. Service worker is progressive enhancement and must not block core site functionality. Cache only intended same-origin GET resources. Version cache when changing strategy or shell assets. Never cache cross-origin or non-GET requests. Runtime navigation caching is network-first and stores only successful same-origin HTML responses without query strings or authorization headers, excluding `private` and `no-store` responses. Keep a strict maximum of 30 cached pages and preserve the offline fallback. CSS/JS asset caching remains same-origin and query-free.
+
+## Performance guardrails
+The generated-site validator enforces combined raw CSS ≤100 KB and JavaScript ≤30 KB. These lightweight regression budgets prevent avoidable growth; they do not measure LCP, INP or CLS and must never be reported as Core Web Vitals results. Record field or lab measurements in `SEO_BRIEF.md` with source, date, device and limitations.
 
 ## Accessibility and responsive design
 Mobile-first, no horizontal overflow at 320px and 375px, keyboard-operable navigation, visible focus, skip link and reduced-motion support. Keep text readable and contrast adequate. Every interactive control must work.
