@@ -1,12 +1,12 @@
 import { spawn } from "node:child_process";
 import assert from "node:assert/strict";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { readdirSync } from "node:fs";
 import { relative, resolve } from "node:path";
 
 const port = 8787;
 const origin = "http://127.0.0.1:" + port;
 const assetsDir = resolve(".cloudflare/output/v1/workers/default/assets");
-const configSource = readFileSync("src/config/site.ts", "utf8");
+const configSource = (await import("node:fs")).readFileSync("src/config/site.ts", "utf8");
 const blogEnabled = /blog:\s*\{\s*enabled:\s*true/.test(configSource);
 const walk = (directory) => readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
   const path = resolve(directory, entry.name);
@@ -20,7 +20,7 @@ const child = spawn("npx", ["astro", "preview", "--host", "127.0.0.1", "--port",
 let output = "";
 child.stdout.on("data", (chunk) => { output += chunk.toString(); });
 child.stderr.on("data", (chunk) => { output += chunk.toString(); });
-const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const delay = (ms) => new Promise((resolveDelay) => setTimeout(resolveDelay, ms));
 const request = (path) => fetch(origin + path, { signal: AbortSignal.timeout(5000) });
 
 async function waitForServer() {
@@ -41,27 +41,36 @@ async function waitForServer() {
 try {
   await waitForServer();
 
-  const home = await request("/");
-  assert.equal(home.status, 200, "home page must return HTTP 200");
-  const homeHtml = await home.text();
-  assert.match(homeHtml, /<h1\b/, "home page must render a main heading");
-  assert.match(homeHtml, /property="og:image"/, "home page must expose social preview metadata");
-  assert.match(homeHtml, /name="twitter:card"/, "home page must expose Twitter card metadata");
-  assert.match(homeHtml, /noindex, nofollow/, "demo homepage must not be indexed");
-  assert.match(homeHtml, /data-share-button/, "home page must expose a working share control");
+  const generatedPages = walk(assetsDir).filter((path) =>
+    path.endsWith(".html") && !["404.html", "offline.html"].includes(relative(assetsDir, path))
+  );
+  assert.ok(generatedPages.some((path) => relative(assetsDir, path) === "index.html"), "homepage must be generated");
 
-  for (const path of ["/services/", "/about/", "/contact/", "/blog/"]) {
+  for (const file of generatedPages) {
+    const relativePath = relative(assetsDir, file).replace(/\\\\/g, "/");
+    const path = relativePath === "index.html"
+      ? "/"
+      : relativePath.endsWith("/index.html")
+        ? "/" + relativePath.slice(0, -10)
+        : "/" + relativePath;
     const page = await request(path);
     assert.equal(page.status, 200, path + " must return HTTP 200");
-    assert.match(await page.text(), /<h1\b/, path + " must render a main heading");
+    assert.match(await page.text(), /<h1\\b/, path + " must render a main heading");
   }
+
+  const home = await request("/");
+  const homeHtml = await home.text();
+  assert.match(homeHtml, /property="og:image"/, "homepage must expose social preview metadata");
+  assert.match(homeHtml, /name="twitter:card"/, "homepage must expose Twitter card metadata");
+  assert.match(homeHtml, /noindex, nofollow/, "demo homepage must not be indexed");
+  assert.match(homeHtml, /data-share-button/, "homepage must expose a working share control");
 
   const app = await request("/app.js");
   assert.equal(app.status, 200, "external app.js must be served");
   const appJs = await app.text();
-  assert.match(appJs, /serviceWorker\.register/, "app.js must register the service worker");
-  assert.match(appJs, /navigator\.share/, "app.js must support native sharing");
-  assert.match(appJs, /clipboard\.writeText/, "app.js must support copying a link");
+  assert.match(appJs, /serviceWorker\\.register/, "app.js must register the service worker");
+  assert.match(appJs, /navigator\\.share/, "app.js must support native sharing");
+  assert.match(appJs, /clipboard\\.writeText/, "app.js must support copying a link");
 
   const manifest = await request("/manifest.webmanifest");
   assert.equal(manifest.status, 200, "generated PWA manifest must return HTTP 200");
@@ -78,10 +87,15 @@ try {
     assert.match(await icon.text(), /<svg/, iconPath + " must return SVG");
   }
 
-  const rss = await request("/rss.xml");
-  assert.equal(rss.status, 200, "RSS feed must return HTTP 200");
-  assert.match(rss.headers.get("content-type") || "", /application\/rss\+xml/, "RSS feed must use its XML content type");
-  assert.match(await rss.text(), /<rss\b/, "RSS feed must return RSS XML");
+  if (blogEnabled) {
+    const rss = await request("/rss.xml");
+    assert.equal(rss.status, 200, "RSS feed must return HTTP 200");
+    assert.match(rss.headers.get("content-type") || "", /application\\/rss\\+xml/, "RSS feed must use its XML content type");
+    assert.match(await rss.text(), /<rss\\b/, "RSS feed must return RSS XML");
+  } else {
+    assert.equal((await request("/blog/")).status, 404, "disabled blog route must not be served");
+    assert.equal((await request("/rss.xml")).status, 404, "RSS route must not be served when blog is disabled");
+  }
 
   const sitemap = await request("/sitemap-index.xml");
   assert.equal(sitemap.status, 200, "sitemap index must return HTTP 200");
@@ -90,14 +104,16 @@ try {
   assert.equal(robots.status, 200, "generated robots.txt must return HTTP 200");
   assert.match(await robots.text(), /Sitemap:/, "robots.txt must declare sitemap");
 
-  const draft = await request("/blog/example-article/");
-  assert.equal(draft.status, 404, "draft articles must not receive public routes");
+  if (blogEnabled) {
+    const draft = await request("/blog/example-article/");
+    assert.equal(draft.status, 404, "draft articles must not receive public routes");
+  }
 
   const missing = await request("/route-that-does-not-exist");
   assert.equal(missing.status, 404, "unknown routes must return HTTP 404");
-  assert.match(await missing.text(), /<h1\b/, "404 response must contain a main heading");
+  assert.match(await missing.text(), /<h1\\b/, "404 response must contain a main heading");
 
-  console.log("[worker-smoke] Passed: " + generatedPages.length + " generated pages, blog " + (blogEnabled ? "enabled" : "disabled") + ", sitemap, robots, social preview, native share, PWA assets, draft exclusion and custom 404.");
+  console.log("[worker-smoke] Passed: " + generatedPages.length + " generated pages, blog " + (blogEnabled ? "enabled" : "disabled") + ", RSS, sitemap, robots, social preview, native share, PWA assets and custom 404.");
 } catch (error) {
   console.error("[worker-smoke] Failed:", error);
   process.exitCode = 1;
@@ -108,7 +124,7 @@ try {
     child.kill("SIGTERM");
   }
   await Promise.race([
-    new Promise((resolve) => child.once("exit", resolve)),
+    new Promise((resolveExit) => child.once("exit", resolveExit)),
     delay(5000),
   ]);
   if (child.pid && process.platform !== "win32") {
