@@ -1,12 +1,12 @@
 import { spawn } from "node:child_process";
 import assert from "node:assert/strict";
-import { readdirSync } from "node:fs";
-import { relative, resolve } from "node:path";
+import { readFileSync, readdirSync } from "node:fs";
+import { relative, resolve, sep } from "node:path";
 
 const port = 8787;
 const origin = "http://127.0.0.1:" + port;
 const assetsDir = resolve(".cloudflare/output/v1/workers/default/assets");
-const configSource = (await import("node:fs")).readFileSync("src/config/site.ts", "utf8");
+const configSource = readFileSync("src/config/site.ts", "utf8");
 const blogEnabled = /blog:\s*\{\s*enabled:\s*true/.test(configSource);
 const walk = (directory) => readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
   const path = resolve(directory, entry.name);
@@ -47,7 +47,7 @@ try {
   assert.ok(generatedPages.some((path) => relative(assetsDir, path) === "index.html"), "homepage must be generated");
 
   for (const file of generatedPages) {
-    const relativePath = relative(assetsDir, file).replace(/\\\\/g, "/");
+    const relativePath = relative(assetsDir, file).split(sep).join("/");
     const path = relativePath === "index.html"
       ? "/"
       : relativePath.endsWith("/index.html")
