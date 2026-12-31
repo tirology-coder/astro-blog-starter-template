@@ -64,6 +64,12 @@ fixture = replaceRequired(
   "demo site status"
 );
 fixture = replaceRequired(fixture, /url:\s*"https:\/\/example\.com"/, 'url: "https://fixture.test"', "example canonical URL");
+fixture = replaceRequired(fixture, /name:\s*"Перед покупкой — автоподбор и диагностика"/, 'name: "Northstar Field Services"', "default site name");
+fixture = replaceRequired(fixture, /title:\s*"Перед покупкой — независимая проверка автомобиля и диагностика перед покупкой"/, 'title: "Northstar Field Services — Independent Field Support"', "default site title");
+fixture = replaceRequired(fixture, /shortName:\s*"Перед покупкой"/, 'shortName: "Northstar"', "default short site name");
+fixture = replaceRequired(fixture, /mark:\s*"N"/, 'mark: "F"', "default brand mark");
+fixture = replaceRequired(fixture, /name:\s*"АВТОЭКСПЕРТ"/, 'name: "NORTHSTAR"', "default brand name");
+fixture = replaceRequired(fixture, /tagline:\s*"АВТОПОДБОР \/ ДИАГНОСТИКА"/, 'tagline: "FIELD SERVICES"', "default brand tagline");
 fixture = replaceRequired(fixture, /image:\s*"\/og-image\.svg"/, 'image: "/fixture-social.png"', "social image path");
 fixture = replaceRequired(fixture, /imageAlt:\s*"[^"]*"/, 'imageAlt: "Fixture Studio social preview"', "social image alt text");
 fixture = replaceRequired(fixture, /email:\s*""/, 'email: "ci@example.test"', "empty contact email");
@@ -95,6 +101,13 @@ try {
   run(process.execPath, ["scripts/validate-site.mjs"]);
 
   const assets = resolve(".cloudflare/output/v1/workers/default/assets");
+  const homepage = readFileSync(resolve(assets, "index.html"), "utf8");
+  if (!homepage.includes("Northstar Field Services") || !homepage.includes("NORTHSTAR")) {
+    throw new Error("Independent fixture site identity was not rendered");
+  }
+  if (!homepage.includes("https://fixture.test/")) {
+    throw new Error("Independent fixture canonical origin was not rendered");
+  }
   const sitemapIndex = resolve(assets, "sitemap-index.xml");
   const robots = resolve(assets, "robots.txt");
   for (const route of ["offerings/index.html", "company/index.html", "reach-us/index.html"]) {
