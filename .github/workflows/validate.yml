@@ -2,9 +2,9 @@ name: Validate Astro and Cloudflare Worker
 
 on:
   push:
-    branches: [main, security/astro7-cloudflare15]
+    branches: [main, security/astro7-cloudflare15, feat/draygo-net-design-adaptation]
   pull_request:
-    branches: [main]
+    branches: [main, feat/universal-config-driven-pwa]
 
 permissions:
   contents: read
