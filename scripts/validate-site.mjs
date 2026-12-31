@@ -1,5 +1,7 @@
 import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
 import { resolve, relative, join } from "node:path";
+import { siteConfig } from "../src/config/site.ts";
+import { schemaOrgTypes } from "../src/config/schema-types.ts";
 
 const assetsDir = resolve(".cloudflare/output/v1/workers/default/assets");
 const configPath = resolve("src/config/site.ts");
@@ -8,28 +10,23 @@ if (!existsSync(assetsDir)) { fail("Cloudflare assets directory is missing; run 
 if (!existsSync(configPath)) { fail("central site config is missing"); process.exit(); }
 
 const configSource = readFileSync(configPath, "utf8");
-const schemaTypesPath = resolve("src/config/schema-types.ts");
-const schemaTypesSource = existsSync(schemaTypesPath) ? readFileSync(schemaTypesPath, "utf8") : "";
-const allowedSchemaTypes = new Set([...schemaTypesSource.matchAll(/"([A-Z][A-Za-z0-9]*)"/g)].map((match) => match[1]));
-const configuredEntityType = configSource.match(/["@']@type["']:\s*["']([^"']+)["']/)?.[1];
-if (!configuredEntityType || !allowedSchemaTypes.has(configuredEntityType)) fail("site.schema @type must use a supported Schema.org type from src/config/schema-types.ts");
-const siteStatus = configSource.match(/\bstatus:\s*["'](demo|production)["']/)?.[1];
-if (!siteStatus) fail("site.status must be explicitly set to demo or production");
-const blogEnabled = configSource.match(/blog:\s*\{\s*enabled:\s*(true|false)/)?.[1] === "true";
-const pagesBlock = configSource.match(/\bpages:\s*\[([\s\S]*?)\n\s*\],\s*\n\s*blog:/)?.[1] ?? "";
-const configuredPageSlugs = [...pagesBlock.matchAll(/\bslug:\s*["\x27]([^"\x27]+)["\x27]/g)].map((match) => match[1]);
+const allowedSchemaTypes = new Set(schemaOrgTypes);
+const configuredEntityType = siteConfig.site.schema["@type"];
+if (!allowedSchemaTypes.has(configuredEntityType)) fail("site.schema @type must use a supported Schema.org type from src/config/schema-types.ts");
+const siteStatus = siteConfig.site.status;
+const blogEnabled = siteConfig.blog.enabled;
+const configuredPageSlugs = siteConfig.pages.map((page) => page.slug);
 if (siteStatus === "production") {
   const placeholders = ["Northline Studio", "astro-blog-starter-template", "Опишите", "Продукт 01", "Проект / продукт 01", "Добавьте email", "Предварительный социальный preview", "КРАТКОЕ ОПИСАНИЕ ПРОЕКТА", "Коротко объясните", "Перечислите основные услуги", "Покажите реальные проекты", "Расскажите, кто стоит", ...(blogEnabled ? ["Публикации готовятся"] : [])];
   for (const placeholder of placeholders) {
     if (configSource.includes(placeholder)) fail("production config still contains demo placeholder: " + placeholder);
   }
-  const origin = configSource.match(/\burl:\s*["'](https:\/\/[^"']+)["']/)?.[1] ?? "";
+  const origin = siteConfig.site.url;
   if (!origin || /workers\.dev|example\./i.test(origin)) fail("production requires the real canonical HTTPS origin");
-  const socialImage = configSource.match(/\bsocial:\s*\{[\s\S]*?\bimage:\s*["\x27]([^"\x27]+)["\x27]/)?.[1] ?? "";
+  const socialImage = siteConfig.site.social.image;
   if (!/\.(?:png|jpe?g|webp)(?:\?|$)/i.test(socialImage)) fail("production requires a raster social preview image (PNG, JPEG or WebP)");
   if (socialImage.startsWith("/") && !existsSync(resolve(assetsDir, socialImage.slice(1)))) fail("configured production social preview image does not exist in the build output");
-  const contactBlock = configSource.match(/\bcontact:\s*\{([\s\S]*?)\n\s*\},/)?.[1] ?? "";
-  if (!/\b(?:email|phone|telegram|website):\s*["'][^"']+["']/.test(contactBlock)) fail("production requires at least one configured contact channel");
+  if (![siteConfig.contact.email, siteConfig.contact.phone, siteConfig.contact.telegram, siteConfig.contact.website].some((value) => typeof value === "string" && value.trim().length > 0)) fail("production requires at least one configured contact channel");
 }
 
 const walk = (directory) => readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
