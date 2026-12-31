@@ -68,3 +68,10 @@
  .workbench-caption{font-size:7px;gap:10px;flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){.choice,.workbench-preview,.preview-art-shape{transition:none}}
+
+.workbench-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:-8px 0 24px}
+.surprise-button{appearance:none;border:0;background:#d45e3b;color:#fff;padding:14px 18px;font:11px var(--mono);letter-spacing:.02em;cursor:pointer;transition:transform .18s,background .18s}
+.surprise-button:hover{background:#a94328;transform:translateY(-2px)}
+.surprise-button:focus-visible{outline:2px solid #25251f;outline-offset:3px}
+.workbench-hint{font:9px var(--mono);letter-spacing:.07em;color:#716b60}
+@media(max-width:760px){.workbench-actions{align-items:flex-start;flex-direction:column;gap:11px}.surprise-button{width:100%;text-align:left}}
