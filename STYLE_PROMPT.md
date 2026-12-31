@@ -14,13 +14,7 @@ This document defines the visual quality bar for the reusable starter. It supple
 Use a system font stack first; do not load external fonts by default. Keep article body copy readable with a line length around 65–72ch and comfortable line-height. Use tabular numerals for dates, prices, percentages and IDs. Check Cyrillic glyph coverage before adding any web font.
 
 ## Page structure
-The default compact site includes:
-- Home
-- Services / products
-- About
-- Contact
-- Blog index
-- Individual Markdown article pages
+The homepage is always generated at `/`. Additional information pages are generated only from `siteConfig.pages`; slugs and page composition are configuration-driven, not a fixed list. The optional blog adds its index and individual Markdown article routes only when `siteConfig.blog.enabled` is true. The default configuration is an example, not a mandatory page structure.
 
 The homepage can also render selected data-driven sections: intro, services, products, projects, process and FAQ. Do not add a page, archive or section merely to fill space. Every page must have a distinct user purpose and unique content.
 
