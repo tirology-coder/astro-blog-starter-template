@@ -36,8 +36,11 @@ if (existsSync(contentDir)) {
   for (const path of walk(contentDir).filter((entry) => /\.(?:md|mdx)$/i.test(entry))) {
     const source = readFileSync(path, "utf8");
     const imagePath = source.match(/^image:\s*["']?(\/[^"'\r\n]+)["']?\s*$/m)?.[1];
-    if (imagePath && !existsSync(resolve("public", imagePath.slice(1)))) {
-      fail(relative(contentDir, path) + ": article image asset does not exist in public: " + imagePath);
+    if (imagePath) {
+      const publicRoot = resolve("public");
+      const imageFile = resolve(publicRoot, imagePath.slice(1));
+      if (!imageFile.startsWith(publicRoot + "/")) fail(relative(contentDir, path) + ": article image path escapes the public directory: " + imagePath);
+      else if (!existsSync(imageFile)) fail(relative(contentDir, path) + ": article image asset does not exist in public: " + imagePath);
     }
   }
 }
@@ -101,7 +104,11 @@ for (const path of htmlFiles) {
 
   const ogImage = html.match(/<meta\b[^>]*property=["']og:image["'][^>]*content=["']([^"']+)["']/i)?.[1];
   if (!ogImage || !/^https:\/\//.test(ogImage)) fail(name + ": social image must be an absolute HTTPS URL");
-  if ([...html.matchAll(/<img\b(?![^>]*\balt=)[^>]*>/gi)].length) fail(name + ": image missing alt text");
+  const images = [...html.matchAll(/<img\b[^>]*>/gi)].map((match) => match[0]);
+  for (const image of images) {
+    if (!/\balt=["\x27][^"\x27]*["\x27]/i.test(image)) fail(name + ": image missing alt text (use empty alt for decorative images)");
+    if (!/\bwidth=["\x27]\d+["\x27]/i.test(image) || !/\bheight=["\x27]\d+["\x27]/i.test(image)) fail(name + ": image must declare intrinsic width and height to reserve layout space");
+  }
 
   const anchors = [...html.matchAll(/href=["']#([^"']+)["']/g)].map((match) => match[1]);
   for (const target of anchors) if (!ids.includes(target)) fail(name + ": anchor target #" + target + " does not exist");
@@ -234,4 +241,4 @@ else {
 if (!existsSync(file("app.js"))) fail("app.js missing");
 
 if (process.exitCode) console.error("[site-check] Site integrity checks failed.");
-else console.log("[site-check] Passed: " + htmlFiles.length + " generated HTML pages; blog " + (blogEnabled ? "enabled" : "disabled") + "; metadata/canonicals, JSON-LD, social previews, sitemap, robots, 404, PWA assets, CSP and internal anchors.");
+else console.log("[site-check] Passed: " + htmlFiles.length + " generated HTML pages; blog " + (blogEnabled ? "enabled" : "disabled") + "; metadata/canonicals, JSON-LD, social previews, sitemap, robots, image alt/dimensions, 404, PWA assets, CSP and internal anchors.");
