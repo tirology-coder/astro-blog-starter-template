@@ -6,7 +6,7 @@ import SiteFooter from "../components/SiteFooter.astro";
 import ContactSection from "../components/ContactSection.astro";
 import SectionRenderer from "../components/SectionRenderer.astro";
 
-const { site, brand, hero } = siteConfig;
+const { site, brand, hero, ui } = siteConfig;
 ---
 <!doctype html>
 <html lang={site.language}>
@@ -14,7 +14,7 @@ const { site, brand, hero } = siteConfig;
     <SeoHead pageTitle={site.title} description={site.description} canonicalPath="/" schemaType="WebPage" />
   </head>
   <body data-theme={site.theme} data-accent={site.accent}>
-    <a class="skip-link" href="#main-content">К содержанию</a>
+    <a class="skip-link" href="#main-content">{ui.skipToContent}</a>
     <SiteHeader activePath="/" />
     <main id="main-content" tabindex="-1">
       <section class="hero" aria-labelledby="page-title">
