@@ -1,6 +1,6 @@
 {
-  "name": "autopodbor-hu",
-  "description": "Независимая проверка подержанных автомобилей перед покупкой в Венгрии.",
+  "name": "universal-astro-pwa-starter",
+  "description": "Config-driven Astro PWA starter for business websites, SEO pages and Markdown blogs.",
   "dependencies": {
     "@astrojs/cloudflare": "^15.0.1",
     "@astrojs/mdx": "8.2.1",
@@ -18,16 +18,17 @@
   "private": true,
   "scripts": {
     "astro": "astro",
-    "build": "astro build",
-    "check": "astro build && node scripts/validate-site.mjs && tsc && cf deploy --dry-run",
-    "deploy": "cf deploy",
+    "build": "node scripts/build.mjs",
+    "check": "node --check public/sw.js && node scripts/build.mjs && node scripts/validate-site.mjs && tsc && node scripts/cloudflare-deploy.mjs --dry-run && node scripts/build.mjs --clean-only && node scripts/validate-site.mjs",
+    "deploy": "node scripts/cloudflare-deploy.mjs",
     "dev": "astro dev",
-    "preview": "astro build && astro preview",
+    "preview": "node scripts/build.mjs && astro preview",
     "generate-types": "cf workers types"
   },
   "type": "module",
   "overrides": {
     "css-what": "8.1.0",
-    "domutils": "4.1.2"
+    "domutils": "4.1.2",
+    "ws": "8.23.4"
   }
 }

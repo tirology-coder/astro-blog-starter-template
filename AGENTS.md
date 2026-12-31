@@ -1,129 +1,60 @@
-# Product UI & Content Rules — АВТОПОДБОР HU
+# Universal Astro PWA Template
 
-Стандарт обязателен для всех новых страниц, компонентов, текстов и изменений интерфейса. Применять при генерации кода и проверке каждого PR.
+## Purpose
+Reusable, config-driven static site for business and personal websites. Configured information pages are generated from `siteConfig.pages`; the Markdown article blog is optional (`siteConfig.blog.enabled`). Keep it fast, accessible, crawlable, secure and usable without JavaScript.
 
-## 1. Продуктовая позиция
 
-- Продукт: независимая проверка конкретного подержанного автомобиля перед покупкой в Венгрии.
-- Клиент уже нашёл автомобиль; услуга не позиционируется как поиск машины с нуля.
-- Сначала объяснять результат услуги, состав проверки и ограничения. Не продавать абстрактные преимущества.
-- Язык: русский. Формулировки короткие, конкретные и понятные неспециалисту.
+## 24-hour prompt-to-live target
 
-## 2. Запрещено
+A standard site should be publishable within 24 hours from a complete project prompt, provided the deployment account, repository connection and domain access are already available. The normal path is AI-led fact intake and research, config/content generation, build and validation, then automatic Cloudflare Workers deployment from the connected Git branch.
 
-- Рекламные штампы: «индивидуальный подход», «команда профессионалов», «лучшее качество», «полный контроль», «без риска», «под ключ» и аналогичные обещания без проверяемого содержания.
-- Выдуманные отзывы, кейсы, автомобили, дефекты, цены, сроки, пробеги, проценты, гарантии, квалификации и результаты.
-- Фиктивные контакты, номера телефонов, адреса, домены и ссылки.
-- Декоративные блоки с нумерацией 01/02/03 без полезных данных.
-- Большие hero-баннеры, стоковые фотографии, градиентные пятна, абстрактные иллюстрации и декоративная анимация.
-- Пустые секции «Преимущества» и «Отзывы», SEO-тексты ради объёма и блогерская подача.
+Treat 24 hours as a delivery target, not a promise that external account approval, domain registration, DNS propagation, missing client facts or third-party outages can be controlled. Do not invent business facts to meet the deadline. Escalate only missing launch-critical inputs; defer optional polish and nonessential features. The reusable template must not require per-site programming for standard pages, navigation, blog, SEO metadata or social sharing.
 
-## 3. Первый экран
+## Content model
+- `src/config/site.ts` is the single editing point for site facts, brand, navigation, homepage, configured information pages, optional blog, shared sections and social identity.
+- `src/content/blog/` holds long-form Markdown articles; optional MDX is available through the existing integration when needed. Validate frontmatter through the single Astro content collection in `src/content.config.ts`.
+- The homepage is the only universally required content route. `siteConfig.pages` defines additional information routes; do not require a fixed page count or fixed page names.
+- When `siteConfig.blog.enabled` is true, generate `/blog/`, each published `/blog/<slug>/` route and RSS. When false, omit blog routes and RSS output, navigation links and RSS discovery metadata.
+- Main navigation stays compact. An optional single-level dropdown is reserved in `siteConfig.dropdown`; it is disabled and empty by default. Add links to existing or separately configured routes there without creating pages just to populate the menu. Desktop and mobile navigation must expose the same links.
+- Draft and future-dated articles must never appear in the public blog index, article routes, RSS or sitemap. When the blog is disabled, none of its routes or RSS output may be published.
+- Do not create tag/category archives, author pages, search UI, pagination, CMS, database or extra content subsystems until real scale or user needs justify them.
 
-В пределах первого экрана пользователь должен понять:
-1. Что проверяется: конкретный подержанный автомобиль до покупки.
-2. Что получает клиент: только фактически подтверждённый перечень результатов проверки.
-3. Где оказывается услуга: Венгрия.
-4. Как перейти к следующему действию: реальный канал связи, когда он предоставлен, либо рабочая внутренняя ссылка на описание процесса.
+## SEO and sharing
+- Every indexable page needs a unique title, useful description, one H1, canonical URL, crawlable internal links and page-appropriate metadata.
+- Output Open Graph and Twitter metadata, per-article image overrides, Schema.org entities and breadcrumbs. Choose the entity/page `@type` from the curated, compile-time-checked `src/config/schema-types.ts` vocabulary. Production generates and advertises a sitemap; demo pages remain crawlable for their `noindex` directives but do not publish or advertise a sitemap. RSS is conditional on the optional blog.
+- Keep social sharing native: Web Share API where available, clipboard fallback otherwise. No social SDKs, tracking pixels or share counters.
+- Use absolute HTTPS canonical and social-image URLs. Production must use a real 1200×630 PNG/JPEG/WebP social image; the generated SVG is demo-only and the production validator rejects it.
+- Use BlogPosting structured data only for real published articles, with visible publication dates and a real author or configured organization.
+- Never add meta keywords, keyword stuffing, fabricated FAQ, fake authorship, reviews, links, metrics or schema properties.
 
-Рядом показывать компактный UI-артефакт: структуру отчёта, чек-лист осмотра, фрагмент журнала или статус проверки.
+## AI ownership
+AI handles market research, search intent, keyword selection, content strategy, article drafting, fact checking and editorial audits. The Astro template renders the supplied content and implements minimum technical plumbing. Do not build an SEO engine, dashboard, scoring system, keyword database, analytics platform or manual SEO workflow.
 
-Если реальные данные ещё не предоставлены:
-- не имитировать завершённую проверку;
-- явно подписывать макет как «структура отчёта» или «пример полей»;
-- использовать нейтральные состояния вроде «не проверено» / «данные не внесены»;
-- не показывать выдуманные значения.
+## Production and trust
+The default `site.status` is `demo`; generated pages must be `noindex, nofollow` until the real site is ready. Before production, replace sample facts and content, set the canonical HTTPS origin, configure contact channels, publish at least one useful article, supply a real raster social image and verify article facts. Never invent reviews, customers, case studies, metrics, prices, contact details, certifications or guarantees.
 
-Контактный канал, цены и сроки не заполнять догадками. До их подтверждения не создавать фиктивных CTA.
+## Architecture
+- Astro static output + TypeScript.
+- External CSS; strict CSP disallows inline styles and executable inline scripts.
+- Minimal progressive JavaScript; content and navigation work without it.
+- No required CMS, database, account system, analytics, external font or cookie banner.
+- Cloudflare Worker configuration remains in `cloudflare.config.ts`.
+- Canonical origin is sourced from the central site config.
 
-## 4. Контент и доказательства
+## PWA
+Manifest generated from config. The build generates config-colored 192×192 and 512×512 PNG PWA icons plus a 180×180 Apple touch icon using Node built-ins; retain SVG fallbacks and do not add an image dependency. Service worker is progressive enhancement and must not block core site functionality. Cache only intended same-origin GET resources. Version cache when changing strategy or shell assets. Never cache cross-origin or non-GET requests. Runtime navigation caching is network-first and stores only successful same-origin HTML responses without query strings or authorization headers, excluding `private` and `no-store` responses. Keep a strict maximum of 30 cached pages and preserve the offline fallback. CSS/JS asset caching remains same-origin and query-free.
 
-Предпочтительные форматы:
-- чек-листы с конкретными пунктами проверки;
-- таблицы параметров и результатов;
-- журнал изменений в стиле changelog;
-- карточки реальных случаев;
-- фрагменты отчёта с пояснением статуса и источника данных.
+## Performance guardrails
+The generated-site validator enforces combined raw CSS ≤100 KB and JavaScript ≤30 KB. These lightweight regression budgets prevent avoidable growth; they do not measure LCP, INP or CLS and must never be reported as Core Web Vitals results. Record field or lab measurements in `SEO_BRIEF.md` with source, date, device and limitations.
 
-Публиковать кейс только при наличии исходных данных и разрешения на раскрытие информации. Персональные данные, VIN, номера регистрации и данные владельцев не публиковать. Если реальных кейсов нет, показывать процесс или структуру отчёта, а не выдуманную ленту.
+## Accessibility and responsive design
+Mobile-first, no horizontal overflow at 320px and 375px, keyboard-operable navigation, visible focus, skip link and reduced-motion support. Keep text readable and contrast adequate. Every interactive control must work.
 
-## 5. Визуальная система
+## Independent AI audits
+For reproducible repository, runtime, PWA, security, accessibility and SEO audits, follow [`AI_AUDIT.md`](./AI_AUDIT.md). Keep template technical SEO separate from the deployed site's actual search performance.
 
-- Референсы: Anduril — инженерная строгость; Substack — спокойная читаемость отчётов; Linear — плотность интерфейса и статусная дисциплина.
-- Product-first, не marketing-first.
-- Строгая сетка, ясная иерархия, компактные блоки.
-- Тонкие границы 1px; тени использовать только при функциональной необходимости.
-- Не более одного акцентного цвета.
-- Приоритет контрасту и читаемости.
-- Моноширинный шрифт использовать для кодов, статусов, технических меток и журналов, не для длинного текста.
+## Validation
+Run `npm ci`, `npm run check`, `node scripts/smoke-worker.mjs` and `npm audit`. The validator must inspect the generated routes rather than assume a fixed number of pages; smoke tests must derive page coverage from build output. Inspect every generated HTML route, Article JSON-LD and supported Schema.org types, social metadata, RSS when enabled, sitemap and sitemap discovery only in production, robots, manifest, PNG icon dimensions and Apple touch icon, 404, CSP, image alt text and intrinsic dimensions, PWA assets, and raw CSS/JS budgets (100 KB / 30 KB). These budgets are regression guardrails, not proof of Core Web Vitals. Inspect `SEO_BRIEF.md` as an internal evidence-led planning artifact; never publish it. Do not claim visual or production verification without performing it.
 
-## 6. Адаптивность и доступность
-
-- Проверять ширину 375px без горизонтальной прокрутки.
-- Таблицы на узких экранах преобразовывать в читаемые карточки или компактные строки; не уменьшать текст до нечитаемого размера.
-- Сохранять семантические заголовки, корректные landmarks, видимый focus, доступные подписи элементов управления и достаточный контраст.
-- Ссылки должны вести к существующим разделам или реальным адресам.
-- Не добавлять интерактивные элементы, которые ничего не делают.
-
-## 7. Тон и редактура
-
-- Сухой, честный, инженерный.
-- Короткие предложения и абзацы.
-- Называть ограничения прямо.
-- Разделять факт, результат проверки и предположение.
-- Указывать, что именно проверено и каким способом, если это известно.
-- Удалять повторения и текст, не помогающий принять решение.
-
-## 8. Технические ограничения проекта
-
-- Стек: Astro 7.5.3, `@astrojs/cloudflare` 15.0.1, Cloudflare CLI `cf` и `@cloudflare/vite-plugin`; Worker configuration is in `cloudflare.config.ts`.
-- Не откатывать Astro или Cloudflare adapter на уязвимые major-линии.
-- Не менять платформу, Worker, маршруты и процесс публикации без обоснованной необходимости.
-- Не добавлять зависимости, CMS, базы данных, формы или серверные функции без конкретной задачи и подтверждённой пользы.
-- Использовать существующие компоненты и стили; новые компоненты делать переиспользуемыми только там, где это оправдано.
-- Не добавлять изображения, если они не несут информационной ценности.
-
-## 9. Проверка перед PR
-
-PR не готов, пока не выполнены применимые проверки:
-- [ ] Первый экран ясно объясняет услугу и следующий шаг.
-- [ ] Все факты, цифры, кейсы и ссылки подтверждены.
-- [ ] Нет рекламных штампов, заглушек и фиктивных данных.
-- [ ] Каждый блок несёт конкретную информацию или функцию.
-- [ ] На ширине 375px нет горизонтальной прокрутки.
-- [ ] Проверены контраст, клавиатурная навигация, focus и семантика.
-- [ ] Ссылки и элементы управления работают.
-- [ ] `npm ci` проходит на lockfile.
-- [ ] `npm run check` проходит: Astro build, site validation, TypeScript и `cf deploy --dry-run`.
-- [ ] `node scripts/smoke-worker.mjs` проверяет локальные HTTP-ответы home, app.js и 404.
-- [ ] `scripts/validate-site.mjs` проверяет production build: отсутствие inline CSS/JS, CSP и security headers в Cloudflare assets.
-- [ ] `npm audit` не сообщает об известных уязвимостях.
-- [ ] Production deployment и DNS не считаются выполненными без отдельной проверки.
-
-## 10. Формат описания изменений
-
-Описывать изменения как GitHub/Linear changelog:
-
-### Changed
-- Что именно изменено.
-
-### Evidence
-- Какой файл, компонент, маршрут или проверка подтверждает изменение.
-
-### Validation
-- Какие команды или проверки выполнены и каков результат.
-
-### Not verified
-- Что осталось непроверенным, включая production deployment, если он не подтверждён.
-
-Не писать «готово», «работает» или «опубликовано» без соответствующей проверки.
-
-## 11. Типографика и визуальные референсы
-
-- Для кириллицы по умолчанию использовать системный стек: `"Helvetica Neue", Helvetica, Arial, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif`. Моноширинный стек: `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace`.
-- Не подключать веб-шрифты, пока не проверены кириллические глифы, начертания и фактический рендер. Не использовать искусственное сжатие и чрезмерный отрицательный letter-spacing.
-- Основной текст: 60–70ch и line-height 1.55–1.65. Технические метки: 10–12px и умеренный letter-spacing. Цены, пробеги, годы, даты и ID — `font-variant-numeric: tabular-nums`.
-- Геометрия 0–6px, hairline 1px, один основной акцент. Семантические статусы показывать только при наличии реальных данных.
-- Первый этап визуальной переработки ограничен первым экраном и CSS-токенами. Не добавлять кейсы, цены, сроки, телефон или Telegram без подтверждения. Структуру отчёта подписывать как макет.
-- Кейс-ленту создавать только из реальных осмотров с разрешением на публикацию.
-- Подробный исполняемый бриф находится в `STYLE_PROMPT.md` и обязателен для визуальных изменений.
+## Change report
+Use Changed / Evidence / Validation / Not verified. Do not claim success beyond evidence.

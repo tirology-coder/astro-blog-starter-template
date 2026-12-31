@@ -3,18 +3,14 @@ import { defineConfig } from "astro/config";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import cloudflare from "@astrojs/cloudflare";
+import { siteConfig } from "./src/config/site.ts";
 
-// Temporary production URL. Replace with the custom domain when it is connected.
 export default defineConfig({
-  site: "https://astro-blog-starter-template.tirology.workers.dev",
+  site: siteConfig.site.url,
   output: "static",
+  trailingSlash: "always",
   session: false,
-  build: {
-    // The strict CSP disallows inline styles; keep even small page styles external.
-    inlineStylesheets: "never",
-  },
-  integrations: [mdx(), sitemap()],
-  adapter: cloudflare({
-    imageService: "compile",
-  }),
+  build: { inlineStylesheets: "never" },
+  integrations: [mdx(), sitemap({ filter: (page) => siteConfig.site.status === "production" && !page.endsWith("/offline.html") && !page.endsWith("/rss.xml") && (siteConfig.blog.enabled || !page.includes("/blog/")) })],
+  adapter: cloudflare({ imageService: "compile" })
 });

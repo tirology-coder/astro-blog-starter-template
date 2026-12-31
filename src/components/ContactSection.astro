@@ -1,0 +1,29 @@
+---
+import { siteConfig } from "../config/site";
+const { contact, ui } = siteConfig;
+const contactLinks = [
+  contact.email ? { label: ui.email, value: contact.email, href: "mailto:" + contact.email } : null,
+  contact.phone ? { label: ui.phone, value: contact.phone, href: "tel:" + contact.phone.replace(/[^+\d]/g, "") } : null,
+  contact.telegram ? { label: "Telegram", value: contact.telegram.replace(/^https?:\/\//, ""), href: contact.telegram.startsWith("http") ? contact.telegram : "https://t.me/" + contact.telegram.replace(/^@/, "") } : null,
+  contact.website ? { label: ui.website, value: contact.website.replace(/^https?:\/\//, ""), href: contact.website.startsWith("http") ? contact.website : "https://" + contact.website } : null,
+].filter((item) => item !== null);
+---
+{contact.enabled && (
+  <section class="contact-section" id={contact.id} aria-labelledby="contact-title">
+    <div class="contact-copy">
+      <p class="eyebrow">{contact.eyebrow}</p>
+      <h2 id="contact-title">{contact.title}</h2>
+      <p>{contact.description}</p>
+      {contact.address && <p class="contact-address">{contact.address}</p>}
+    </div>
+    <div class="contact-panel">
+      {contactLinks.length > 0 ? (
+        <ul class="contact-list">
+          {contactLinks.map((item) => <li><span>{item.label}</span><a href={item.href}>{item.value}<span aria-hidden="true">↗</span></a></li>)}
+        </ul>
+      ) : (
+        <p class="contact-empty">{ui.contactEmpty}</p>
+      )}
+    </div>
+  </section>
+)}

@@ -36,5 +36,25 @@ jobs:
       - name: Smoke-test Worker HTTP responses
         run: node scripts/smoke-worker.mjs
 
+      - name: Validate production SEO and non-default site configuration
+        run: node scripts/test-production-fixture.mjs
+
+
+  audit:
+    name: Dependency security audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22.24.0
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci
+
       - name: Audit all dependencies
         run: npm audit

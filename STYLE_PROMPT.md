@@ -1,64 +1,31 @@
-# Visual & Typography Prompt — АВТОПОДБОР HU
+# Visual System — Universal Astro PWA Template
 
-Используй этот документ как рабочее задание при визуальных изменениях сайта на Astro. Он дополняет `AGENTS.md`; при конфликте соблюдай фактические ограничения проекта и запрет на выдуманные данные.
+This document defines the visual quality bar for the reusable starter. It supplements `AGENTS.md`.
 
-## Референсы и их роль
+## Visual direction
+- Clear, editorial layout inspired by modern product and publishing websites.
+- Strong first-screen proposition, concise supporting text and one primary action.
+- Restrained grid, fine 1px dividers, mostly square geometry and one accent color.
+- Article pages prioritize reading comfort, clear heading hierarchy, dates, author attribution and restrained media.
+- Avoid ornamental gradients, heavy shadows, generic stock photography and motion without a functional purpose.
+- Keep the system neutral enough to support business, service, product, portfolio and editorial content.
 
-- **Anduril — инженерная точность:** строгая модульная сетка, ясная иерархия, крупные технические заголовки, фактура вместо рекламных обещаний. Не копировать милитари-атрибутику и декоративный пафос.
-- **Substack — читаемость:** спокойная типографика, комфортная ширина текста 60–70ch, основной текст с line-height 1.55–1.65, заметки и отчёты как содержательные документы.
-- **Linear (сайт и приложение) — интерфейсная дисциплина:** компактная плотность, тонкие разделители 1px, таблицы, чек-листы, ясные статусы и предсказуемые состояния. Не имитировать продуктовые функции, которых нет на сайте.
+## Typography
+Use a system font stack first; do not load external fonts by default. Keep article body copy readable with a line length around 65–72ch and comfortable line-height. Use tabular numerals for dates, prices, percentages and IDs. Check Cyrillic glyph coverage before adding any web font.
 
-## Кириллица и шрифты
+## Page structure
+The homepage is always generated at `/`. Additional information pages are generated only from `siteConfig.pages`; slugs and page composition are configuration-driven, not a fixed list. The optional blog adds its index and individual Markdown article routes only when `siteConfig.blog.enabled` is true. The default configuration is an example, not a mandatory page structure.
 
-Сначала использовать системный стек без загрузки внешних файлов:
+The homepage can also render selected data-driven sections: intro, services, products, projects, process and FAQ. Do not add a page, archive or section merely to fill space. Every page must have a distinct user purpose and unique content.
 
-```css
-:root {
-  --font-sans: "Helvetica Neue", Helvetica, Arial, -apple-system,
-    BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-    "Liberation Mono", monospace;
-}
-```
+## SEO content ownership
+AI is responsible for project-specific SEO research, search intent, page structure, headings, copy, titles, descriptions, article planning, fact checking and suitable structured data. Store fixed-page content in `src/config/site.ts` and long-form Markdown articles in `src/content/blog/` (optional MDX only when required). Do not introduce SEO dashboards, keyword systems, manual scoring workflows or a CMS.
 
-- Не подключать Inter Display, condensed grotesks или другие веб-шрифты без проверки кириллических глифов, начертаний и реального рендера.
-- Не использовать искусственное сжатие текста через transform или чрезмерный отрицательный letter-spacing.
-- Основной текст: 60–70ch, line-height 1.55–1.65.
-- Технические метки: 10–12px, uppercase, letter-spacing 0.04–0.08em; не делать длинные русские подписи капсом без необходимости.
-- Для цен, годов, пробегов, дат, процентов, номеров и ID: `font-variant-numeric: tabular-nums`.
-- Моноширинный шрифт — для кодов, меток, значений и статусов, не для длинного текста.
-- Если системный рендер на целевых устройствах неудовлетворителен, сначала проверить IBM Plex Sans/Mono или Inter с полноценной кириллицей и только затем принимать решение о локальном подключении. Не добавлять шрифтовые зависимости автоматически.
+## Content integrity
+Replace all sample content before production. Drafts must remain unpublished. Do not invent testimonials, customer logos, metrics, prices, guarantees, awards, project outcomes or contact details. Use meaningful alt text and image captions where useful. Keep sources and verification dates for changing facts in the editorial brief.
 
-## Визуальная система
+## Responsive and accessible behavior
+Check 375px and desktop widths; no horizontal overflow. Maintain semantic landmarks, one H1, ordered headings and descriptive link text. All navigation and sharing controls must work with keyboard and touch. Preserve visible focus and reduced-motion preferences. Do not use inline styles or inline executable scripts; the strict Cloudflare CSP requires external CSS and JavaScript.
 
-- Геометрия: преимущественно прямые углы; радиус 0–6px.
-- Разделение: hairline 1px вместо тяжёлых теней.
-- Нейтральная графитовая или светлая база, один акцентный цвет. Семантические цвета статусов использовать только при наличии реального статуса.
-- Фотографии — только реальные материалы осмотра, если они предоставлены и разрешены к публикации. Не подменять отсутствие фактов стоковыми фото или вымышленными UI-данными.
-- Не создавать бесконечные ленты, блоговые блоки и декоративные номера без содержательной функции.
-
-## Продуктовая структура
-
-- Первый экран должен быстро объяснять: проверка конкретного автомобиля до покупки в Венгрии; что входит в результат; какие ограничения есть; как сделать следующий шаг.
-- Рядом допустим UI-артефакт — структура отчёта, чек-лист или карточка проверки. Если это макет, явно подписать его как структуру/пример полей.
-- Реальные контакты, сроки, тарифы, отзывы и кейсы добавлять только после подтверждения. Не показывать фиктивные телефон, Telegram, городскую зону обслуживания, скидку, вердикт или экономию.
-- Ленту кейсов создавать только из реальных осмотров с разрешением на публикацию. До появления таких данных показывать структуру отчёта и методику, а не фальшивые кейсы.
-- Финальный CTA должен вести на существующий рабочий канал или честно обозначенный следующий шаг. Не выдавать копирование шаблона за отправку заявки.
-
-## Astro и проверка
-
-- Проект: Astro 7.5.3, Cloudflare adapter 15.0.1, Cloudflare CLI `cf` 1.4.x, `@cloudflare/vite-plugin` 2.x; конфигурация Worker находится в `cloudflare.config.ts`.
-- Не менять платформу, Worker, маршруты и процесс публикации без обоснованной необходимости.
-- Проверять desktop и viewport 375px; горизонтальный скролл недопустим.
-- Проверять кириллицу, переносы, контраст, focus, skip-link, canonical и Open Graph без дублей.
-- Не объявлять мобильный рендер визуально проверенным только на основании CSS или успешной сборки.
-- Перед завершением выполнять `npm run check`, `node scripts/smoke-worker.mjs` и `npm audit`.
-- После каждого этапа сообщать Changed / Evidence / Validation / Not verified.
-
-## Порядок реализации
-
-1. Сначала обновить только CSS-токены, шрифтовой стек и первый экран. Сохранить структуру отчёта как явно обозначенный макет. Не добавлять кейсы, контакты, цены и сроки.
-2. Проверить сборку и реальный рендер на 375px и desktop. Зафиксировать проблемы кириллицы и переполнения.
-3. Только после появления реальных данных и проверки первого экрана проектировать ленту кейсов в формате Linear/GitHub changelog.
-4. Отдельно улучшать длинные отчёты и FAQ в спокойной читаемой подаче Substack.
-5. Перед завершением удалить повторения и рекламные клише, не вырезая полезные ограничения и факты.
+## Validation
+Before visual changes, run the project checks. A successful build is not proof of visual correctness: inspect actual mobile and desktop renders before claiming visual verification.
