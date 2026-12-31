@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 
 const port = 8787;
 const origin = "http://127.0.0.1:" + port;
-const child = spawn("npx", ["cf", "dev", "--host", "127.0.0.1", "--port", String(port)], {
+const child = spawn("npx", ["astro", "preview", "--host", "127.0.0.1", "--port", String(port)], {
   stdio: ["ignore", "pipe", "pipe"],
   detached: process.platform !== "win32",
 });
@@ -17,7 +17,7 @@ const request = (path) => fetch(origin + path, { signal: AbortSignal.timeout(500
 async function waitForServer() {
   const deadline = Date.now() + 60000;
   while (Date.now() < deadline) {
-    if (child.exitCode !== null) throw new Error("cf dev exited early (code " + child.exitCode + "):\n" + output);
+    if (child.exitCode !== null) throw new Error("astro preview exited early (code " + child.exitCode + "):\n" + output);
     try {
       const response = await fetch(origin, { signal: AbortSignal.timeout(3000) });
       if (response.status === 200) return;
@@ -26,7 +26,7 @@ async function waitForServer() {
     }
     await delay(500);
   }
-  throw new Error("cf dev did not become ready in 60 seconds:\n" + output);
+  throw new Error("astro preview did not become ready in 60 seconds:\n" + output);
 }
 
 try {
