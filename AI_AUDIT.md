@@ -12,7 +12,7 @@ Before analysis or changes:
 
 1. Identify the repository, current branch, current commit SHA and target environment.
 2. Inspect the working tree for uncommitted changes. Never overwrite or discard user work.
-3. Read this file, `AGENTS.md`, `README.md` and `STYLE_PROMPT.md`.
+3. Read this file, `AGENTS.md`, `README.md`, `STYLE_PROMPT.md` and `SEO_BRIEF.md` when present. Treat the brief as internal planning context, not a second source of published facts.
 4. Inspect the current implementation rather than relying on prior reports, cached context, issue descriptions or assumptions.
 5. Check the current pull request and latest CI run when relevant. Match every reported result to the exact commit SHA.
 6. Record what could not be accessed or verified.
