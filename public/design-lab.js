@@ -133,7 +133,7 @@
       kaleido.dataset.recipe=selected.id;
       kaleido.style.setProperty("--k-bg",selected.bg);
       kaleido.style.setProperty("--k-ink",selected.ink);
-      kaleido.style.setProperty("--k-accent",selected.accent);
+      kaleido.style.setProperty("--k-accent",accent);
       kaleido.style.setProperty("--k-muted",selected.muted);
       const put=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
       const html=(id,value)=>{const el=document.getElementById(id);if(el)el.innerHTML=value;};
