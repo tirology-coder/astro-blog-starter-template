@@ -8,6 +8,7 @@ const origin = "http://127.0.0.1:" + port;
 const assetsDir = resolve(".cloudflare/output/v1/workers/default/assets");
 const configSource = readFileSync("src/config/site.ts", "utf8");
 const blogEnabled = /blog:\s*\{\s*enabled:\s*true/.test(configSource);
+const demoMode = /status:\s*["']demo["']/.test(configSource);
 const walk = (directory) => readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
   const path = resolve(directory, entry.name);
   return entry.isDirectory() ? walk(path) : [path];
@@ -55,22 +56,22 @@ try {
         : "/" + relativePath;
     const page = await request(path);
     assert.equal(page.status, 200, path + " must return HTTP 200");
-    assert.match(await page.text(), /<h1\\b/, path + " must render a main heading");
+    assert.match(await page.text(), /<h1\b/, path + " must render a main heading");
   }
 
   const home = await request("/");
   const homeHtml = await home.text();
   assert.match(homeHtml, /property="og:image"/, "homepage must expose social preview metadata");
   assert.match(homeHtml, /name="twitter:card"/, "homepage must expose Twitter card metadata");
-  assert.match(homeHtml, /noindex, nofollow/, "demo homepage must not be indexed");
+  assert.match(homeHtml, demoMode ? /noindex, nofollow/ : /index, follow/, "homepage robots policy must match site status");
   assert.match(homeHtml, /data-share-button/, "homepage must expose a working share control");
 
   const app = await request("/app.js");
   assert.equal(app.status, 200, "external app.js must be served");
   const appJs = await app.text();
-  assert.match(appJs, /serviceWorker\\.register/, "app.js must register the service worker");
-  assert.match(appJs, /navigator\\.share/, "app.js must support native sharing");
-  assert.match(appJs, /clipboard\\.writeText/, "app.js must support copying a link");
+  assert.match(appJs, /serviceWorker\.register/, "app.js must register the service worker");
+  assert.match(appJs, /navigator\.share/, "app.js must support native sharing");
+  assert.match(appJs, /clipboard\.writeText/, "app.js must support copying a link");
 
   const manifest = await request("/manifest.webmanifest");
   assert.equal(manifest.status, 200, "generated PWA manifest must return HTTP 200");
@@ -90,8 +91,8 @@ try {
   if (blogEnabled) {
     const rss = await request("/rss.xml");
     assert.equal(rss.status, 200, "RSS feed must return HTTP 200");
-    assert.match(rss.headers.get("content-type") || "", /application\\/rss\\+xml/, "RSS feed must use its XML content type");
-    assert.match(await rss.text(), /<rss\\b/, "RSS feed must return RSS XML");
+    assert.match(rss.headers.get("content-type") || "", /application\/rss\+xml/, "RSS feed must use its XML content type");
+    assert.match(await rss.text(), /<rss\b/, "RSS feed must return RSS XML");
   } else {
     assert.equal((await request("/blog/")).status, 404, "disabled blog route must not be served");
     assert.equal((await request("/rss.xml")).status, 404, "RSS route must not be served when blog is disabled");
@@ -111,7 +112,7 @@ try {
 
   const missing = await request("/route-that-does-not-exist");
   assert.equal(missing.status, 404, "unknown routes must return HTTP 404");
-  assert.match(await missing.text(), /<h1\\b/, "404 response must contain a main heading");
+  assert.match(await missing.text(), /<h1\b/, "404 response must contain a main heading");
 
   console.log("[worker-smoke] Passed: " + generatedPages.length + " generated pages, blog " + (blogEnabled ? "enabled" : "disabled") + ", RSS, sitemap, robots, social preview, native share, PWA assets and custom 404.");
 } catch (error) {
