@@ -1,6 +1,6 @@
 ---
 import { siteConfig } from "../config/site";
-const { site, brand } = siteConfig;
+const { site, brand, ui } = siteConfig;
 ---
 <!doctype html>
 <html lang={site.language}>
@@ -10,14 +10,14 @@ const { site, brand } = siteConfig;
     <meta name="robots" content="noindex, follow" />
     <meta name="theme-color" content={site.themeColor} />
     <link rel="stylesheet" href="/site.css" />
-    <title>Страница не найдена — {site.name}</title>
+    <title>{ui.notFoundTitle} — {site.name}</title>
   </head>
   <body data-theme={site.theme} data-accent={site.accent}>
     <main class="not-found">
       <p class="eyebrow">404 / NOT FOUND</p>
-      <h1>Такой страницы нет.</h1>
-      <p>Адрес мог измениться или страница была удалена.</p>
-      <a class="primary-link" href="/">{brand.name} — на главную <span aria-hidden="true">↗</span></a>
+      <h1>{ui.notFoundHeading}</h1>
+      <p>{ui.notFoundDescription}</p>
+      <a class="primary-link" href="/">{brand.name} — {ui.backHome} <span aria-hidden="true">↗</span></a>
     </main>
   </body>
 </html>
