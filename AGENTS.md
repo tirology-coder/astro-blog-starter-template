@@ -21,7 +21,7 @@ Treat 24 hours as a delivery target, not a promise that external account approva
 
 ## SEO and sharing
 - Every indexable page needs a unique title, useful description, one H1, canonical URL, crawlable internal links and page-appropriate metadata.
-- Output Open Graph and Twitter metadata, per-article image overrides, Schema.org entities and breadcrumbs. Production generates and advertises a sitemap; demo pages remain crawlable for their `noindex` directives but do not publish or advertise a sitemap. RSS is conditional on the optional blog.
+- Output Open Graph and Twitter metadata, per-article image overrides, Schema.org entities and breadcrumbs. Choose the entity/page `@type` from the curated, compile-time-checked `src/config/schema-types.ts` vocabulary. Production generates and advertises a sitemap; demo pages remain crawlable for their `noindex` directives but do not publish or advertise a sitemap. RSS is conditional on the optional blog.
 - Keep social sharing native: Web Share API where available, clipboard fallback otherwise. No social SDKs, tracking pixels or share counters.
 - Use absolute HTTPS canonical and social-image URLs. Production must use a real 1200×630 PNG/JPEG/WebP social image; the generated SVG is demo-only and the production validator rejects it.
 - Use BlogPosting structured data only for real published articles, with visible publication dates and a real author or configured organization.
@@ -51,7 +51,7 @@ Mobile-first, no horizontal overflow at 320px and 375px, keyboard-operable navig
 For reproducible repository, runtime, PWA, security, accessibility and SEO audits, follow [`AI_AUDIT.md`](./AI_AUDIT.md). Keep template technical SEO separate from the deployed site's actual search performance.
 
 ## Validation
-Run `npm ci`, `npm run check`, `node scripts/smoke-worker.mjs` and `npm audit`. The validator must inspect the generated routes rather than assume a fixed number of pages; smoke tests must derive page coverage from build output. Inspect every generated HTML route, Article JSON-LD, social metadata, RSS when enabled, sitemap and sitemap discovery only in production, robots, manifest, 404, CSP, image alt text and intrinsic dimensions, and PWA assets. Do not claim visual or production verification without performing it.
+Run `npm ci`, `npm run check`, `node scripts/smoke-worker.mjs` and `npm audit`. The validator must inspect the generated routes rather than assume a fixed number of pages; smoke tests must derive page coverage from build output. Inspect every generated HTML route, Article JSON-LD and supported Schema.org types, social metadata, RSS when enabled, sitemap and sitemap discovery only in production, robots, manifest, PNG icon dimensions and Apple touch icon, 404, CSP, image alt text and intrinsic dimensions, PWA assets, and raw CSS/JS budgets (100 KB / 30 KB). These budgets are regression guardrails, not proof of Core Web Vitals. Inspect `SEO_BRIEF.md` as an internal evidence-led planning artifact; never publish it. Do not claim visual or production verification without performing it.
 
 ## Change report
 Use Changed / Evidence / Validation / Not verified. Do not claim success beyond evidence.
