@@ -11,6 +11,8 @@ const configSource = readFileSync(configPath, "utf8");
 const siteStatus = configSource.match(/\bstatus:\s*["'](demo|production)["']/)?.[1];
 if (!siteStatus) fail("site.status must be explicitly set to demo or production");
 const blogEnabled = configSource.match(/blog:\s*\{\s*enabled:\s*(true|false)/)?.[1] === "true";
+const pagesBlock = configSource.match(/\\bpages:\\s*\\[([\\s\\S]*?)\\n\\s*\\],\\s*\\n\\s*blog:/)?.[1] ?? "";
+const configuredPageSlugs = [...pagesBlock.matchAll(/\\bslug:\\s*["\x27]([^"\x27]+)["\x27]/g)].map((match) => match[1]);
 if (siteStatus === "production") {
   const placeholders = ["Northline Studio", "astro-blog-starter-template", "Опишите", "Продукт 01", "Проект / продукт 01", "Добавьте email", "Предварительный социальный preview", "КРАТКОЕ ОПИСАНИЕ ПРОЕКТА", "Коротко объясните", "Перечислите основные услуги", "Покажите реальные проекты", "Расскажите, кто стоит", ...(blogEnabled ? ["Публикации готовятся"] : [])];
   for (const placeholder of placeholders) {
@@ -47,6 +49,11 @@ const canonicalPages = new Map();
 const pageTitles = new Set();
 const pageDescriptions = new Set();
 const file = (name) => resolve(assetsDir, name);
+if (new Set(configuredPageSlugs).size !== configuredPageSlugs.length) fail("configured information page slugs must be unique");
+for (const slug of configuredPageSlugs) {
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || slug === "blog") fail("invalid or reserved configured page slug: " + slug);
+  if (!existsSync(file(slug + "/index.html"))) fail("configured information page was not generated: /" + slug + "/");
+}
 
 if (!htmlFiles.some((path) => relative(assetsDir, path) === "index.html")) fail("homepage index.html is missing");
 if (!htmlFiles.length) fail("no generated HTML pages found");
