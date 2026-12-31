@@ -75,6 +75,7 @@ This library contains original summaries and implementation guidance. It links t
 
 The working catalogue and its operating files:
 
+- [Search Agent](./search-agent.md) — multi-source discovery, inspection, evidence and experiment workflow.
 - [Design Library](./design-library.md) — source queues, taxonomy, evidence rules and reusable design-record template.
 - [Research Log](./research-log.md) — dated record of actual inspections, findings and prototypes.
 - [Design Record JSON Schema](./design-record.schema.json) — machine-readable structure for future searchable tooling.
