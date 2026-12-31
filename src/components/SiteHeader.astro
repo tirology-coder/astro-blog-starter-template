@@ -1,6 +1,8 @@
 ---
 import { siteConfig } from "../config/site";
-const { site, brand, navigation, dropdown, contact } = siteConfig;
+const { site, brand, dropdown, contact } = siteConfig;
+const navigation = siteConfig.navigation.filter((item) => siteConfig.blog.enabled || item.href !== "/blog/");
+const hasContactPage = siteConfig.pages.some((page) => page.slug === "contact");
 const { activePath = "/" } = Astro.props as { activePath?: string };
 ---
 <header class="site-header" id="top">
@@ -26,5 +28,5 @@ const { activePath = "/" } = Astro.props as { activePath?: string };
       </details>}
     </div>
   </details>
-  {contact.enabled && <a class="header-link" href="/contact/"><span>{contact.ctaLabel}</span><span aria-hidden="true">↗</span></a>}
+  {contact.enabled && hasContactPage && <a class="header-link" href="/contact/"><span>{contact.ctaLabel}</span><span aria-hidden="true">↗</span></a>}
 </header>
