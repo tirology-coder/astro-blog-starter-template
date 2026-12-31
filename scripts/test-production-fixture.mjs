@@ -1,13 +1,59 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { spawnSync } from "node:child_process";
+import { deflateSync } from "node:zlib";
 
 const configPath = resolve("src/config/site.ts");
 const original = readFileSync(configPath, "utf8");
+const fixtureImagePath = resolve("public/fixture-social.png");
 
 function replaceRequired(source, pattern, replacement, label) {
   if (!pattern.test(source)) throw new Error("Production fixture could not find " + label);
   return source.replace(pattern, replacement);
+}
+
+function createFixturePng(width, height) {
+  const crcTable = Array.from({ length: 256 }, (_, value) => {
+    let crc = value;
+    for (let bit = 0; bit < 8; bit++) crc = crc & 1 ? 0xedb88320 ^ (crc >>> 1) : crc >>> 1;
+    return crc >>> 0;
+  });
+  const crc32 = (buffer) => {
+    let crc = 0xffffffff;
+    for (const byte of buffer) crc = crcTable[(crc ^ byte) & 0xff] ^ (crc >>> 8);
+    return (crc ^ 0xffffffff) >>> 0;
+  };
+  const chunk = (type, payload = Buffer.alloc(0)) => {
+    const body = Buffer.concat([Buffer.from(type), payload]);
+    const length = Buffer.alloc(4);
+    length.writeUInt32BE(payload.length);
+    const checksum = Buffer.alloc(4);
+    checksum.writeUInt32BE(crc32(body));
+    return Buffer.concat([length, body, checksum]);
+  };
+  const pixels = Buffer.alloc((width * 4 + 1) * height);
+  for (let y = 0; y < height; y++) {
+    const row = y * (width * 4 + 1);
+    pixels[row] = 0;
+    for (let x = 0; x < width; x++) {
+      const offset = row + 1 + x * 4;
+      pixels[offset] = 24;
+      pixels[offset + 1] = 24;
+      pixels[offset + 2] = 24;
+      pixels[offset + 3] = 255;
+    }
+  }
+  const header = Buffer.alloc(13);
+  header.writeUInt32BE(width, 0);
+  header.writeUInt32BE(height, 4);
+  header[8] = 8;
+  header[9] = 6;
+  return Buffer.concat([
+    Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
+    chunk("IHDR", header),
+    chunk("IDAT", deflateSync(pixels)),
+    chunk("IEND"),
+  ]);
 }
 
 let fixture = original;
@@ -18,7 +64,7 @@ fixture = replaceRequired(
   "demo site status"
 );
 fixture = replaceRequired(fixture, /url:\s*"https:\/\/example\.com"/, 'url: "https://fixture.test"', "example canonical URL");
-fixture = replaceRequired(fixture, /image:\s*"\/og-image\.svg"/, 'image: "/apple-touch-icon.png"', "social image path");
+fixture = replaceRequired(fixture, /image:\s*"\/og-image\.svg"/, 'image: "/fixture-social.png"', "social image path");
 fixture = replaceRequired(fixture, /imageAlt:\s*"[^"]*"/, 'imageAlt: "Fixture Studio social preview"', "social image alt text");
 fixture = replaceRequired(fixture, /email:\s*""/, 'email: "ci@example.test"', "empty contact email");
 
@@ -43,6 +89,7 @@ const run = (command, args) => {
 
 try {
   writeFileSync(configPath, fixture);
+  writeFileSync(fixtureImagePath, createFixturePng(1200, 630));
   console.log("[fixture] Building production site with non-default page slugs and blog disabled.");
   run("npm", ["run", "build"]);
   run(process.execPath, ["scripts/validate-site.mjs"]);
@@ -69,4 +116,5 @@ try {
   console.log("[fixture] PASS: production SEO, populated sitemap, robots discovery, custom routes and optional blog.");
 } finally {
   writeFileSync(configPath, original);
+  if (existsSync(fixtureImagePath)) await import("node:fs").then(({ unlinkSync }) => unlinkSync(fixtureImagePath));
 }
