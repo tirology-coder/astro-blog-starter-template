@@ -1,4 +1,4 @@
-import { readFileSync, existsSync, readdirSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
 import { resolve, relative, join } from "node:path";
 
 const assetsDir = resolve(".cloudflare/output/v1/workers/default/assets");
@@ -8,6 +8,11 @@ if (!existsSync(assetsDir)) { fail("Cloudflare assets directory is missing; run 
 if (!existsSync(configPath)) { fail("central site config is missing"); process.exit(); }
 
 const configSource = readFileSync(configPath, "utf8");
+const schemaTypesPath = resolve("src/config/schema-types.ts");
+const schemaTypesSource = existsSync(schemaTypesPath) ? readFileSync(schemaTypesPath, "utf8") : "";
+const allowedSchemaTypes = new Set([...schemaTypesSource.matchAll(/"([A-Z][A-Za-z0-9]*)"/g)].map((match) => match[1]));
+const configuredEntityType = configSource.match(/["@']@type["']:\s*["']([^"']+)["']/)?.[1];
+if (!configuredEntityType || !allowedSchemaTypes.has(configuredEntityType)) fail("site.schema @type must use a supported Schema.org type from src/config/schema-types.ts");
 const siteStatus = configSource.match(/\bstatus:\s*["'](demo|production)["']/)?.[1];
 if (!siteStatus) fail("site.status must be explicitly set to demo or production");
 const blogEnabled = configSource.match(/blog:\s*\{\s*enabled:\s*(true|false)/)?.[1] === "true";
@@ -129,6 +134,9 @@ for (const path of htmlFiles) {
       if (!Array.isArray(data["@graph"]) || !pageNode?.["@type"] || !pageNode.name || !pageNode.description) {
         fail(name + ": JSON-LD graph is missing a valid page entity");
       }
+      const entityNode = data["@graph"]?.[0];
+      if (entityNode?.["@type"] && !allowedSchemaTypes.has(entityNode["@type"])) fail(name + ": JSON-LD entity uses an unsupported Schema.org type: " + entityNode["@type"]);
+      if (pageNode?.["@type"] && !allowedSchemaTypes.has(pageNode["@type"])) fail(name + ": page uses an unsupported Schema.org type: " + pageNode["@type"]);
       if (pageNode?.["@type"] === "BlogPosting" && !/property=["\x27]og:type["\x27][^>]*content=["\x27]article["\x27]/i.test(html)) fail(name + ": BlogPosting must use article Open Graph type");
       if (pageNode?.["@type"] === "BlogPosting" && (!pageNode.datePublished || !pageNode.author || !pageNode.publisher)) {
         fail(name + ": BlogPosting structured data is incomplete");
@@ -225,9 +233,30 @@ else {
   const notFound = readFileSync(file("404.html"), "utf8");
   if (!/name=["']robots["'][^>]*noindex/i.test(notFound) || !/<h1\b/i.test(notFound) || !/href=["']\/site\.css["']/i.test(notFound) || /<style\b/i.test(notFound)) fail("404 page must be noindex, have H1 and use external CSS");
 }
-if (!existsSync(file("site.css")) || !existsSync(file("manifest.webmanifest")) || !existsSync(file("sw.js")) || !existsSync(file("offline.html")) || !existsSync(file("favicon.svg")) || !existsSync(file("pwa-192.svg")) || !existsSync(file("pwa-512.svg")) || !existsSync(file("og-image.svg"))) {
-  fail("one or more CSS, icon, social preview or PWA assets are missing");
+if (!existsSync(file("site.css")) || !existsSync(file("manifest.webmanifest")) || !existsSync(file("sw.js")) || !existsSync(file("offline.html")) || !existsSync(file("favicon.svg")) || !existsSync(file("pwa-192.svg")) || !existsSync(file("pwa-512.svg")) || !existsSync(file("pwa-192.png")) || !existsSync(file("pwa-512.png")) || !existsSync(file("apple-touch-icon.png")) || !existsSync(file("og-image.svg"))) {
+  fail("one or more CSS, PNG/SVG icon, social preview or PWA assets are missing");
 }
+const pngDimensions = (path) => {
+  const data = readFileSync(path);
+  return data.length >= 24 && data.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))
+    ? [data.readUInt32BE(16), data.readUInt32BE(20)]
+    : null;
+};
+for (const [name, expected] of [["pwa-192.png", 192], ["pwa-512.png", 512], ["apple-touch-icon.png", 180]]) {
+  const dimensions = pngDimensions(file(name));
+  if (!dimensions || dimensions[0] !== expected || dimensions[1] !== expected) fail(name + ": expected a valid " + expected + "x" + expected + " PNG");
+}
+if (existsSync(file("manifest.webmanifest"))) {
+  try {
+    const manifest = JSON.parse(readFileSync(file("manifest.webmanifest"), "utf8"));
+    for (const [src, size] of [["/pwa-192.png", "192x192"], ["/pwa-512.png", "512x512"]]) {
+      if (!manifest.icons?.some((icon) => icon.src === src && icon.sizes === size && icon.type === "image/png")) fail("manifest is missing PNG icon declaration: " + src);
+    }
+  } catch (error) {
+    fail("manifest.webmanifest is invalid JSON: " + error.message);
+  }
+}
+if (!existsSync(file("index.html")) || !/rel=["']apple-touch-icon["'][^>]*href=["']\/apple-touch-icon\.png["']/i.test(readFileSync(file("index.html"), "utf8"))) fail("homepage must link the Apple touch icon");
 if (existsSync(file("offline.html")) && /<style/i.test(readFileSync(file("offline.html"), "utf8"))) fail("offline page contains inline CSS blocked by CSP");
 const headersPath = file("_headers");
 if (!existsSync(headersPath)) fail("Cloudflare _headers missing");
@@ -241,5 +270,11 @@ else {
 }
 if (!existsSync(file("app.js"))) fail("app.js missing");
 
+// Conservative raw-transfer guardrails; these are not Core Web Vitals measurements.
+const cssBytes = walk(assetsDir).filter((path) => /\.css$/i.test(path)).reduce((total, path) => total + statSync(path).size, 0);
+const jsBytes = walk(assetsDir).filter((path) => /\.js$/i.test(path)).reduce((total, path) => total + statSync(path).size, 0);
+if (cssBytes > 100_000) fail("combined CSS exceeds the 100 KB raw budget: " + cssBytes + " bytes");
+if (jsBytes > 30_000) fail("combined JavaScript exceeds the 30 KB raw budget: " + jsBytes + " bytes");
+
 if (process.exitCode) console.error("[site-check] Site integrity checks failed.");
-else console.log("[site-check] Passed: " + htmlFiles.length + " generated HTML pages; blog " + (blogEnabled ? "enabled" : "disabled") + "; metadata/canonicals, JSON-LD, social previews, sitemap, robots, image alt/dimensions, 404, PWA assets, CSP and internal anchors.");
+else console.log("[site-check] Passed: " + htmlFiles.length + " generated HTML pages; blog " + (blogEnabled ? "enabled" : "disabled") + "; metadata/canonicals, typed Schema.org, social previews, sitemap, robots, image alt/dimensions, PNG icon sizes, 404, PWA assets, CSP, resource budgets and internal anchors.");
