@@ -1,7 +1,7 @@
 # Universal Astro PWA Template
 
 ## Purpose
-Reusable, config-driven static site for business and personal websites with a compact SEO page structure and a Markdown article blog. Keep it fast, accessible, crawlable, secure and usable without JavaScript.
+Reusable, config-driven static site for business and personal websites. Configured information pages are generated from `siteConfig.pages`; the Markdown article blog is optional (`siteConfig.blog.enabled`). Keep it fast, accessible, crawlable, secure and usable without JavaScript.
 
 
 ## 24-hour prompt-to-live target
@@ -11,16 +11,16 @@ A standard site should be publishable within 24 hours from a complete project pr
 Treat 24 hours as a delivery target, not a promise that external account approval, domain registration, DNS propagation, missing client facts or third-party outages can be controlled. Do not invent business facts to meet the deadline. Escalate only missing launch-critical inputs; defer optional polish and nonessential features. The reusable template must not require per-site programming for standard pages, navigation, blog, SEO metadata or social sharing.
 
 ## Content model
-- `src/config/site.ts` is the single editing point for site facts, brand, navigation, homepage, services, about, contact, blog-index copy, shared sections and social identity.
+- `src/config/site.ts` is the single editing point for site facts, brand, navigation, homepage, configured information pages, optional blog, shared sections and social identity.
 - `src/content/blog/` holds long-form Markdown articles; optional MDX is available through the existing integration when needed. Validate frontmatter through the single Astro content collection in `src/content.config.ts`.
-- Default fixed routes: homepage, services, about, contact and blog index. Each published Markdown article receives its own `/blog/<slug>/` route.
+- The homepage is the only universally required content route. `siteConfig.pages` defines additional information routes; do not require a fixed page count or fixed page names.\n- When `siteConfig.blog.enabled` is true, generate `/blog/`, each published `/blog/<slug>/` route and RSS. When false, omit blog routes and RSS output, navigation links and RSS discovery metadata.
 - Main navigation stays compact. An optional single-level dropdown is reserved in `siteConfig.dropdown`; it is disabled and empty by default. Add links to existing or separately configured routes there without creating pages just to populate the menu. Desktop and mobile navigation must expose the same links.
-- Draft and future-dated articles must never appear in the public blog index, article routes, RSS or sitemap.
+- Draft and future-dated articles must never appear in the public blog index, article routes, RSS or sitemap. When the blog is disabled, none of its routes or RSS output may be published.
 - Do not create tag/category archives, author pages, search UI, pagination, CMS, database or extra content subsystems until real scale or user needs justify them.
 
 ## SEO and sharing
 - Every indexable page needs a unique title, useful description, one H1, canonical URL, crawlable internal links and page-appropriate metadata.
-- Output Open Graph and Twitter metadata, per-article image overrides, Schema.org entities, breadcrumbs, sitemap, robots.txt and RSS.
+- Output Open Graph and Twitter metadata, per-article image overrides, Schema.org entities, breadcrumbs, sitemap and robots.txt. RSS is conditional on the optional blog.
 - Keep social sharing native: Web Share API where available, clipboard fallback otherwise. No social SDKs, tracking pixels or share counters.
 - Use absolute HTTPS canonical and social-image URLs. Production must use a real 1200×630 PNG/JPEG/WebP social image; the generated SVG is demo-only and the production validator rejects it.
 - Use BlogPosting structured data only for real published articles, with visible publication dates and a real author or configured organization.
@@ -50,7 +50,7 @@ Mobile-first, no horizontal overflow at 320px and 375px, keyboard-operable navig
 For reproducible repository, runtime, PWA, security, accessibility and SEO audits, follow [`AI_AUDIT.md`](./AI_AUDIT.md). Keep template technical SEO separate from the deployed site's actual search performance.
 
 ## Validation
-Run `npm ci`, `npm run check`, `node scripts/smoke-worker.mjs` and `npm audit`. Inspect every generated HTML route, Article JSON-LD, social metadata, RSS, sitemap, robots, manifest, 404, CSP and PWA assets. Do not claim visual or production verification without performing it.
+Run `npm ci`, `npm run check`, `node scripts/smoke-worker.mjs` and `npm audit`. The validator must inspect the generated routes rather than assume a fixed number of pages; smoke tests must derive page coverage from build output. Inspect every generated HTML route, Article JSON-LD, social metadata, RSS, sitemap, robots, manifest, 404, CSP and PWA assets. Do not claim visual or production verification without performing it.
 
 ## Change report
 Use Changed / Evidence / Validation / Not verified. Do not claim success beyond evidence.
