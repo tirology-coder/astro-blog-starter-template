@@ -4,7 +4,7 @@ export const schemaOrgTypes = [
   "LocalBusiness", "ProfessionalService", "Store", "Restaurant", "FoodEstablishment",
   "AutomotiveBusiness", "AutoRepair", "MedicalBusiness", "LegalService", "FinancialService",
   "LodgingBusiness", "TravelAgency", "Person", "WebSite", "WebPage", "AboutPage",
-  "ContactPage", "CollectionPage", "ItemPage", "ProfilePage", "SearchResultsPage",
+  "ContactPage", "CollectionPage", "BreadcrumbList", "ItemPage", "ProfilePage", "SearchResultsPage",
   "Blog", "BlogPosting", "Article", "NewsArticle", "Product", "Service",
   "SoftwareApplication", "MobileApplication", "Event", "Course", "JobPosting",
   "FAQPage", "HowTo",
