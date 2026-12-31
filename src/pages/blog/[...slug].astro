@@ -18,7 +18,7 @@ const { kind, post } = Astro.props as {
   kind: "index" | "article";
   post?: CollectionEntry<"blog">;
 };
-const { site, blog } = siteConfig;
+const { site, blog, ui } = siteConfig;
 const isArticle = kind === "article" && post !== undefined;
 const { Content } = isArticle ? await render(post!) : { Content: undefined };
 const canonicalPath = isArticle ? `/blog/${post!.id}/` : "/blog/";
@@ -61,39 +61,39 @@ const posts = isArticle ? [] : (await getCollection("blog", ({ data }) => !data.
       articleModifiedTime={modified}
       pageSchema={pageSchema}
       breadcrumbs={isArticle
-        ? [{ label: "Главная", path: "/" }, { label: "Блог", path: "/blog/" }, { label: pageTitle, path: canonicalPath }]
+        ? [{ label: ui.home, path: "/" }, { label: ui.blog, path: "/blog/" }, { label: pageTitle, path: canonicalPath }]
         : [{ label: "Главная", path: "/" }, { label: "Блог", path: "/blog/" }]}
     />
   </head>
   <body data-theme={site.theme} data-accent={site.accent}>
-    <a class="skip-link" href="#main-content">К содержанию</a>
+    <a class="skip-link" href="#main-content">{ui.skipToContent}</a>
     <SiteHeader activePath="/blog/" />
     <main id="main-content" tabindex="-1">
-      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <nav class="breadcrumbs" aria-label={ui.breadcrumbs}>
         <ol>
-          <li><a href="/">Главная</a></li>
+          <li><a href="/">{ui.home}</a></li>
           {isArticle
-            ? <><li><a href="/blog/">Блог</a></li><li aria-current="page">{pageTitle}</li></>
-            : <li aria-current="page">Блог</li>}
+            ? <><li><a href="/blog/">{ui.blog}</a></li><li aria-current="page">{pageTitle}</li></>
+            : <li aria-current="page">{ui.blog}</li>}
         </ol>
       </nav>
       {isArticle ? (
         <article class="article">
           <header class="article-header">
-            <p class="eyebrow">СТАТЬЯ / {post!.data.tags.join(" · ")}</p>
+            <p class="eyebrow">{ui.article} / {post!.data.tags.join(" · ")}</p>
             <h1>{post!.data.title}</h1>
             <p class="lead">{post!.data.description}</p>
             <div class="article-meta">
               <time datetime={published}>{formatDate(post!.data.pubDate)}</time>
-              {post!.data.updatedDate && <span>Обновлено: <time datetime={modified}>{formatDate(post!.data.updatedDate)}</time></span>}
+              {post!.data.updatedDate && <span>{ui.updated} <time datetime={modified}>{formatDate(post!.data.updatedDate)}</time></span>}
               {post!.data.author && <span>{post!.data.author}</span>}
             </div>
           </header>
           {post!.data.image && <img class="article-cover" src={post!.data.image} alt={post!.data.imageAlt ?? post!.data.title} width={post!.data.imageWidth} height={post!.data.imageHeight} loading="eager" decoding="async" />}
           <div class="article-content"><Content /></div>
           <footer class="article-footer">
-            <a class="text-link" href="/blog/">← Все статьи</a>
-            <button class="share-button" type="button" data-share-button>Поделиться статьёй <span aria-hidden="true">↗</span></button>
+            <a class="text-link" href="/blog/">{ui.allArticles}</a>
+            <button class="share-button" type="button" data-share-button>{ui.shareArticle} <span aria-hidden="true">↗</span></button>
             <span class="share-status" data-share-status role="status" aria-live="polite"></span>
           </footer>
         </article>
@@ -105,14 +105,14 @@ const posts = isArticle ? [] : (await getCollection("blog", ({ data }) => !data.
             <p class="lead">{blog.intro}</p>
           </header>
           {posts.length > 0 ? (
-            <section class="blog-list" aria-label="Публикации">
+            <section class="blog-list" aria-label={ui.publications}>
               <div class="blog-grid">
                 {posts.map((entry) => (
                   <article class="blog-card">
                     <p class="blog-date"><time datetime={entry.data.pubDate.toISOString()}>{formatDate(entry.data.pubDate)}</time></p>
                     <h2><a href={`/blog/${entry.id}/`}>{entry.data.title}</a></h2>
                     <p>{entry.data.description}</p>
-                    <a class="text-link" href={`/blog/${entry.id}/`}>Читать статью <span aria-hidden="true">↗</span></a>
+                    <a class="text-link" href={`/blog/${entry.id}/`}>{ui.readArticle} <span aria-hidden="true">↗</span></a>
                   </article>
                 ))}
               </div>
