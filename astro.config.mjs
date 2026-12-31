@@ -11,6 +11,13 @@ export default defineConfig({
   trailingSlash: "always",
   session: false,
   build: { inlineStylesheets: "never" },
+  vite: {
+    optimizeDeps: {
+      // Astro frontmatter is not plain JavaScript; avoid Vite's generic
+      // dependency scanner parsing .astro files as JavaScript entry points.
+      noDiscovery: true,
+    },
+  },
   integrations: [mdx(), sitemap({ filter: (page) => !page.endsWith("/offline.html") && !page.endsWith("/rss.xml") })],
   adapter: cloudflare({ imageService: "compile" })
 });
