@@ -70,6 +70,39 @@ fixture = replaceRequired(fixture, /shortName:\s*"Перед покупкой"/,
 fixture = replaceRequired(fixture, /mark:\s*"N"/, 'mark: "F"', "default brand mark");
 fixture = replaceRequired(fixture, /name:\s*"АВТОЭКСПЕРТ"/, 'name: "NORTHSTAR"', "default brand name");
 fixture = replaceRequired(fixture, /tagline:\s*"АВТОПОДБОР \/ ДИАГНОСТИКА"/, 'tagline: "FIELD SERVICES"', "default brand tagline");
+fixture = replaceRequired(fixture, /language:\s*"ru"/, 'language: "en"', "default site language");
+const interfaceLabels = {
+  skipToContent: "Skip to content",
+  home: "Home",
+  primaryNavigation: "Primary navigation",
+  footerNavigation: "Footer navigation",
+  mobileMenu: "MENU",
+  additional: "More",
+  contact: "Contact",
+  email: "Email",
+  phone: "Phone",
+  website: "Website",
+  share: "Share",
+  shareArticle: "Share article",
+  contactEmpty: "Add contact details in the site configuration.",
+  notFoundTitle: "Page not found",
+  notFoundHeading: "This page does not exist.",
+  notFoundDescription: "The address may have changed or the page may have been removed.",
+  backHome: "back home",
+  blog: "Blog",
+  article: "ARTICLE",
+  updated: "Updated:",
+  allArticles: "← All articles",
+  publications: "Publications",
+  readArticle: "Read article",
+  readMore: "Read more",
+  openProject: "Open project",
+  breadcrumbs: "Breadcrumbs",
+};
+for (const [key, value] of Object.entries(interfaceLabels)) {
+  const pattern = new RegExp("(" + key + ":\\s*)\"[^\"]*\"");
+  fixture = replaceRequired(fixture, pattern, '$1"' + value + '"', "interface label " + key);
+}
 fixture = replaceRequired(fixture, /image:\s*"\/og-image\.svg"/, 'image: "/fixture-social.png"', "social image path");
 fixture = replaceRequired(fixture, /imageAlt:\s*"[^"]*"/, 'imageAlt: "Fixture Studio social preview"', "social image alt text");
 fixture = replaceRequired(fixture, /email:\s*""/, 'email: "ci@example.test"', "empty contact email");
@@ -107,6 +140,9 @@ try {
   }
   if (!homepage.includes("https://fixture.test/")) {
     throw new Error("Independent fixture canonical origin was not rendered");
+  }
+  if (!homepage.includes('<html lang="en">') || !homepage.includes("Skip to content") || !homepage.includes("Primary navigation")) {
+    throw new Error("English interface labels or configured document language were not rendered");
   }
   const sitemapIndex = resolve(assets, "sitemap-index.xml");
   const robots = resolve(assets, "robots.txt");
