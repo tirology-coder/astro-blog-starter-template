@@ -31,6 +31,31 @@
     }
   }
 
+  const fontChoice = workbench.querySelector("#font-choice");
+  const fontFamilies = {
+    "manrope": "'Manrope', sans-serif",
+    "inter": "'Inter', sans-serif",
+    "geist": "'Geist', sans-serif",
+    "onest": "'Onest', sans-serif",
+    "ibm-plex": "'IBM Plex Sans', sans-serif",
+    "space-grotesk": "'Space Grotesk', sans-serif",
+    "golos": "'Golos Text', sans-serif",
+    "lora": "'Lora', serif",
+    "literata": "'Literata', serif",
+    "source-serif": "'Source Serif 4', serif",
+    "playfair": "'Playfair Display', serif",
+    "unbounded": "'Unbounded', sans-serif",
+    "oswald": "'Oswald', sans-serif",
+    "jetbrains-mono": "'JetBrains Mono', monospace",
+    "ibm-plex-mono": "'IBM Plex Mono', monospace"
+  };
+  if (fontChoice) {
+    fontChoice.addEventListener("change", () => {
+      const family = fontFamilies[fontChoice.value];
+      if (family) preview.style.setProperty("--preview-font", family);
+    });
+  }
+
   const surprise = workbench.querySelector("#surprise-me");
   if (surprise) surprise.addEventListener("click", () => {
     const skins = ["editorial", "digital", "field"];
