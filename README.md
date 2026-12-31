@@ -1,9 +1,9 @@
 # Universal Astro PWA Starter
 
-A lightweight, config-driven Astro site for businesses, professionals, products and portfolios. It includes a small set of SEO pages and a Markdown blog without a CMS or database.
+A lightweight, config-driven Astro site for businesses, professionals, products and portfolios. It generates only the configured information pages and can include an optional Markdown blog without a CMS or database.
 
 ## Edit one config and write Markdown
-Use `src/config/site.ts` for the site identity, canonical origin, language, brand, navigation, homepage, the three fixed information pages, blog index, sections, contacts and footer. AI prepares project-specific SEO research, page copy and metadata from verified facts; the template renders those values and provides technical SEO and sharing support.
+Use `src/config/site.ts` for the site identity, canonical origin, language, brand, navigation, homepage, configured information pages, optional blog, sections, contacts and footer. AI prepares project-specific SEO research, page copy and metadata from verified facts; the template renders those values and provides technical SEO and sharing support.
 
 The default structure is:
 - `/` — homepage;
@@ -16,13 +16,13 @@ The default structure is:
 
 An optional single-level dropdown is already supported in `siteConfig.dropdown`. It is disabled and empty by default; populate it with links when needed. It does not generate additional pages.
 
-Edit the small number of fixed pages in `src/config/site.ts`. Add articles as Markdown files in `src/content/blog/` (optional MDX is supported when a richer article layout is genuinely needed). Required frontmatter: `title`, `description` (at least 40 characters) and `pubDate`. Optional fields: `updatedDate`, `author`, `authorUrl`, `image`, `imageAlt`, `imageWidth`, `imageHeight`, `tags` and `draft`. Set both image dimensions together when known; they are used for the article image and Open Graph metadata. If omitted, the template does not publish guessed dimensions for an article-specific image. Article `image` paths must point to local assets under `public/`; use a 1200×630 image when it is also used as the social preview. Drafts and future-dated posts are excluded from public pages and RSS.
+Edit the configured information pages in `src/config/site.ts`. Add articles as Markdown files in `src/content/blog/` (optional MDX is supported when a richer article layout is genuinely needed). Required frontmatter: `title`, `description` (at least 40 characters) and `pubDate`. Optional fields: `updatedDate`, `author`, `authorUrl`, `image`, `imageAlt`, `imageWidth`, `imageHeight`, `tags` and `draft`. Set both image dimensions together when known; they are used for the article image and Open Graph metadata. If omitted, the template does not publish guessed dimensions for an article-specific image. Article `image` paths must point to local assets under `public/`; use a 1200×630 image when it is also used as the social preview. Drafts and future-dated posts are excluded from public pages, RSS and sitemap. The blog can be disabled entirely with `siteConfig.blog.enabled: false`.
 
 ## Included publishing and discovery
 - Unique title, description, canonical URL and robots directives per page.
 - Open Graph and Twitter metadata, a site-wide generated social preview and per-article image override.
 - Schema.org graph for the organization, website, pages, breadcrumbs and BlogPosting articles.
-- XML sitemap, robots.txt and RSS 2.0 feed at `/rss.xml`.
+- XML sitemap and robots.txt; RSS 2.0 at `/rss.xml` only when the optional blog is enabled.
 - Internal navigation, breadcrumbs and native share / copy-link behavior.
 - Dependency-free generated-site checks across every HTML page.
 - PWA manifest, service worker, offline fallback and Cloudflare Worker output.
