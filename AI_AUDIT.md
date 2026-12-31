@@ -107,9 +107,9 @@ Verify implementation and rendered output for:
 - indexability directives and robots behavior;
 - valid sitemap URLs and intended inclusion/exclusion;
 - Open Graph/Twitter metadata, social image dimensions/type/absolute URL, conditional RSS discovery and native share/copy behavior;
-- JSON-LD syntax, entity identity, page-appropriate types, BlogPosting author/date/image properties and consistency with visible content;
+- JSON-LD syntax, entity identity, page-appropriate types from `src/config/schema-types.ts`, BlogPosting author/date/image properties and consistency with visible content;
 - image alt text and crawlable links;
-- performance-related implementation risks, including unnecessary JavaScript, render-blocking resources, oversized assets and caching behavior.
+- performance-related implementation risks, including unnecessary JavaScript, render-blocking resources, oversized assets and caching behavior. Check the CI raw asset budgets (100 KB combined CSS / 30 KB combined JavaScript) as regression guardrails only. They are not Core Web Vitals measurements.
 
 Do not treat the presence of metadata or JSON-LD as proof of rankings, indexation or SEO success.
 
@@ -126,10 +126,10 @@ Assess:
 - internal linking and information architecture;
 - local/business facts, contact details and structured-data eligibility;
 - indexation, crawl anomalies, duplicate/canonical issues and search performance when first-party search data is available;
-- real user experience and Core Web Vitals when field data or a suitable measurement is available;
+- real user experience and Core Web Vitals when field data or a suitable measurement is available; distinguish CrUX/Search Console field data from Lighthouse/PageSpeed lab data and record date, device, URL and sample limitations;
 - competitors and market gaps only when the scope and evidence support the comparison.
 
-Do not invent search volume, ranking positions, traffic, conversions, backlinks, indexation status, Core Web Vitals or competitor findings. Search Console, analytics, crawler, browser and field-performance data must be explicitly identified as unavailable when not connected or supplied. A source-code audit cannot establish Google indexation or ranking.
+Do not invent search volume, ranking positions, traffic, conversions, backlinks, indexation status, Core Web Vitals or competitor findings. LCP ≤ 2.5 s, INP ≤ 200 ms and CLS ≤ 0.1 are reference targets, not claims about the current site. A passing build or asset budget cannot establish these metrics. Search Console, analytics, crawler, browser and field-performance data must be explicitly identified as unavailable when not connected or supplied. A source-code audit cannot establish Google indexation or ranking.
 
 ### G. PWA and security
 
