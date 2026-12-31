@@ -27,7 +27,7 @@ self.addEventListener("activate", (event) => {
     const keys = await caches.keys();
     await Promise.all(
       keys
-        .filter((key) => key.startsWith("site-shell-") && key !== CACHE_NAME)
+        .filter((key) => (key.startsWith("site-shell-") && key !== CACHE_NAME) || (key.startsWith("site-pages-") && key !== PAGE_CACHE_NAME))
         .map((key) => caches.delete(key)),
     );
     await self.clients.claim();
@@ -61,7 +61,7 @@ self.addEventListener("fetch", (event) => {
       const cacheable = !url.search && !request.headers.has("authorization");
       try {
         const response = await fetch(request);
-        if (cacheable) await storePage(request, response);
+        if (cacheable) await storePage(request, response).catch(() => {});
         return response;
       } catch {
         if (cacheable) {
