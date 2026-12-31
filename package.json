@@ -19,8 +19,8 @@
   "scripts": {
     "astro": "astro",
     "build": "node scripts/build.mjs",
-    "check": "node scripts/build.mjs && node scripts/validate-site.mjs && tsc && cf deploy --dry-run && node scripts/build.mjs --clean-only && node scripts/validate-site.mjs",
-    "deploy": "cf deploy",
+    "check": "node scripts/build.mjs && node scripts/validate-site.mjs && tsc && node scripts/cloudflare-deploy.mjs --dry-run && node scripts/build.mjs --clean-only && node scripts/validate-site.mjs",
+    "deploy": "node scripts/cloudflare-deploy.mjs",
     "dev": "astro dev",
     "preview": "node scripts/build.mjs && astro preview",
     "generate-types": "cf workers types"
