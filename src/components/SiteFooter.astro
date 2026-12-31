@@ -1,6 +1,7 @@
 ---
 import { siteConfig } from "../config/site";
-const { brand, navigation, footer } = siteConfig;
+const { brand, footer } = siteConfig;
+const navigation = siteConfig.navigation.filter((item) => siteConfig.blog.enabled || item.href !== "/blog/");
 ---
 <footer class="site-footer">
   <a class="brand" href="/"><span class="brand-mark">{brand.mark}</span><span>{brand.name}</span></a>
