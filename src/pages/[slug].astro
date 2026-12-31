@@ -13,12 +13,12 @@ export function getStaticPaths() {
   }));
 }
 
-const { page } = Astro.props as { page: (typeof siteConfig.pages)[number] };
+const { ui } = siteConfig;\nconst { page } = Astro.props as { page: (typeof siteConfig.pages)[number] };
 const sectionIds = new Set<string>(page.sectionIds);
 const sections = siteConfig.sections.filter((section) => section.enabled && sectionIds.has(section.id));
 const canonicalPath = "/" + page.slug + "/";
 const breadcrumbs = [
-  { label: "Главная", path: "/" },
+  { label: ui.home, path: "/" },
   { label: page.label, path: canonicalPath },
 ];
 ---
@@ -34,12 +34,12 @@ const breadcrumbs = [
     />
   </head>
   <body data-theme={siteConfig.site.theme} data-accent={siteConfig.site.accent}>
-    <a class="skip-link" href="#main-content">К содержанию</a>
+    <a class="skip-link" href="#main-content">{ui.skipToContent}</a>
     <SiteHeader activePath={canonicalPath} />
     <main id="main-content" tabindex="-1">
-      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <nav class="breadcrumbs" aria-label={ui.breadcrumbs}>
         <ol>
-          <li><a href="/">Главная</a></li>
+          <li><a href="/">{ui.home}</a></li>
           <li aria-current="page">{page.label}</li>
         </ol>
       </nav>
