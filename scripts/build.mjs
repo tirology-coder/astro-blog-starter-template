@@ -22,6 +22,8 @@ if (process.argv.includes("--clean-only")) {
   process.exit(0);
 }
 
+await import("./generate-icons.mjs");
+
 const child = spawn("npx", ["astro", "build"], {
   stdio: "inherit",
   shell: process.platform === "win32",
