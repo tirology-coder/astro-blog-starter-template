@@ -1,7 +1,9 @@
 import { defineConfig } from "cf/config";
 import { siteConfig } from "./src/config/site.ts";
 
-const workerName = siteConfig.site.shortName
+// Use the canonical hostname as the default Worker identity. Brand names may be
+// non-Latin and collapse to the same fallback, while hostnames are deployment-specific.
+const workerName = new URL(siteConfig.site.url).hostname
   .toLowerCase()
   .replace(/[^a-z0-9-]+/g, "-")
   .replace(/-+/g, "-")
