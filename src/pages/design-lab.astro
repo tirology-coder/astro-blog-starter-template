@@ -242,6 +242,41 @@ const pageDescription = "Три визуальных направления и �
       <div class="wild-notes"><span>EXPERIMENTAL DIRECTIONS / 04</span><span>VISUAL EXPLORATION — NOT A PRODUCTION THEME</span></div>
     </section>
 
+    <section class="prompt-kaleido" id="prompt-kaleido">
+      <div class="kaleido-heading">
+        <div><p class="eyebrow">PROMPT-TO-DESIGN ENGINE / 006</p><h2>Опиши настроение.<br><em>Получишь целый мир.</em></h2></div>
+        <p>Не генератор случайных цветов. Интерпретатор визуального языка: считывает тему, атмосферу и цветовые подсказки, затем собирает палитру, типографику, форму и композицию.</p>
+      </div>
+      <div class="kaleido-input-panel">
+        <label for="kaleido-prompt">YOUR CREATIVE BRIEF</label>
+        <textarea id="kaleido-prompt" rows="2" placeholder="Например: Tokyo night market, cyberpunk, acid green, energetic typography...">Tokyo night market, cyberpunk, acid green, energetic typography</textarea>
+        <div class="kaleido-examples" aria-label="Примеры промптов">
+          <button type="button" data-kaleido-prompt="Swiss editorial, warm paper, oversized typography">SWISS EDITORIAL</button>
+          <button type="button" data-kaleido-prompt="Industrial marine, navy, orange, technical labels">INDUSTRIAL MARINE</button>
+          <button type="button" data-kaleido-prompt="Quiet luxury, monochrome, elegant serif">QUIET LUXURY</button>
+          <button type="button" data-kaleido-prompt="Tokyo night market, cyberpunk, acid green">TOKYO NIGHT</button>
+          <button type="button" data-kaleido-prompt="Desert modernism, terracotta, sand, brutal geometry">DESERT MODERN</button>
+        </div>
+        <div class="kaleido-run-row"><span>WORDS → DESIGN TOKENS → LIVE COMPOSITION</span><button type="button" id="kaleido-generate">GENERATE DESIGN ↗</button></div>
+      </div>
+      <div class="kaleido-result" id="kaleido-result" data-recipe="tokyo">
+        <div class="kaleido-result-top"><span class="kaleido-brand">DRAYGO<span> / GEN-006</span></span><span class="kaleido-recipe-name" id="kaleido-recipe-name">TOKYO / AFTER DARK</span><span class="kaleido-menu">INDEX <b>↗</b></span></div>
+        <div class="kaleido-result-main">
+          <div class="kaleido-result-copy"><p class="kaleido-kicker" id="kaleido-kicker">NIGHT CULTURE / VISUAL SYSTEM 001</p><h3 id="kaleido-title">Electric<br><i>after</i><br>hours.</h3><p id="kaleido-description">A high-voltage visual language shaped by neon light, dense city rhythm and unapologetic contrast.</p><a href="#system" class="kaleido-cta" id="kaleido-cta">EXPLORE THE WORLD ↗</a></div>
+          <div class="kaleido-art" aria-hidden="true"><div class="kaleido-shape"></div><div class="kaleido-shape-ring"></div><span class="kaleido-art-index">006</span><span class="kaleido-art-note">FORM FOLLOWS FEELING</span></div>
+        </div>
+        <div class="kaleido-result-bottom"><span id="kaleido-mood">MOOD / ELECTRIC</span><span id="kaleido-layout">LAYOUT / ASYMMETRIC</span><span id="kaleido-font">TYPE / SPACE GROTESK</span></div>
+      </div>
+      <div class="kaleido-token-panel">
+        <div class="kaleido-token-head"><span>GENERATED DESIGN TOKENS</span><span id="kaleido-token-count">05 COLORS / 02 TYPEFACES / 01 COMPOSITION</span></div>
+        <div class="kaleido-palette" id="kaleido-palette" aria-label="Сгенерированная цветовая палитра">
+          <div style="--swatch:#101014"><span>#101014</span></div><div style="--swatch:#d8ff00"><span>#D8FF00</span></div><div style="--swatch:#f4f3ed"><span>#F4F3ED</span></div><div style="--swatch:#ff4b35"><span>#FF4B35</span></div><div style="--swatch:#5a5a66"><span>#5A5A66</span></div>
+        </div>
+        <div class="kaleido-token-meta"><span id="kaleido-token-style">STYLE / CYBER-EDITORIAL</span><span id="kaleido-token-composition">COMPOSITION / OFFSET HERO</span><span id="kaleido-token-contrast">CONTRAST / VERY HIGH</span></div>
+      </div>
+      <p class="kaleido-foot"><span>LOCAL PROMPT INTERPRETER / NO API REQUIRED</span><span>EDIT THE PROMPT. REGENERATE. DISCOVER.</span></p>
+    </section>
+
     <section class="system" id="system">
       <div class="system-head"><p class="eyebrow">THE NEW WORKFLOW</p><h2>Визуальная идея —<br><em>первая версия продукта.</em></h2></div>
       <div class="workflow">
