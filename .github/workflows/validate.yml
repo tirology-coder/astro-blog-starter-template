@@ -36,6 +36,9 @@ jobs:
       - name: Smoke-test Worker HTTP responses
         run: node scripts/smoke-worker.mjs
 
+      - name: Validate production SEO and non-default site configuration
+        run: node scripts/test-production-fixture.mjs
+
 
   audit:
     name: Dependency security audit
