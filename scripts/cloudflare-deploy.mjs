@@ -1,4 +1,4 @@
-import { existsSync, renameSync, readFileSync } from "node:fs";
+import { existsSync, renameSync } from "node:fs";
 import { spawn } from "node:child_process";
 import { resolve } from "node:path";
 import { siteConfig } from "../src/config/site.ts";
