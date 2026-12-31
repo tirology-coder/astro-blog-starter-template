@@ -100,6 +100,19 @@ const pageDescription = "Три визуальных направления и �
           <button type="button" class="choice" data-layout-choice="split" aria-pressed="false">Split</button>
           <button type="button" class="choice" data-layout-choice="stack" aria-pressed="false">Stack</button>
         </div></div>
+        <div class="control-group font-control"><label class="control-label" for="font-choice">03 / TYPOGRAPHY — FREE FONTS</label>
+          <select id="font-choice" class="font-select" aria-label="Выбрать шрифт">
+            <optgroup label="Modern sans">
+              <option value="manrope">Manrope — clean / versatile</option><option value="inter">Inter — UI / neutral</option><option value="geist">Geist — digital / precise</option><option value="onest">Onest — contemporary / warm</option><option value="ibm-plex">IBM Plex Sans — technical</option><option value="space-grotesk">Space Grotesk — expressive</option><option value="golos">Golos Text — Cyrillic-first</option>
+            </optgroup>
+            <optgroup label="Serif / editorial">
+              <option value="lora">Lora — readable editorial</option><option value="literata">Literata — long-form</option><option value="source-serif">Source Serif 4 — versatile serif</option><option value="playfair">Playfair Display — high contrast</option>
+            </optgroup>
+            <optgroup label="Display / mono">
+              <option value="unbounded">Unbounded — bold display</option><option value="oswald">Oswald — condensed display</option><option value="jetbrains-mono">JetBrains Mono — code / utility</option><option value="ibm-plex-mono">IBM Plex Mono — technical</option>
+            </optgroup>
+          </select>
+        </div>
       </div>
       <div class="workbench-actions"><button type="button" class="surprise-button" id="surprise-me">↗ Surprise me — generate a direction</button><span class="workbench-hint">3 STYLES × 3 LAYOUTS / 9 STARTING POINTS</span></div>
       <div class="workbench-preview" id="live-preview" aria-live="polite">
