@@ -1,9 +1,9 @@
 import { spawn } from "node:child_process";
 import { readFileSync, rmSync } from "node:fs";
 import { resolve } from "node:path";
+import { siteConfig } from "../src/config/site.ts";
 
-const configSource = readFileSync("src/config/site.ts", "utf8");
-const blogEnabled = /blog:\s*\{\s*enabled:\s*true/.test(configSource);
+const blogEnabled = siteConfig.blog.enabled;
 const cleanOptionalBlog = () => {
   if (blogEnabled) return;
   const assetRoots = [
