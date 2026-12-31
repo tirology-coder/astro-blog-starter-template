@@ -59,6 +59,37 @@
     });
   }
 
+
+  const wildLab = document.querySelector(".wild-lab");
+  if (wildLab) {
+    const choices = [...wildLab.querySelectorAll("[data-experiment-choice]")];
+    const state = wildLab.querySelector(".wild-live-state");
+    const labels = {
+      signal: "SIGNAL / HIGH ENERGY",
+      brutal: "BRUTAL / RAW IMPACT",
+      chrome: "CHROME / DIGITAL FUTURE",
+      editorial: "EDITORIAL / QUIET CONFIDENCE"
+    };
+    const activate = value => {
+      const selected = choices.find(button => button.dataset.experimentChoice === value);
+      if (!selected) return;
+      wildLab.dataset.experiment = value;
+      choices.forEach(button => {
+        const active = button === selected;
+        button.classList.toggle("is-active", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
+      if (state) state.textContent = labels[value];
+    };
+    choices.forEach(button => button.addEventListener("click", () => activate(button.dataset.experimentChoice)));
+    const random = wildLab.querySelector("#wild-random");
+    if (random) random.addEventListener("click", () => {
+      const current = wildLab.dataset.experiment;
+      const options = choices.map(button => button.dataset.experimentChoice).filter(value => value !== current);
+      activate(options[Math.floor(Math.random() * options.length)]);
+    });
+  }
+
   const library = document.querySelector(".design-library");
   if (library) {
     const filters = [...library.querySelectorAll("[data-library-filter]")];
