@@ -14,9 +14,9 @@ export const siteConfig = {
     language: "ru",
     url: "https://example.com", // Replace with the real canonical origin before production.
     status: "demo" as "demo" | "production",
-    themeColor: "#111315",
-    theme: "dark",
-    accent: "red",
+    themeColor: "#f5f7fb",
+    theme: "light",
+    accent: "blue",
     verification: {
       google: "",
       bing: "",
