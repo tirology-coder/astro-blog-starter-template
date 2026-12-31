@@ -77,6 +77,8 @@ try {
   assert.equal(manifest.status, 200, "generated PWA manifest must return HTTP 200");
   const manifestData = await manifest.json();
   assert.ok(manifestData.name && manifestData.short_name, "manifest must use configured site identity");
+  assert.ok(manifestData.icons?.some((icon) => icon.src === "/pwa-192.png" && icon.sizes === "192x192" && icon.type === "image/png"), "manifest must declare the 192px PNG icon");
+  assert.ok(manifestData.icons?.some((icon) => icon.src === "/pwa-512.png" && icon.sizes === "512x512" && icon.type === "image/png"), "manifest must declare the 512px PNG icon");
 
   const serviceWorker = await request("/sw.js");
   assert.equal(serviceWorker.status, 200, "service worker must return HTTP 200");
@@ -93,6 +95,16 @@ try {
     const icon = await request(iconPath);
     assert.equal(icon.status, 200, iconPath + " must be served");
     assert.match(await icon.text(), /<svg/, iconPath + " must return SVG");
+  }
+
+  for (const [iconPath, expectedSize] of [["/pwa-192.png", 192], ["/pwa-512.png", 512], ["/apple-touch-icon.png", 180]]) {
+    const icon = await request(iconPath);
+    assert.equal(icon.status, 200, iconPath + " must be served");
+    assert.match(icon.headers.get("content-type") || "", /image\\/png/, iconPath + " must use image/png");
+    const bytes = Buffer.from(await icon.arrayBuffer());
+    assert.deepEqual([...bytes.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10], iconPath + " must be a PNG file");
+    assert.equal(bytes.readUInt32BE(16), expectedSize, iconPath + " width must be " + expectedSize);
+    assert.equal(bytes.readUInt32BE(20), expectedSize, iconPath + " height must be " + expectedSize);
   }
 
   if (blogEnabled) {
