@@ -83,7 +83,35 @@ const pageDescription = "Три визуальных направления и �
       </div>
     </section>
 
-    <section class="system" id="system">
+
+    <section class="workbench" id="workbench" data-skin="editorial" data-layout="feature">
+      <div class="workbench-head">
+        <div><p class="eyebrow">LIVE COMPOSITION WORKBENCH / 004</p><h2>Не выбирай шаблон.<br><em>Собери свой характер.</em></h2></div>
+        <p class="workbench-intro">Это уже не статичная витрина. Переключай визуальную систему и композицию — превью перестраивается прямо на странице.</p>
+      </div>
+      <div class="workbench-controls">
+        <div class="control-group"><span class="control-label">01 / VISUAL LANGUAGE</span><div class="choice-row" role="group" aria-label="Визуальный стиль">
+          <button type="button" class="choice is-active" data-skin-choice="editorial" aria-pressed="true">Editorial</button>
+          <button type="button" class="choice" data-skin-choice="digital" aria-pressed="false">Digital</button>
+          <button type="button" class="choice" data-skin-choice="field" aria-pressed="false">Fieldnotes</button>
+        </div></div>
+        <div class="control-group"><span class="control-label">02 / COMPOSITION</span><div class="choice-row" role="group" aria-label="Композиция">
+          <button type="button" class="choice is-active" data-layout-choice="feature" aria-pressed="true">Feature</button>
+          <button type="button" class="choice" data-layout-choice="split" aria-pressed="false">Split</button>
+          <button type="button" class="choice" data-layout-choice="stack" aria-pressed="false">Stack</button>
+        </div></div>
+      </div>
+      <div class="workbench-preview" id="live-preview" aria-live="polite">
+        <div class="preview-nav"><span class="preview-brand">NORTH / STUDIO</span><span class="preview-nav-links">WORK&nbsp;&nbsp;&nbsp; ABOUT&nbsp;&nbsp;&nbsp; CONTACT</span><span class="preview-menu">MENU +</span></div>
+        <div class="preview-layout">
+          <div class="preview-copy"><p class="preview-kicker">INDEPENDENT CREATIVE PRACTICE</p><h3>Make room<br>for <i>better ideas.</i></h3><p class="preview-description">A clear point of view. A flexible system. A digital presence that feels unmistakably yours.</p><a class="preview-cta" href="#system">Discover the approach <span>↗</span></a></div>
+          <div class="preview-art" aria-hidden="true"><div class="preview-art-shape"></div><span class="preview-art-label">STUDY / 001</span><span class="preview-art-index">01</span></div>
+        </div>
+        <div class="preview-foot"><span>INDEPENDENT BY NATURE</span><span>DESIGNED TO EVOLVE</span><span class="preview-state">EDITORIAL / FEATURE</span></div>
+      </div>
+      <p class="workbench-caption"><span>LIVE PREVIEW — CONCEPT CONTENT</span><span>STYLE × COMPOSITION = DIRECTION</span></p>
+    </section>
+\n    <section class="system" id="system">
       <div class="system-head"><p class="eyebrow">THE NEW WORKFLOW</p><h2>Визуальная идея —<br><em>первая версия продукта.</em></h2></div>
       <div class="workflow">
         <div><b>01</b><strong>Style</strong><span>Референс, цвет, типографика, композиция.</span></div>
@@ -94,7 +122,7 @@ const pageDescription = "Три визуальных направления и �
       <div class="system-note"><span>DESIGN LAYER ≠ CONTENT ≠ CORE</span><span>ONE SYSTEM / MANY VISUAL DIRECTIONS</span></div>
     </section>
   </main>
-  <script src="/app.js" defer></script>
+  <script src="/app.js" defer></script>\n  <script src="/design-lab.js" defer></script>
 
   <footer class="footer"><a class="brand" href="#top">DRAYGO<span> / DESIGN LAB</span></a><span>EXPERIMENTAL PREVIEW · NOT PRODUCTION</span><a href="#top">BACK TO TOP ↑</a></footer>
 </body>
