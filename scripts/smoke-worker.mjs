@@ -1,8 +1,17 @@
 import { spawn } from "node:child_process";
 import assert from "node:assert/strict";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { relative, resolve } from "node:path";
 
 const port = 8787;
 const origin = "http://127.0.0.1:" + port;
+const assetsDir = resolve(".cloudflare/output/v1/workers/default/assets");
+const configSource = readFileSync("src/config/site.ts", "utf8");
+const blogEnabled = /\\bblog:\\s*\\{[\\s\\S]*?\\benabled:\\s*true/.test(configSource);
+const walk = (directory) => readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+  const path = resolve(directory, entry.name);
+  return entry.isDirectory() ? walk(path) : [path];
+});
 const child = spawn("npx", ["astro", "preview", "--host", "127.0.0.1", "--port", String(port)], {
   stdio: ["ignore", "pipe", "pipe"],
   detached: process.platform !== "win32",
@@ -88,7 +97,7 @@ try {
   assert.equal(missing.status, 404, "unknown routes must return HTTP 404");
   assert.match(await missing.text(), /<h1\b/, "404 response must contain a main heading");
 
-  console.log("[worker-smoke] Passed: homepage, core pages, blog, RSS, sitemap, robots, social preview, native share, PWA assets, draft exclusion and custom 404.");
+  console.log("[worker-smoke] Passed: " + generatedPages.length + " generated pages, blog " + (blogEnabled ? "enabled" : "disabled") + ", sitemap, robots, social preview, native share, PWA assets, draft exclusion and custom 404.");
 } catch (error) {
   console.error("[worker-smoke] Failed:", error);
   process.exitCode = 1;
