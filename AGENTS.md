@@ -13,14 +13,15 @@ Treat 24 hours as a delivery target, not a promise that external account approva
 ## Content model
 - `src/config/site.ts` is the single editing point for site facts, brand, navigation, homepage, configured information pages, optional blog, shared sections and social identity.
 - `src/content/blog/` holds long-form Markdown articles; optional MDX is available through the existing integration when needed. Validate frontmatter through the single Astro content collection in `src/content.config.ts`.
-- The homepage is the only universally required content route. `siteConfig.pages` defines additional information routes; do not require a fixed page count or fixed page names.\n- When `siteConfig.blog.enabled` is true, generate `/blog/`, each published `/blog/<slug>/` route and RSS. When false, omit blog routes and RSS output, navigation links and RSS discovery metadata.
+- The homepage is the only universally required content route. `siteConfig.pages` defines additional information routes; do not require a fixed page count or fixed page names.
+- When `siteConfig.blog.enabled` is true, generate `/blog/`, each published `/blog/<slug>/` route and RSS. When false, omit blog routes and RSS output, navigation links and RSS discovery metadata.
 - Main navigation stays compact. An optional single-level dropdown is reserved in `siteConfig.dropdown`; it is disabled and empty by default. Add links to existing or separately configured routes there without creating pages just to populate the menu. Desktop and mobile navigation must expose the same links.
 - Draft and future-dated articles must never appear in the public blog index, article routes, RSS or sitemap. When the blog is disabled, none of its routes or RSS output may be published.
 - Do not create tag/category archives, author pages, search UI, pagination, CMS, database or extra content subsystems until real scale or user needs justify them.
 
 ## SEO and sharing
 - Every indexable page needs a unique title, useful description, one H1, canonical URL, crawlable internal links and page-appropriate metadata.
-- Output Open Graph and Twitter metadata, per-article image overrides, Schema.org entities, breadcrumbs, sitemap and robots.txt. RSS is conditional on the optional blog.
+- Output Open Graph and Twitter metadata, per-article image overrides, Schema.org entities and breadcrumbs. Production generates and advertises a sitemap; demo pages remain crawlable for their `noindex` directives but do not publish or advertise a sitemap. RSS is conditional on the optional blog.
 - Keep social sharing native: Web Share API where available, clipboard fallback otherwise. No social SDKs, tracking pixels or share counters.
 - Use absolute HTTPS canonical and social-image URLs. Production must use a real 1200×630 PNG/JPEG/WebP social image; the generated SVG is demo-only and the production validator rejects it.
 - Use BlogPosting structured data only for real published articles, with visible publication dates and a real author or configured organization.
@@ -41,7 +42,7 @@ The default `site.status` is `demo`; generated pages must be `noindex, nofollow`
 - Canonical origin is sourced from the central site config.
 
 ## PWA
-Manifest generated from config. Service worker is progressive enhancement and must not block core site functionality. Cache only intended same-origin GET resources. Version cache when changing strategy or shell assets. Never cache cross-origin or non-GET requests.
+Manifest generated from config. Service worker is progressive enhancement and must not block core site functionality. Cache only intended same-origin GET resources. Version cache when changing strategy or shell assets. Never cache cross-origin or non-GET requests. Runtime navigation caching is network-first and stores only successful same-origin HTML responses without query strings or authorization headers, excluding `private` and `no-store` responses. Keep a strict maximum of 30 cached pages and preserve the offline fallback. CSS/JS asset caching remains same-origin and query-free.
 
 ## Accessibility and responsive design
 Mobile-first, no horizontal overflow at 320px and 375px, keyboard-operable navigation, visible focus, skip link and reduced-motion support. Keep text readable and contrast adequate. Every interactive control must work.
@@ -50,7 +51,7 @@ Mobile-first, no horizontal overflow at 320px and 375px, keyboard-operable navig
 For reproducible repository, runtime, PWA, security, accessibility and SEO audits, follow [`AI_AUDIT.md`](./AI_AUDIT.md). Keep template technical SEO separate from the deployed site's actual search performance.
 
 ## Validation
-Run `npm ci`, `npm run check`, `node scripts/smoke-worker.mjs` and `npm audit`. The validator must inspect the generated routes rather than assume a fixed number of pages; smoke tests must derive page coverage from build output. Inspect every generated HTML route, Article JSON-LD, social metadata, RSS, sitemap, robots, manifest, 404, CSP and PWA assets. Do not claim visual or production verification without performing it.
+Run `npm ci`, `npm run check`, `node scripts/smoke-worker.mjs` and `npm audit`. The validator must inspect the generated routes rather than assume a fixed number of pages; smoke tests must derive page coverage from build output. Inspect every generated HTML route, Article JSON-LD, social metadata, RSS when enabled, sitemap and sitemap discovery only in production, robots, manifest, 404, CSP, image alt text and intrinsic dimensions, and PWA assets. Do not claim visual or production verification without performing it.
 
 ## Change report
 Use Changed / Evidence / Validation / Not verified. Do not claim success beyond evidence.
