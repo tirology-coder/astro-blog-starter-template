@@ -107,4 +107,55 @@
       });
     }));
   }
-})();
+
+  // Prompt interpreter: semantic cues select a coherent visual recipe; explicit hex values override the accent.
+  const kaleido = document.querySelector("#kaleido-result");
+  if (kaleido) {
+    const prompt = document.querySelector("#kaleido-prompt");
+    const recipes = [
+      {id:"tokyo",keys:["tokyo","cyber","neon","night","acid","rave"],name:"TOKYO / AFTER DARK",mood:"ELECTRIC / HIGH ENERGY",style:"CYBER-EDITORIAL",layout:"OFFSET HERO",contrast:"VERY HIGH",heading:"Space Grotesk",body:"DM Sans",bg:"#101014",ink:"#f4f3ed",accent:"#d8ff00",muted:"#aaaab3",colors:["#101014","#d8ff00","#f4f3ed","#ff4b35","#5a5a66"],title:"Electric<br><i>after</i><br>hours.",desc:"A high-voltage visual language shaped by neon light, dense city rhythm and unapologetic contrast.",kicker:"NIGHT CULTURE / VISUAL SYSTEM 001"},
+      {id:"swiss",keys:["swiss","editorial","modernist","grid","bauhaus","paper"],name:"SWISS / FORM STUDY",mood:"CALM / INTELLECTUAL",style:"SWISS EDITORIAL",layout:"ASYMMETRIC GRID",contrast:"CONTROLLED",heading:"Manrope",body:"Lora",bg:"#eeeae0",ink:"#20221f",accent:"#d34d32",muted:"#66645d",colors:["#eeeae0","#20221f","#d34d32","#b7b1a3","#d9d4c8"],title:"Less, <i>but</i><br>better.",desc:"A measured editorial system built on generous space, precise alignment and confident typography.",kicker:"INDEPENDENT JOURNAL / ISSUE 001"},
+      {id:"marine",keys:["marine","ocean","navy","ship","industrial","port","nautical"],name:"MARINE / DEEP CURRENT",mood:"TECHNICAL / TRUSTED",style:"INDUSTRIAL UTILITY",layout:"SPLIT CONTROL GRID",contrast:"HIGH",heading:"IBM Plex Sans",body:"IBM Plex Mono",bg:"#102536",ink:"#edf2ed",accent:"#ff713d",muted:"#a8bbc4",colors:["#102536","#ff713d","#edf2ed","#426477","#91a8a9"],title:"Built for<br><i>open</i><br>water.",desc:"A rugged marine interface language: deep-water tones, safety-orange signals and technical information hierarchy.",kicker:"MARINE SYSTEMS / FIELD EDITION"},
+      {id:"luxury",keys:["luxury","quiet","premium","elegant","monochrome","serif"],name:"QUIET / OBJECTS OF VALUE",mood:"QUIET / REFINED",style:"QUIET LUXURY",layout:"EDITORIAL FEATURE",contrast:"LOW / TONAL",heading:"Lora",body:"Manrope",bg:"#e9e4da",ink:"#27251f",accent:"#8a7658",muted:"#777064",colors:["#e9e4da","#27251f","#8a7658","#b8ad9a","#f5f1e8"],title:"The art of<br><i>less.</i>",desc:"A restrained visual identity with tactile neutrals, elegant serif typography and deliberate negative space.",kicker:"OBJECTS / FORM / PERMANENCE"},
+      {id:"desert",keys:["desert","terracotta","sand","earth","warm","south"],name:"DESERT / RAW MATTER",mood:"WARM / ORGANIC",style:"DESERT MODERNISM",layout:"SCULPTURAL OFFSET",contrast:"MEDIUM",heading:"Unbounded",body:"Manrope",bg:"#eee1d1",ink:"#30231f",accent:"#b85d40",muted:"#78665b",colors:["#eee1d1","#30231f","#b85d40","#d0a27e","#f4cba3"],title:"Grounded<br><i>in</i> form.",desc:"Sun-baked color, monumental geometry and tactile surfaces create a bold but human visual language.",kicker:"LANDSCAPE / MATERIAL / FORM"},
+      {id:"brutal",keys:["brutal","brutalist","raw","bold","poster","radical"],name:"BRUTAL / NO APOLOGIES",mood:"RAW / ASSERTIVE",style:"NEO-BRUTALISM",layout:"HARD SPLIT",contrast:"MAXIMUM",heading:"Unbounded",body:"IBM Plex Mono",bg:"#f0e64b",ink:"#171717",accent:"#ff4d2e",muted:"#45443b",colors:["#f0e64b","#171717","#ff4d2e","#f3f0e7","#77736a"],title:"Make<br><i>noise.</i>",desc:"Hard geometry, oversized display type and uncompromising contrast. Every element earns its place.",kicker:"RAW SIGNAL / NO SOFT EDGES"},
+      {id:"forest",keys:["forest","nature","organic","green","calm","outdoor"],name:"FOREST / QUIET SIGNAL",mood:"GROUNDED / NATURAL",style:"ORGANIC UTILITY",layout:"OPEN FIELD GRID",contrast:"MEDIUM",heading:"Onest",body:"Manrope",bg:"#172a22",ink:"#edf0df",accent:"#b7d77b",muted:"#a9b5a0",colors:["#172a22","#b7d77b","#edf0df","#52745b","#d5b98c"],title:"Find your<br><i>north.</i>",desc:"A quiet, resilient visual system inspired by forest light, field equipment and natural materials.",kicker:"FIELD NOTES / OUTDOOR SYSTEM"}
+    ];
+    const hash = value => [...value].reduce((n,ch)=>((n*31)+ch.charCodeAt(0))>>>0,7);
+    const generate = () => {
+      const raw = (prompt?.value || "").trim();
+      const q = raw.toLowerCase();
+      const ranked = recipes.map(r=>({r,score:r.keys.reduce((n,k)=>n+(q.includes(k)?(k.length>5?3:2):0),0)})).sort((a,b)=>b.score-a.score);
+      const selected = ranked[0].score ? ranked[0].r : recipes[hash(q || "draygo") % recipes.length];
+      const hexes = raw.match(/#[0-9a-f]{6}\\b/ig) || [];
+      const colors = [...selected.colors];
+      if(hexes.length){selected.accent=hexes[0];colors[1]=hexes[0];}
+      kaleido.dataset.recipe=selected.id;
+      kaleido.style.setProperty("--k-bg",selected.bg);
+      kaleido.style.setProperty("--k-ink",selected.ink);
+      kaleido.style.setProperty("--k-accent",selected.accent);
+      kaleido.style.setProperty("--k-muted",selected.muted);
+      const put=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+      const html=(id,value)=>{const el=document.getElementById(id);if(el)el.innerHTML=value;};
+      put("kaleido-recipe-name",selected.name);put("kaleido-kicker",selected.kicker);
+      html("kaleido-title",selected.title);put("kaleido-description",selected.desc);
+      put("kaleido-mood","MOOD / "+selected.mood);put("kaleido-layout","LAYOUT / "+selected.layout);
+      put("kaleido-font","TYPE / "+selected.heading+" + "+selected.body);
+      put("kaleido-token-style","STYLE / "+selected.style);put("kaleido-token-composition","COMPOSITION / "+selected.layout);
+      put("kaleido-token-contrast","CONTRAST / "+selected.contrast);
+      const palette=document.getElementById("kaleido-palette");
+      if(palette)palette.innerHTML=colors.map(c=>'<div style="--swatch:'+c+'"><span>'+c.toUpperCase()+'</span></div>').join("");
+      const heading=document.querySelector("#kaleido-title");
+      if(heading)heading.style.fontFamily="'"+selected.heading+"', sans-serif";
+      const desc=document.getElementById("kaleido-description");
+      if(desc)desc.style.fontFamily="'"+selected.body+"', sans-serif";
+      put("kaleido-token-count","05 COLORS / 02 TYPEFACES / 01 COMPOSITION");
+      const cta=document.getElementById("kaleido-cta");
+      if(cta)cta.textContent="EXPLORE THE WORLD ↗";
+    };
+    document.getElementById("kaleido-generate")?.addEventListener("click",generate);
+    document.querySelectorAll("[data-kaleido-prompt]").forEach(button=>button.addEventListener("click",()=>{if(prompt)prompt.value=button.dataset.kaleidoPrompt;generate();}));
+    prompt?.addEventListener("keydown",event=>{if((event.ctrlKey||event.metaKey)&&event.key==="Enter")generate();});
+    generate();
+  }
+\n})();
