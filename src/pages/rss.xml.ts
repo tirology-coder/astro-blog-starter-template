@@ -15,6 +15,7 @@ const xmlEscape = (value: string) =>
 
 export const GET: APIRoute = async () => {
   const { site, blog } = siteConfig;
+  if (!blog.enabled) return new Response("Not Found", { status: 404 });
   const origin = site.url.replace(/\/$/, "");
   const posts = (await getCollection("blog", ({ data }) => !data.draft && data.pubDate <= new Date()))
     .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
