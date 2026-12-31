@@ -1,11 +1,11 @@
 ---
 import { siteConfig } from "../config/site";
-const { contact } = siteConfig;
+const { contact, ui } = siteConfig;
 const contactLinks = [
-  contact.email ? { label: "Email", value: contact.email, href: "mailto:" + contact.email } : null,
-  contact.phone ? { label: "Телефон", value: contact.phone, href: "tel:" + contact.phone.replace(/[^+\d]/g, "") } : null,
+  contact.email ? { label: ui.email, value: contact.email, href: "mailto:" + contact.email } : null,
+  contact.phone ? { label: ui.phone, value: contact.phone, href: "tel:" + contact.phone.replace(/[^+\d]/g, "") } : null,
   contact.telegram ? { label: "Telegram", value: contact.telegram.replace(/^https?:\/\//, ""), href: contact.telegram.startsWith("http") ? contact.telegram : "https://t.me/" + contact.telegram.replace(/^@/, "") } : null,
-  contact.website ? { label: "Сайт", value: contact.website.replace(/^https?:\/\//, ""), href: contact.website.startsWith("http") ? contact.website : "https://" + contact.website } : null,
+  contact.website ? { label: ui.website, value: contact.website.replace(/^https?:\/\//, ""), href: contact.website.startsWith("http") ? contact.website : "https://" + contact.website } : null,
 ].filter((item) => item !== null);
 ---
 {contact.enabled && (
@@ -22,7 +22,7 @@ const contactLinks = [
           {contactLinks.map((item) => <li><span>{item.label}</span><a href={item.href}>{item.value}<span aria-hidden="true">↗</span></a></li>)}
         </ul>
       ) : (
-        <p class="contact-empty">Добавьте email, телефон, Telegram или адрес сайта в <code>src/config/site.ts</code>. Пустые каналы связи не публикуются.</p>
+        <p class="contact-empty">{ui.contactEmpty}</p>
       )}
     </div>
   </section>
