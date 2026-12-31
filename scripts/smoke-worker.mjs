@@ -7,7 +7,7 @@ const port = 8787;
 const origin = "http://127.0.0.1:" + port;
 const assetsDir = resolve(".cloudflare/output/v1/workers/default/assets");
 const configSource = readFileSync("src/config/site.ts", "utf8");
-const blogEnabled = /\\bblog:\\s*\\{[\\s\\S]*?\\benabled:\\s*true/.test(configSource);
+const blogEnabled = /blog:\s*\{\s*enabled:\s*true/.test(configSource);
 const walk = (directory) => readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
   const path = resolve(directory, entry.name);
   return entry.isDirectory() ? walk(path) : [path];
