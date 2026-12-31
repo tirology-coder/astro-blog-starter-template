@@ -20,7 +20,6 @@ const replacements = [
   ['Опишите', 'Describe'],
   ['Продукт 01', 'Fixture product 01'],
   ['Проект / продукт 01', 'Fixture project 01'],
-  ['Добавьте email', 'Add contact details'],
   ['КРАТКОЕ ОПИСАНИЕ ПРОЕКТА', 'FIXTURE PROJECT SUMMARY'],
   ['Коротко объясните', 'Explain briefly'],
   ['Перечислите основные услуги', 'List the services'],
