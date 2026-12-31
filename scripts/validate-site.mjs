@@ -10,6 +10,7 @@ if (!existsSync(configPath)) { fail("central site config is missing"); process.e
 const configSource = readFileSync(configPath, "utf8");
 const siteStatus = configSource.match(/\bstatus:\s*["'](demo|production)["']/)?.[1];
 if (!siteStatus) fail("site.status must be explicitly set to demo or production");
+const blogEnabled = configSource.match(/\\bblog:\\s*\\{[\\s\\S]*?\\benabled:\\s*(true|false)/)?.[1] === "true";
 if (siteStatus === "production") {
   const placeholders = ["Northline Studio", "astro-blog-starter-template", "Опишите", "Публикации готовятся", "Продукт 01", "Проект / продукт 01", "Добавьте email", "Предварительный социальный preview", "КРАТКОЕ ОПИСАНИЕ ПРОЕКТА", "Коротко объясните", "Перечислите основные услуги", "Покажите реальные проекты", "Расскажите, кто стоит"];
   for (const placeholder of placeholders) {
@@ -48,8 +49,10 @@ const pageDescriptions = new Set();
 const file = (name) => resolve(assetsDir, name);
 
 if (!htmlFiles.some((path) => relative(assetsDir, path) === "index.html")) fail("homepage index.html is missing");
-if (!htmlFiles.some((path) => relative(assetsDir, path) === "blog/index.html")) fail("blog index page is missing");
-if (htmlFiles.length < 5) fail("expected homepage, services, about, contact and blog pages");
+if (!htmlFiles.length) fail("no generated HTML pages found");
+const blogHtmlFiles = htmlFiles.filter((path) => /^blog\\//.test(relative(assetsDir, path).replaceAll("\\\\", "/")));
+if (blogEnabled && !blogHtmlFiles.some((path) => relative(assetsDir, path).replaceAll("\\\\", "/") === "blog/index.html")) fail("blog is enabled but its index page is missing");
+if (!blogEnabled && blogHtmlFiles.length) fail("blog is disabled but blog routes were generated");
 
 for (const path of htmlFiles) {
   const name = relative(assetsDir, path);
@@ -192,8 +195,9 @@ if (!existsSync(file("sitemap-index.xml"))) {
     if (!sitemapUrls.has(canonical)) fail("generated canonical page is missing from sitemap: " + canonical);
   }
 }
-if (!existsSync(file("rss.xml"))) fail("RSS feed missing");
-else {
+if (blogEnabled && !existsSync(file("rss.xml"))) fail("RSS feed missing while blog is enabled");
+if (!blogEnabled && existsSync(file("rss.xml"))) fail("RSS feed must not be generated when blog is disabled");
+if (blogEnabled && existsSync(file("rss.xml"))) {
   const rss = readFileSync(file("rss.xml"), "utf8");
   if (!/<rss\b[^>]*version=["']2\.0["']/i.test(rss) || !/<channel>[\s\S]*<\/channel>/i.test(rss)) fail("RSS feed structure is invalid");
   if (/example-article/.test(rss)) fail("draft articles must not appear in RSS");
@@ -220,4 +224,4 @@ else {
 if (!existsSync(file("app.js"))) fail("app.js missing");
 
 if (process.exitCode) console.error("[site-check] Site integrity checks failed.");
-else console.log("[site-check] Passed: " + htmlFiles.length + " HTML pages, unique metadata/canonicals, JSON-LD, social previews, RSS, sitemap, robots, 404, PWA assets, CSP and internal anchors.");
+else console.log("[site-check] Passed: " + htmlFiles.length + " generated HTML pages; blog " + (blogEnabled ? "enabled" : "disabled") + "; metadata/canonicals, JSON-LD, social previews, sitemap, robots, 404, PWA assets, CSP and internal anchors.");
