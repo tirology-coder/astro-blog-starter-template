@@ -79,7 +79,7 @@ const knownImageHeight = socialImageHeight ?? (socialImage === site.social.image
 {site.verification.yandex && <meta name="yandex-verification" content={site.verification.yandex} />}
 <meta name="robots" content={site.status === "production" ? "index, follow, max-image-preview:large" : "noindex, nofollow"} />
 <link rel="canonical" href={canonicalUrl} />
-<link rel="sitemap" href="/sitemap-index.xml" />
+{site.status === "production" && <link rel="sitemap" href="/sitemap-index.xml" />}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <link rel="stylesheet" href="/site.css" />
