@@ -1,3 +1,5 @@
+import type { SchemaOrgType } from "./schema-types";
+
 /**
  * Единственная точка редактирования контента и внешнего вида сайта.
  * SEO-тексты и структура страниц готовятся ИИ на основе проверенных фактов проекта.
@@ -25,7 +27,7 @@ export const siteConfig = {
       imageAlt: "Предварительный социальный preview Northline Studio. Замените изображение перед публикацией.",
     },
     schema: {
-      "@type": "Organization",
+      "@type": "Organization" satisfies SchemaOrgType,
       // AI adds only verified Schema.org properties here (e.g. address, telephone, sameAs).
     },
   },
@@ -55,7 +57,7 @@ export const siteConfig = {
       eyebrow: "УСЛУГИ И НАПРАВЛЕНИЯ",
       heading: "Решения для конкретных задач.",
       intro: "Опишите здесь специализацию, основные предложения, целевую аудиторию и практическую пользу услуг. Замените демонстрационный текст фактами проекта.",
-      schemaType: "CollectionPage",
+      schemaType: "CollectionPage" satisfies SchemaOrgType,
       sectionIds: ["services", "products"],
     },
     {
@@ -66,7 +68,7 @@ export const siteConfig = {
       eyebrow: "О ПРОЕКТЕ",
       heading: "Понятная специализация. Прозрачная работа.",
       intro: "Расскажите, кто стоит за проектом, в чём его специализация, какие задачи он решает и чем подтверждается компетентность. Не добавляйте неподтверждённые достижения.",
-      schemaType: "AboutPage",
+      schemaType: "AboutPage" satisfies SchemaOrgType,
       sectionIds: ["about", "projects", "process", "faq"],
     },
     {
@@ -77,7 +79,7 @@ export const siteConfig = {
       eyebrow: "СВЯЗЬ",
       heading: "Обсудим вашу задачу.",
       intro: "Выберите удобный способ связи. Укажите рабочие контактные данные и фактическую географию обслуживания.",
-      schemaType: "ContactPage",
+      schemaType: "ContactPage" satisfies SchemaOrgType,
       sectionIds: [],
       showContact: true,
     },
