@@ -4,35 +4,35 @@ import { spawnSync } from "node:child_process";
 
 const configPath = resolve("src/config/site.ts");
 const original = readFileSync(configPath, "utf8");
-const replacements = [
-  ['status: "demo" as "demo" | "production"', 'status: "production" as "demo" | "production"'],
-  ['url: "https://example.com"', 'url: "https://fixture.test"'],
-  ['image: "/og-image.svg"', 'image: "/apple-touch-icon.png"'],
-  ['imageAlt: "Предварительный социальный preview Northline Studio. Замените изображение перед публикацией."', 'imageAlt: "Fixture Studio social preview"'],
-  ['email: ""', 'email: "ci@example.test"'],
-  ['slug: "services"', 'slug: "offerings"'],
-  ['slug: "about"', 'slug: "company"'],
-  ['slug: "contact"', 'slug: "reach-us"'],
-  ['href: "/services/"', 'href: "/offerings/"'],
-  ['href: "/contact/"', 'href: "/reach-us/"'],
-  ['href: "/about/"', 'href: "/company/"'],
-  ['Northline Studio', 'Fixture Studio'],
-  ['Northline', 'Fixture'],
-  ['Опишите', 'Describe'],
-  ['Продукт 01', 'Fixture product 01'],
-  ['Проект / продукт 01', 'Fixture project 01'],
-  ['КРАТКОЕ ОПИСАНИЕ ПРОЕКТА', 'FIXTURE PROJECT SUMMARY'],
-  ['Коротко объясните', 'Explain briefly'],
-  ['Перечислите основные услуги', 'List the services'],
-  ['Покажите реальные проекты', 'Show real projects'],
-  ['Расскажите, кто стоит', 'Describe the team'],
-];
-let fixture = original;
-for (const [from, to] of replacements) {
-  if (!fixture.includes(from)) throw new Error("Production fixture could not find expected config text: " + from);
-  fixture = fixture.replaceAll(from, to);
+
+function replaceRequired(source, pattern, replacement, label) {
+  if (!pattern.test(source)) throw new Error("Production fixture could not find " + label);
+  return source.replace(pattern, replacement);
 }
-fixture = fixture.replace(/blog:\s*\{\s*enabled:\s*true/, (match) => match.replace("enabled: true", "enabled: false"));
+
+let fixture = original;
+fixture = replaceRequired(
+  fixture,
+  /status:\s*"demo"\s+as\s+"demo"\s*\|\s*"production"/,
+  'status: "production" as "demo" | "production"',
+  "demo site status"
+);
+fixture = replaceRequired(fixture, /url:\s*"https:\/\/example\.com"/, 'url: "https://fixture.test"', "example canonical URL");
+fixture = replaceRequired(fixture, /image:\s*"\/og-image\.svg"/, 'image: "/apple-touch-icon.png"', "social image path");
+fixture = replaceRequired(fixture, /imageAlt:\s*"[^"]*"/, 'imageAlt: "Fixture Studio social preview"', "social image alt text");
+fixture = replaceRequired(fixture, /email:\s*""/, 'email: "ci@example.test"', "empty contact email");
+
+for (const [from, to] of [["services", "offerings"], ["about", "company"], ["contact", "reach-us"]]) {
+  fixture = replaceRequired(fixture, new RegExp('slug:\\s*"' + from + '"'), 'slug: "' + to + '"', from + " page slug");
+  fixture = fixture.replaceAll('href: "/' + from + '/"', 'href: "/' + to + '/"');
+}
+fixture = fixture.replaceAll("Продукт 01", "Fixture product 01");
+fixture = replaceRequired(
+  fixture,
+  /blog:\s*\{\s*enabled:\s*true/,
+  (match) => match.replace("enabled: true", "enabled: false"),
+  "enabled blog configuration"
+);
 if (fixture === original) throw new Error("Fixture config was not changed");
 
 const run = (command, args) => {
