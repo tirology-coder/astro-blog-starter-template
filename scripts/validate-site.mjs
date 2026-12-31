@@ -138,20 +138,20 @@ for (const path of htmlFiles) {
 if (!existsSync(file("robots.txt"))) fail("robots.txt missing");
 else {
   const robots = readFileSync(file("robots.txt"), "utf8");
-  if (!/^User-agent:\s*\*/im.test(robots) || !/^Allow:\s*\//im.test(robots) || !/^Sitemap:\s*https:\/\/[^\s]+\/sitemap-index\.xml\s*$/im.test(robots)) {
-    fail("robots.txt must allow crawling and declare absolute sitemap");
-  }
+  if (!/^User-agent:\s*\*/im.test(robots) || !/^Allow:\s*\//im.test(robots)) fail("robots.txt must allow crawlers to inspect page-level robots directives");
+  const sitemapDirective = /^Sitemap:\s*https:\/\/[^\s]+\/sitemap-index\.xml\s*$/im.test(robots);
+  if (siteStatus === "production" && !sitemapDirective) fail("production robots.txt must declare the absolute sitemap URL");
+  if (siteStatus === "demo" && sitemapDirective) fail("demo robots.txt must not advertise a sitemap");
 }
-if (!existsSync(file("sitemap-index.xml"))) {
-  fail("sitemap index missing");
-} else {
+if (siteStatus === "production" && !existsSync(file("sitemap-index.xml"))) fail("production sitemap index missing");
+if (existsSync(file("sitemap-index.xml"))) {
   const sitemapIndex = readFileSync(file("sitemap-index.xml"), "utf8");
   const extractLocs = (xml) => [...xml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)]
     .map((match) => match[1].replace(/&amp;/g, "&").trim());
   const sitemapFiles = [];
   if (/<sitemapindex\b/i.test(sitemapIndex)) {
     const indexLocs = extractLocs(sitemapIndex);
-    if (!indexLocs.length) fail("sitemap index must reference at least one sitemap file");
+    if (!indexLocs.length && siteStatus === "production") fail("production sitemap index must reference at least one sitemap file");
     for (const location of indexLocs) {
       let pathname;
       try {
@@ -199,9 +199,11 @@ if (!existsSync(file("sitemap-index.xml"))) {
     }
   }
 
-  for (const canonical of canonicalPages.keys()) {
-    if (!sitemapUrls.has(canonical)) fail("generated canonical page is missing from sitemap: " + canonical);
-  }
+  if (siteStatus === "production") {
+    for (const canonical of canonicalPages.keys()) {
+      if (!sitemapUrls.has(canonical)) fail("generated canonical page is missing from sitemap: " + canonical);
+    }
+  } else if (sitemapUrls.size) fail("demo sitemap must not contain indexable page URLs");
 }
 if (blogEnabled && !existsSync(file("rss.xml"))) fail("RSS feed missing while blog is enabled");
 if (!blogEnabled && existsSync(file("rss.xml"))) fail("RSS feed must not be generated when blog is disabled");
