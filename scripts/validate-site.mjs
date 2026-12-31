@@ -10,7 +10,7 @@ if (!existsSync(configPath)) { fail("central site config is missing"); process.e
 const configSource = readFileSync(configPath, "utf8");
 const siteStatus = configSource.match(/\bstatus:\s*["'](demo|production)["']/)?.[1];
 if (!siteStatus) fail("site.status must be explicitly set to demo or production");
-const blogEnabled = configSource.match(/\\bblog:\\s*\\{[\\s\\S]*?\\benabled:\\s*(true|false)/)?.[1] === "true";
+const blogEnabled = configSource.match(/blog:\s*\{\s*enabled:\s*(true|false)/)?.[1] === "true";
 if (siteStatus === "production") {
   const placeholders = ["Northline Studio", "astro-blog-starter-template", "Опишите", "Публикации готовятся", "Продукт 01", "Проект / продукт 01", "Добавьте email", "Предварительный социальный preview", "КРАТКОЕ ОПИСАНИЕ ПРОЕКТА", "Коротко объясните", "Перечислите основные услуги", "Покажите реальные проекты", "Расскажите, кто стоит"];
   for (const placeholder of placeholders) {
@@ -50,8 +50,8 @@ const file = (name) => resolve(assetsDir, name);
 
 if (!htmlFiles.some((path) => relative(assetsDir, path) === "index.html")) fail("homepage index.html is missing");
 if (!htmlFiles.length) fail("no generated HTML pages found");
-const blogHtmlFiles = htmlFiles.filter((path) => /^blog\\//.test(relative(assetsDir, path).replaceAll("\\\\", "/")));
-if (blogEnabled && !blogHtmlFiles.some((path) => relative(assetsDir, path).replaceAll("\\\\", "/") === "blog/index.html")) fail("blog is enabled but its index page is missing");
+const blogHtmlFiles = htmlFiles.filter((path) => relative(assetsDir, path).startsWith("blog/"));
+if (blogEnabled && !blogHtmlFiles.some((path) => relative(assetsDir, path) === "blog/index.html")) fail("blog is enabled but its index page is missing");
 if (!blogEnabled && blogHtmlFiles.length) fail("blog is disabled but blog routes were generated");
 
 for (const path of htmlFiles) {
