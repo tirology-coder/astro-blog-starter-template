@@ -11,6 +11,6 @@ export default defineConfig({
   trailingSlash: "always",
   session: false,
   build: { inlineStylesheets: "never" },
-  integrations: [mdx(), sitemap({ filter: (page) => !page.endsWith("/offline.html") && !page.endsWith("/rss.xml") })],
+  integrations: [mdx(), sitemap({ filter: (page) => !page.endsWith("/offline.html") && !page.endsWith("/rss.xml") && (siteConfig.blog.enabled || !page.includes("/blog/")) })],
   adapter: cloudflare({ imageService: "compile" })
 });
