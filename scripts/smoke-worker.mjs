@@ -78,6 +78,13 @@ try {
   const manifestData = await manifest.json();
   assert.ok(manifestData.name && manifestData.short_name, "manifest must use configured site identity");
 
+  const serviceWorker = await request("/sw.js");
+  assert.equal(serviceWorker.status, 200, "service worker must return HTTP 200");
+  const serviceWorkerSource = await serviceWorker.text();
+  assert.match(serviceWorkerSource, /PAGE_CACHE_NAME/, "service worker must include runtime page cache");
+  assert.match(serviceWorkerSource, /MAX_CACHED_PAGES/, "runtime page cache must be bounded");
+  assert.match(serviceWorkerSource, /text\\/html/, "runtime page cache must accept HTML only");
+
   const offline = await request("/offline.html");
   assert.equal(offline.status, 200, "generated offline fallback must return HTTP 200");
   assert.match(await offline.text(), /OFFLINE MODE/, "offline fallback must be generated");
@@ -99,11 +106,19 @@ try {
   }
 
   const sitemap = await request("/sitemap-index.xml");
-  assert.equal(sitemap.status, 200, "sitemap index must return HTTP 200");
+  if (demoMode) {
+    assert.ok([200, 404].includes(sitemap.status), "demo sitemap must be absent or empty");
+    if (sitemap.status === 200) assert.doesNotMatch(await sitemap.text(), /<loc>/i, "demo sitemap must not contain indexable URLs");
+  } else {
+    assert.equal(sitemap.status, 200, "production sitemap index must return HTTP 200");
+    assert.match(await sitemap.text(), /<loc>/i, "production sitemap must contain indexable URLs");
+  }
 
   const robots = await request("/robots.txt");
   assert.equal(robots.status, 200, "generated robots.txt must return HTTP 200");
-  assert.match(await robots.text(), /Sitemap:/, "robots.txt must declare sitemap");
+  const robotsText = await robots.text();
+  if (demoMode) assert.doesNotMatch(robotsText, /^Sitemap:/im, "demo robots.txt must not advertise a sitemap");
+  else assert.match(robotsText, /^Sitemap:/im, "production robots.txt must declare sitemap");
 
   if (blogEnabled) {
     const draft = await request("/blog/example-article/");
