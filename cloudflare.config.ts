@@ -3,13 +3,8 @@ import { siteConfig } from "./src/config/site.ts";
 
 // Use the canonical hostname as the default Worker identity. Brand names may be
 // non-Latin and collapse to the same fallback, while hostnames are deployment-specific.
-const workerName = new URL(siteConfig.site.url).hostname
-  .toLowerCase()
-  .replace(/[^a-z0-9-]+/g, "-")
-  .replace(/-+/g, "-")
-  .replace(/^-|-$/g, "")
-  .slice(0, 63)
-  .replace(/-$/g, "") || "astro-site";
+// This branch deploys to an isolated Worker so preview never overwrites the live site.
+const workerName = "mini-draygo-preview";
 
 export default defineConfig({
   worker: {
