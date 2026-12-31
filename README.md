@@ -25,7 +25,7 @@ Edit the configured information pages in `src/config/site.ts`. Add articles as M
 - XML sitemap and robots.txt; RSS 2.0 at `/rss.xml` only when the optional blog is enabled.
 - Internal navigation, breadcrumbs and native share / copy-link behavior.
 - Dependency-free generated-site checks across every HTML page.
-- PWA manifest, service worker, offline fallback, bounded runtime caching of up to 30 successful same-origin HTML pages, and Cloudflare Worker output. Query URLs, API responses, private/no-store responses, cross-origin resources and non-GET requests are not runtime-cached.
+- PWA manifest, config-colored 192×192 and 512×512 PNG icons, a 180×180 Apple touch icon, SVG fallbacks, service worker, offline fallback, bounded runtime caching of up to 30 successful same-origin HTML pages, and Cloudflare Worker output. PNG icons are generated during build from `site.themeColor` and `site.accent` using Node built-ins; no image dependency is added. Query URLs, API responses, private/no-store responses, cross-origin resources and non-GET requests are not runtime-cached.
 
 For broad social-platform compatibility, production requires a real 1200×630 PNG, JPEG or WebP as the configured social image; the generated SVG is a lightweight demo fallback and the production validator rejects it. Article-specific images should also be absolute-path or site-relative image assets with meaningful alt text.
 
@@ -33,8 +33,8 @@ For broad social-platform compatibility, production requires a real 1200×630 PN
 1. Supply accurate business, audience, geography, service/product and contact facts in `src/config/site.ts`.
 2. Research search intent and prepare only pages and articles that answer real audience needs.
 3. Put fixed-page content and metadata in the central config; write long-form articles as Markdown in `src/content/blog/`.
-4. Add only verified Schema.org properties to `site.schema`. Keep source references and fact-check dates in the editorial research brief, not in a public SEO subsystem.
-5. Connect Google Search Console and Bing Webmaster Tools after deployment to inspect indexation and actual search performance. The template does not invent rankings or traffic. Add optional Google, Bing and Yandex site-verification tokens in `site.verification` after registering the property with the relevant webmaster service.
+4. Choose a supported, typed Schema.org `@type` from `src/config/schema-types.ts`; add only verified properties to `site.schema`. Keep source references and fact-check dates in the internal [`SEO_BRIEF.md`](./SEO_BRIEF.md), not in a public SEO subsystem.
+5. Connect Google Search Console and Bing Webmaster Tools after deployment to inspect indexation and actual search performance. The template does not invent rankings or traffic. The validator enforces raw transfer guardrails of 100 KB combined CSS and 30 KB combined JavaScript; these are regression budgets, not Core Web Vitals measurements. Add optional Google, Bing and Yandex site-verification tokens in `site.verification` after registering the property with the relevant webmaster service.
 
 The default site status is `demo`: all generated pages receive `noindex, nofollow`; no sitemap is published or advertised, while `robots.txt` remains crawlable so bots can read the page-level noindex directives. In `production`, the sitemap is generated and advertised in `robots.txt` and page metadata. Change the status only after replacing sample content, setting the real HTTPS origin, checking contact details and social images, and completing the launch checks. This template cannot guarantee rankings.
 
