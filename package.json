@@ -18,11 +18,11 @@
   "private": true,
   "scripts": {
     "astro": "astro",
-    "build": "astro build",
-    "check": "astro build && node scripts/validate-site.mjs && tsc && cf deploy --dry-run",
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs && node scripts/validate-site.mjs && tsc && cf deploy --dry-run",
     "deploy": "cf deploy",
     "dev": "astro dev",
-    "preview": "astro build && astro preview",
+    "preview": "node scripts/build.mjs && astro preview",
     "generate-types": "cf workers types"
   },
   "type": "module",
