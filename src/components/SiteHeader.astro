@@ -25,7 +25,7 @@ const { activePath = "/" } = Astro.props as { activePath?: string };
     <div class="mobile-menu-panel">
       {navigation.map((item) => <a href={item.href} aria-current={activePath === item.href ? "page" : undefined}>{item.label}</a>)}
       {dropdown.enabled && dropdownItems.length > 0 && <details class="mobile-nav-dropdown">
-        <summary>{dropdown.label}</summary>
+        <summary>{dropdown.label || ui.additional}</summary>
         {dropdownItems.map((item) => <a href={item.href} aria-current={activePath === item.href ? "page" : undefined}>{item.label}</a>)}
       </details>}
     </div>
