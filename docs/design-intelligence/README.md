@@ -69,3 +69,17 @@ Every rule or recipe should record:
 - [W3C — WCAG 2.2](https://www.w3.org/TR/wcag/)
 
 This library contains original summaries and implementation guidance. It links to source material rather than reproducing copyrighted books or articles.
+
+
+## Practical research playground
+
+The working catalogue and its operating files:
+
+- [Design Library](./design-library.md) — source queues, taxonomy, evidence rules and reusable design-record template.
+- [Research Log](./research-log.md) — dated record of actual inspections, findings and prototypes.
+- [Design Record JSON Schema](./design-record.schema.json) — machine-readable structure for future searchable tooling.
+- [Global Design Resource Atlas](./global-design-resource-atlas.md) — discovery map of galleries, libraries and design resources.
+- [Behance Research System](./behance-research-system.md) — dedicated Behance discovery and analysis method.
+- [Design Practice Playbook](./design-practice-playbook.md) — learn-by-making workflow.
+
+The catalogue distinguishes discovery from inspection, analysis, prototyping and validation. No project is marked as studied until its actual project page has been inspected and documented.
