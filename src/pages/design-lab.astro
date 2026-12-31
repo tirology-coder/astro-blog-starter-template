@@ -1,29 +1,23 @@
 ---
-const directions = [
-  { n: "01", name: "Editorial", note: "Warm / Human / Independent" },
-  { n: "02", name: "Digital", note: "Sharp / Electric / Precise" },
-  { n: "03", name: "Fieldnotes", note: "Utility / Outdoor / Direct" },
-];
+import SeoHead from "../components/SeoHead.astro";
+const pageTitle = "Mini Draygo — Design Lab";
+const pageDescription = "Три визуальных направления и дизайн-first лаборатория Mini Draygo: редакционный, технологичный и утилитарный стили.";
 ---
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="robots" content="noindex,nofollow" />
-  <meta name="theme-color" content="#f3eee5" />
-  <title>Mini Draygo — Design Lab</title>
-  <meta name="description" content="Design-first visual experiments for Mini Draygo." />
+  <SeoHead pageTitle={pageTitle} description={pageDescription} canonicalPath="/design-lab/" />
   <link rel="stylesheet" href="/design-lab.css" />
 </head>
-<body>
+<body id="top">
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
   <header class="topbar">
     <a class="brand" href="#top">DRAYGO<span> / LAB 001</span></a>
     <div class="top-status"><i></i> VISUAL EXPERIMENT IN PROGRESS</div>
     <a class="top-link" href="#directions">Explore directions <b>↘</b></a>
   </header>
 
-  <main id="top">
+  <main id="main-content" tabindex="-1">
     <section class="opening">
       <div class="opening-overline"><span>DESIGN BEFORE CODE</span><span>31 DECEMBER 2026 — CONCEPT STUDY</span></div>
       <h1>Сначала характер.<br><em>Потом система.</em></h1>
@@ -100,6 +94,7 @@ const directions = [
       <div class="system-note"><span>DESIGN LAYER ≠ CONTENT ≠ CORE</span><span>ONE SYSTEM / MANY VISUAL DIRECTIONS</span></div>
     </section>
   </main>
+  <script src="/app.js" defer></script>
 
   <footer class="footer"><a class="brand" href="#top">DRAYGO<span> / DESIGN LAB</span></a><span>EXPERIMENTAL PREVIEW · NOT PRODUCTION</span><a href="#top">BACK TO TOP ↑</a></footer>
 </body>
