@@ -83,7 +83,7 @@ try {
   const serviceWorkerSource = await serviceWorker.text();
   assert.match(serviceWorkerSource, /PAGE_CACHE_NAME/, "service worker must include runtime page cache");
   assert.match(serviceWorkerSource, /MAX_CACHED_PAGES/, "runtime page cache must be bounded");
-  assert.match(serviceWorkerSource, /text\\/html/, "runtime page cache must accept HTML only");
+  assert.match(serviceWorkerSource, /text\/html/, "runtime page cache must accept HTML only");
 
   const offline = await request("/offline.html");
   assert.equal(offline.status, 200, "generated offline fallback must return HTTP 200");
